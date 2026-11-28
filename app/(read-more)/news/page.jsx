@@ -64,6 +64,12 @@ export default async function NewsPage() {
           ]
         }} 
       />
+      {articles && articles.length > 0 && (
+        <StructuredData 
+          type="newsList" 
+          data={{ articles }} 
+        />
+      )}
       
       <NewsComponent articles={articles} error={error} />
     </>

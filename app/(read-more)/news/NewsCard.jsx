@@ -1,29 +1,82 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { memo } from 'react';
+import { memo, useState } from 'react';
 
 // Memoize date formatting to avoid recalculation
 const formatDate = (dateString) => {
-  return new Date(dateString).toLocaleDateString('en-US', {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
-  });
+  if (!dateString) return '';
+  const date = new Date(dateString);
+  return isNaN(date.getTime())
+    ? ''
+    : date.toLocaleDateString('en-US', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric',
+      });
+};
+
+const formatMiniDate = (dateString) => {
+  if (!dateString) return 'RECENT';
+  const date = new Date(dateString);
+  return isNaN(date.getTime())
+    ? 'RECENT'
+    : date.toLocaleDateString('en-US', {
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric',
+      }).toUpperCase();
 };
 
 function NewsCard({ article }) {
+  const [imageError, setImageError] = useState(false);
   const formattedDate = formatDate(article.publishedAt);
+  const miniDate = formatMiniDate(article.publishedAt);
+  const publisherName = article.source?.name || 'JEE News';
 
   return (
     <div className="bg-white dark:bg-gray-900 rounded-2xl shadow-lg shadow-slate-200/50 dark:shadow-[0_4px_20px_rgba(0,0,0,0.4)] hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 border border-slate-200 dark:border-gray-800 ring-1 ring-black/[0.03] dark:ring-white/[0.06] overflow-hidden group h-full flex flex-col text-left">
       <div className="relative h-48 w-full overflow-hidden flex-shrink-0">
-        <Image
-          src={article.image}
-          alt={article.title}
-          fill
-          className="object-cover group-hover:scale-105 transition-transform duration-300"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+        {!imageError && article.image ? (
+          <>
+            <Image
+              src={article.image}
+              alt={article.title || 'JEE News'}
+              fill
+              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+              className="object-cover group-hover:scale-105 transition-transform duration-300"
+              onError={() => setImageError(true)}
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+          </>
+        ) : (
+          <div className="relative h-full w-full bg-[#faf8f5] dark:bg-gray-950 p-5 flex flex-col justify-between border-b border-slate-200 dark:border-gray-800 transition-colors duration-200">
+            {/* Top Rule */}
+            <div className="border-b-2 border-slate-800 dark:border-gray-700 pb-1.5 flex justify-between items-center text-[9px] font-mono text-slate-600 dark:text-gray-400 uppercase select-none">
+              <span>EST. PRESS ARCHIVE</span>
+              <span className="font-bold text-amber-700 dark:text-amber-400">{miniDate}</span>
+            </div>
+
+            {/* Central Masthead */}
+            <div className="text-center my-auto">
+              <span className="text-[8px] font-mono uppercase tracking-widest text-slate-400 dark:text-gray-500 block mb-0.5 select-none">
+                SOURCE REPORT
+              </span>
+              <span className="font-serif text-2xl font-black uppercase text-slate-900 dark:text-white tracking-tight block truncate px-2 group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors duration-200">
+                {publisherName}
+              </span>
+              <div className="w-12 h-0.5 bg-amber-500 mx-auto my-1.5 rounded-full"></div>
+              <span className="text-[9px] font-mono text-slate-500 dark:text-gray-400 uppercase tracking-wider block select-none">
+                NATIONAL EDUCATION DESK
+              </span>
+            </div>
+
+            {/* Bottom Rule */}
+            <div className="border-t border-slate-200 dark:border-gray-800 pt-1.5 flex justify-between text-[8px] font-mono text-slate-400 dark:text-gray-500 select-none">
+              <span>SPECIAL DISPATCH</span>
+              <span>PAGE 01</span>
+            </div>
+          </div>
+        )}
       </div>
       <div className="p-6 flex flex-col flex-grow">
         <div className="flex items-center text-sm text-gray-500 dark:text-gray-400 mb-3 flex-shrink-0 min-w-0">
@@ -58,7 +111,7 @@ function NewsCard({ article }) {
           {article.description}
         </p>
         <Link
-          href={article.url}
+          href={article.url || '#'}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex self-start items-center text-amber-600 dark:text-amber-400 hover:text-amber-700 dark:hover:text-amber-300 font-medium transition-all duration-200 group/link mt-auto flex-shrink-0"

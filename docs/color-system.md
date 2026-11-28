@@ -76,10 +76,10 @@ Each subject maintains its own identity for easy recognition.
 - Feature cards: `from-blue-50 to-indigo-50` (light) | `from-blue-900/20 to-indigo-900/20` (dark)
 
 ### News
-- **Primary Blue-Purple**
-- Changed from amber/orange to match brand
-- All buttons: `from-blue-600 to-purple-600`
-- Accent line: `from-blue-500 to-purple-500`
+- **Amber-Orange Theme**
+- Accent line: `from-amber-500 to-orange-500`
+- Action buttons & CTAs: `from-amber-500 to-orange-600`
+- Badges & Highlights: Amber palette (`text-amber-700 dark:text-amber-400`, `bg-amber-50 dark:bg-amber-950/40`)
 
 ### Contact Us
 - **Primary Blue-Purple** ✓ (Already consistent)

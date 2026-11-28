@@ -290,6 +290,38 @@ export default function StructuredData({ type, data }) {
       };
       break;
 
+    case 'newsList':
+      schema = {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "itemListElement": (data.articles || []).slice(0, 9).map((article, index) => ({
+          "@type": "ListItem",
+          "position": index + 1,
+          "item": {
+            "@type": "NewsArticle",
+            "headline": article.title,
+            "url": article.url,
+            "description": article.description,
+            "image": article.image || `${siteUrl}/brand/jee-challenger-icon-512-rounded.png`,
+            "datePublished": article.publishedAt,
+            "dateModified": article.publishedAt,
+            "author": {
+              "@type": "Organization",
+              "name": article.source?.name || "News Source"
+            },
+            "publisher": {
+              "@type": "Organization",
+              "name": "JEE Challenger",
+              "logo": {
+                "@type": "ImageObject",
+                "url": `${siteUrl}/brand/jee-challenger-icon-512-rounded.png`
+              }
+            }
+          }
+        }))
+      };
+      break;
+
     case 'itemList':
     case 'blogList':
       schema = {
