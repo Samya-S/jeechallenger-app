@@ -1,6 +1,10 @@
 import { NextResponse } from 'next/server';
-import { attachServiceToken } from '@/server/services/internal-token';
 import { BACKEND_API_URL } from '@/server/services/pyqs';
+import {
+  buildBackendAuthHeaders,
+  getSecondsUntilMidnightIST,
+  REFRESH_TOKEN_MAX_AGE,
+} from '@/server/services/session-refresh';
 
 export const dynamic = 'force-dynamic';
 
@@ -92,22 +96,7 @@ export async function GET(req) {
   // 4. Authenticate with Go Backend (POST /auth/google)
   let goAuthData;
   try {
-    const headers = new Headers({
-      'Content-Type': 'application/json',
-    });
-
-    // Forward telemetry headers to Go for login_logs & device analytics
-    const clientIp = req.headers.get('cf-connecting-ip') || req.headers.get('x-forwarded-for') || '';
-    const userAgent = req.headers.get('user-agent') || '';
-    const cfCity = req.headers.get('cf-ipcity') || '';
-    const cfCountry = req.headers.get('cf-ipcountry') || '';
-
-    if (clientIp) headers.set('CF-Connecting-IP', clientIp);
-    if (userAgent) headers.set('User-Agent', userAgent);
-    if (cfCity) headers.set('CF-IPCity', cfCity);
-    if (cfCountry) headers.set('CF-IPCountry', cfCountry);
-
-    attachServiceToken(headers, 'backend-service');
+    const headers = buildBackendAuthHeaders(req.headers);
 
     const backendRes = await fetch(`${BACKEND_API_URL}/auth/google`, {
       method: 'POST',
@@ -129,27 +118,37 @@ export async function GET(req) {
 
   const user = goAuthData?.user;
   const token = goAuthData?.token;
+  const refreshToken = goAuthData?.refresh_token;
 
-  if (!token || !user) {
+  if (!token || !refreshToken || !user) {
     console.error('[auth-callback] Invalid response from Go backend:', goAuthData);
     return NextResponse.redirect(`${baseUrl}/login?error=OAuthSignin`, 302);
   }
 
-  // 5. Set HttpOnly user_session cookie containing 30-day Go JWT
+  // 5. Set HttpOnly user_session (expiring at next 00:00:00 IST) & 30-day refresh_token cookies
   const response = NextResponse.redirect(`${baseUrl}${targetCallbackUrl}`, 302);
+  const isProd = process.env.NODE_ENV === 'production';
 
   response.cookies.set('user_session', token, {
     httpOnly: true,
-    secure: process.env.NODE_ENV === 'production',
+    secure: isProd,
     sameSite: 'lax',
     path: '/',
-    maxAge: 30 * 24 * 60 * 60, // 30 days
+    maxAge: getSecondsUntilMidnightIST(),
+  });
+
+  response.cookies.set('refresh_token', refreshToken, {
+    httpOnly: true,
+    secure: isProd,
+    sameSite: 'lax',
+    path: '/',
+    maxAge: REFRESH_TOKEN_MAX_AGE,
   });
 
   // Clear CSRF state cookie
   response.cookies.set('oauth_state', '', {
     httpOnly: true,
-    secure: process.env.NODE_ENV === 'production',
+    secure: isProd,
     sameSite: 'lax',
     path: '/',
     maxAge: 0,

@@ -202,7 +202,7 @@ A comprehensive one-stop platform for all your JEE preparation needs, featuring 
   - `pyqs.js`: Go backend client (`backend-api.jeechallenger.com`) for questions, papers, attempts, mistake vault, and test submissions.
   - `ai.js`: Python AI Tutor microservice client (`ai-api.jeechallenger.com`) with streaming chat proxy and multipart file upload forwarding.
   - `syllabus-tracker.js`: Syllabus tracker microservice client delegating progress synchronization and milestone retrieval to the Go backend (`backend-api.jeechallenger.com`).
-- **Authentication**: Native Google OAuth 2.0 (`/api/auth/signin/google`, `/callback/google`, `/session`, `/logout`) with 30-day HttpOnly `user_session` cookie backed by Go backend HS256 JWT
+- **Authentication**: Native Google OAuth 2.0 (`/api/auth/signin/google`, `/callback/google`, `/session`, `/logout`) using a daily IST `HttpOnly` `user_session` access JWT paired with a 30-day `HttpOnly` `refresh_token` silently refreshed via `proxy.js` → Go `/auth/refresh`
 - **Databases (Microservice Architecture)**: 
   - `jee_challenger_auth`: User accounts, subscription tiers, login logs, and JWT minting (owned exclusively by `jeechallenger-backend`)
   - `jee_challenger_ai`: AI Tutor chat history and message logs (owned by FastAPI AI backend)
