@@ -84,15 +84,15 @@ export function YearFilterPills({
   const olderYears = hasManyYears ? yearsOnly.slice(3) : [];
 
   const isOlderSelected = hasManyYears && olderYears.includes(selectedYear);
-  const pillPadding = size === "md" ? "px-3.5 py-2" : "px-3.5 py-1.5";
+  const pillPadding = size === "md" ? "px-2.5 sm:px-3.5 py-1.5 sm:py-2" : "px-2.5 sm:px-3.5 py-1.5";
 
   return (
-    <div className="flex items-center gap-1.5 flex-wrap">
+    <div className="flex items-center gap-1.5 flex-wrap sm:flex-nowrap">
       {/* "All" Pill */}
       <button
         type="button"
         onClick={() => onSelectYear("All")}
-        className={`${pillPadding} rounded-lg text-xs font-bold transition-all cursor-pointer ${
+        className={`${pillPadding} rounded-lg text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
           selectedYear === "All" || selectedYear === "ALL"
             ? activeClass
             : inactiveClass
@@ -107,7 +107,7 @@ export function YearFilterPills({
           key={y}
           type="button"
           onClick={() => onSelectYear(y)}
-          className={`${pillPadding} rounded-lg text-xs font-bold transition-all cursor-pointer ${
+          className={`${pillPadding} rounded-lg text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
             selectedYear === y
               ? activeClass
               : inactiveClass
@@ -123,7 +123,7 @@ export function YearFilterPills({
           <button
             type="button"
             onClick={() => setIsOpen(!isOpen)}
-            className={`flex items-center gap-1 ${pillPadding} rounded-lg text-xs font-bold transition-all cursor-pointer ${
+            className={`flex items-center gap-1 ${pillPadding} rounded-lg text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
               isOlderSelected
                 ? activeClass
                 : inactiveClass
@@ -359,9 +359,9 @@ export default function PYQFilterBar({
           </div>
 
           {/* Dynamic Year Pills & Filter Actions */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs pt-1">
-            <div className="flex items-center gap-1.5 flex-wrap">
-              <span className="font-semibold text-gray-500 dark:text-gray-400 shrink-0 mr-1">Year:</span>
+          <div className="flex flex-wrap items-center justify-between gap-3 text-xs pt-1">
+            <div className="flex items-center gap-1.5 flex-wrap sm:flex-nowrap">
+              <span className="font-semibold text-gray-500 dark:text-gray-400 shrink-0 whitespace-nowrap mr-1">Year:</span>
               <YearFilterPills
                 availableYears={availableYears}
                 selectedYear={filters.year}
@@ -372,7 +372,7 @@ export default function PYQFilterBar({
             </div>
 
             {/* Actions: More Filters + Active Tag + Reset */}
-            <div className="flex items-center gap-2 self-end sm:self-auto shrink-0 flex-wrap">
+            <div className="flex items-center gap-2 ml-auto sm:ml-0 shrink-0 flex-wrap sm:flex-nowrap">
               {/* Active concept tag pill */}
               {filters.tag && (
                 <span className="flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-orange-100 dark:bg-orange-950/40 text-orange-700 dark:text-orange-300 border border-orange-200 dark:border-orange-800">
@@ -454,15 +454,15 @@ export default function PYQFilterBar({
       )}
 
       {activeTab === "papers" && (
-        <div className="pt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="pt-5 flex flex-wrap items-center justify-between gap-3">
           {/* Exam Type for Papers */}
-          <div className="flex items-center gap-1.5 flex-wrap">
+          <div className="flex items-center gap-1.5 flex-wrap sm:flex-nowrap">
             {EXAM_TYPES.map((et) => (
               <button
                 key={et.value}
                 type="button"
                 onClick={() => onFilterChange("examType", et.value)}
-                className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                className={`px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
                   filters.examType === et.value
                     ? et.activeClass
                     : "bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700"

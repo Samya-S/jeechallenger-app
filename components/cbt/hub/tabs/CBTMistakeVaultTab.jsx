@@ -48,15 +48,15 @@ export default function CBTMistakeVaultTab({
               <div className="h-4 w-48 bg-gray-200 dark:bg-gray-800 rounded hidden sm:block" />
             </div>
           ) : (
-            <div className="bg-white dark:bg-gray-900 rounded-3xl p-4 sm:p-5 shadow-lg shadow-slate-200/50 dark:shadow-[0_4px_20px_rgba(0,0,0,0.4)] border border-slate-200 dark:border-gray-800 ring-1 ring-black/[0.03] dark:ring-white/[0.06] flex flex-col md:flex-row md:items-center justify-between gap-4">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="text-xs font-bold text-gray-500 uppercase tracking-wider mr-1">
+            <div className="bg-white dark:bg-gray-900 rounded-3xl p-4 sm:p-5 shadow-lg shadow-slate-200/50 dark:shadow-[0_4px_20px_rgba(0,0,0,0.4)] border border-slate-200 dark:border-gray-800 ring-1 ring-black/[0.03] dark:ring-white/[0.06] flex flex-wrap items-center justify-between gap-4">
+              <div className="flex flex-wrap sm:flex-nowrap items-center gap-2">
+                <span className="text-xs font-bold text-gray-500 uppercase tracking-wider whitespace-nowrap mr-1">
                   Subject:
                 </span>
                 <button
                   type="button"
                   onClick={() => onSubjectFilterChange('ALL')}
-                  className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                  className={`px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
                     vaultSubjectFilter === 'ALL'
                       ? 'bg-gray-900 dark:bg-white text-white dark:text-gray-900 shadow-sm border border-gray-900 dark:border-white'
                       : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 border border-transparent'
@@ -88,7 +88,7 @@ export default function CBTMistakeVaultTab({
                       key={sub}
                       type="button"
                       onClick={() => onSubjectFilterChange(sub)}
-                      className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                      className={`px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
                         isSel ? activeClass : unselClass
                       }`}
                     >
@@ -104,7 +104,7 @@ export default function CBTMistakeVaultTab({
                 </span>
                 <Link
                   href="/lists"
-                  className="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline inline-flex items-center gap-1"
+                  className="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline inline-flex items-center gap-1 shrink-0 whitespace-nowrap"
                 >
                   Open in Lists <ArrowUpRight className="w-3.5 h-3.5" />
                 </Link>

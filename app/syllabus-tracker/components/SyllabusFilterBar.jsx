@@ -15,9 +15,9 @@ export default function SyllabusFilterBar({
 }) {
   return (
     <div className="bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-slate-200 dark:border-gray-800 p-4 mb-6">
-      <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3.5">
+      <div className="flex flex-wrap items-center justify-between gap-3.5">
         {/* Search Input */}
-        <div className="relative flex-1">
+        <div className="relative flex-1 min-w-[260px]">
           <Search className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="text"
@@ -39,7 +39,7 @@ export default function SyllabusFilterBar({
         </div>
 
         {/* 4-Stage Status Filter Pills + Expand/Collapse All */}
-        <div className="flex flex-wrap items-center gap-1.5">
+        <div className="flex flex-wrap sm:flex-nowrap items-center gap-1.5">
           {[
             { key: 'all', label: 'All' },
             { key: 'not-started', label: 'Not Started' },
@@ -53,7 +53,7 @@ export default function SyllabusFilterBar({
                 key={tab.key}
                 type="button"
                 onClick={() => onStatusFilterChange(tab.key)}
-                className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border border-solid transition-all cursor-pointer ${
+                className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold whitespace-nowrap border border-solid transition-all cursor-pointer ${
                   active
                     ? 'bg-blue-600 text-white border-blue-600 shadow-2xs'
                     : 'bg-slate-50 dark:bg-[#0d1320] text-gray-600 dark:text-gray-300 border-slate-200 dark:border-gray-800 hover:border-slate-300 dark:hover:border-gray-700'
@@ -76,7 +76,7 @@ export default function SyllabusFilterBar({
           <button
             type="button"
             onClick={onToggleExpandAll}
-            className="inline-flex items-center gap-1 px-3 py-2 rounded-xl text-xs font-semibold text-gray-600 dark:text-gray-300 bg-slate-50 dark:bg-[#0d1320] border border-solid border-slate-200 dark:border-gray-800 hover:border-slate-300 dark:hover:border-gray-700 transition-colors cursor-pointer ml-1"
+            className="inline-flex items-center gap-1 px-3 py-2 rounded-xl text-xs font-semibold whitespace-nowrap text-gray-600 dark:text-gray-300 bg-slate-50 dark:bg-[#0d1320] border border-solid border-slate-200 dark:border-gray-800 hover:border-slate-300 dark:hover:border-gray-700 transition-colors cursor-pointer ml-1"
           >
             {allExpanded ? (
               <>
