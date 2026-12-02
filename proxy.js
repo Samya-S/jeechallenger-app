@@ -19,6 +19,41 @@ function serializeCookies(cookiesMap) {
     .join('; ');
 }
 
+function clearAuthCookiesResponse(request, isProd, { clearRefresh = false } = {}) {
+  const cookiesMap = parseCookieHeader(request.headers.get('cookie'));
+  delete cookiesMap.user_session;
+  if (clearRefresh) {
+    delete cookiesMap.refresh_token;
+  }
+
+  const requestHeaders = new Headers(request.headers);
+  const serialized = serializeCookies(cookiesMap);
+  if (serialized) {
+    requestHeaders.set('cookie', serialized);
+  } else {
+    requestHeaders.delete('cookie');
+  }
+
+  const response = NextResponse.next({
+    request: { headers: requestHeaders },
+  });
+
+  const expiredCookieOpts = {
+    httpOnly: true,
+    secure: isProd,
+    sameSite: 'lax',
+    path: '/',
+    maxAge: 0,
+  };
+
+  response.cookies.set('user_session', '', expiredCookieOpts);
+  if (clearRefresh) {
+    response.cookies.set('refresh_token', '', expiredCookieOpts);
+  }
+
+  return response;
+}
+
 export async function proxy(request) {
   const { pathname } = request.nextUrl;
 
@@ -33,17 +68,21 @@ export async function proxy(request) {
   }
 
   const refreshToken = request.cookies.get('refresh_token')?.value;
+  const accessToken = request.cookies.get('user_session')?.value;
+  const isProd = process.env.NODE_ENV === 'production';
+
   if (!refreshToken) {
+    if (accessToken) {
+      return clearAuthCookiesResponse(request, isProd);
+    }
     return NextResponse.next();
   }
 
-  const accessToken = request.cookies.get('user_session')?.value;
   if (accessToken && verifyUserToken(accessToken)) {
     return NextResponse.next();
   }
 
   const result = await refreshStudentAccessToken(refreshToken, request.headers);
-  const isProd = process.env.NODE_ENV === 'production';
 
   if (result.status === 'ok') {
     const cookiesMap = parseCookieHeader(request.headers.get('cookie'));
@@ -68,38 +107,7 @@ export async function proxy(request) {
   }
 
   if (result.status === 'invalid') {
-    const cookiesMap = parseCookieHeader(request.headers.get('cookie'));
-    delete cookiesMap.user_session;
-    delete cookiesMap.refresh_token;
-
-    const requestHeaders = new Headers(request.headers);
-    const serialized = serializeCookies(cookiesMap);
-    if (serialized) {
-      requestHeaders.set('cookie', serialized);
-    } else {
-      requestHeaders.delete('cookie');
-    }
-
-    const response = NextResponse.next({
-      request: { headers: requestHeaders },
-    });
-
-    response.cookies.set('user_session', '', {
-      httpOnly: true,
-      secure: isProd,
-      sameSite: 'lax',
-      path: '/',
-      maxAge: 0,
-    });
-    response.cookies.set('refresh_token', '', {
-      httpOnly: true,
-      secure: isProd,
-      sameSite: 'lax',
-      path: '/',
-      maxAge: 0,
-    });
-
-    return response;
+    return clearAuthCookiesResponse(request, isProd, { clearRefresh: true });
   }
 
   return NextResponse.next();
