@@ -2,13 +2,15 @@ import redis from '@/utils/redis';
 
 export const dynamic = 'force-dynamic';
 
+const SESSION_KEY_REGEX = /^cbt:session:[^:]+:[^:]+$/;
+
 export async function POST(req) {
   try {
     const body = await req.json().catch(() => ({}));
     const { session_id, instance_id, delta, active_question_index } = body;
 
-    if (!session_id || !instance_id) {
-      return Response.json({ success: false, error: 'BAD_REQUEST', message: 'session_id and instance_id are required' }, { status: 400 });
+    if (typeof session_id !== 'string' || !SESSION_KEY_REGEX.test(session_id) || typeof instance_id !== 'string' || !instance_id) {
+      return Response.json({ success: false, error: 'BAD_REQUEST', message: 'Valid session_id and instance_id are required' }, { status: 400 });
     }
 
     // 1. Fetch current active lease from Redis
@@ -16,12 +18,16 @@ export async function POST(req) {
     const activeInstanceId = sessionMeta?.active_instance_id;
     const status = sessionMeta?.status;
 
-    if (status && status !== 'IN_PROGRESS') {
+    if (!status || !activeInstanceId) {
+      return Response.json({ success: false, error: 'NOT_FOUND', message: 'Session not found or expired.' }, { status: 404 });
+    }
+
+    if (status !== 'IN_PROGRESS') {
       return Response.json({ success: false, error: 'SESSION_TERMINATED', message: 'Test has already been submitted.' }, { status: 410 });
     }
 
-    // 2. Concurrency Check: If instance ID doesn't match, this device was revoked!
-    if (activeInstanceId && activeInstanceId !== instance_id) {
+    // 2. Concurrency & Lease Check: instance_id must match active_instance_id
+    if (activeInstanceId !== instance_id) {
       return Response.json(
         {
           success: false,
@@ -32,14 +38,14 @@ export async function POST(req) {
       );
     }
 
-    // 3. Write delta fields to Redis
+    // 3. Write delta fields to Redis (strictly q_* question answer keys)
     const updates = {
       last_heartbeat: Date.now(),
     };
 
-    if (delta && typeof delta === 'object') {
+    if (delta && typeof delta === 'object' && !Array.isArray(delta)) {
       for (const [key, val] of Object.entries(delta)) {
-        // key is typically "q_14"
+        if (!key.startsWith('q_')) continue;
         updates[key] = typeof val === 'string' ? val : JSON.stringify(val);
       }
     }
