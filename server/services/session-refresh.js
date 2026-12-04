@@ -27,15 +27,19 @@ export function buildBackendAuthHeaders(reqHeaders) {
     'Content-Type': 'application/json',
   });
 
-  const clientIp = reqHeaders?.get?.('cf-connecting-ip') || reqHeaders?.get?.('x-forwarded-for') || '';
+  const clientIp =
+    reqHeaders?.get?.('cf-connecting-ip') ||
+    reqHeaders?.get?.('x-forwarded-for')?.split(',')[0]?.trim() ||
+    reqHeaders?.get?.('x-real-ip') ||
+    '';
   const userAgent = reqHeaders?.get?.('user-agent') || '';
-  const cfCity = reqHeaders?.get?.('cf-ipcity') || '';
-  const cfCountry = reqHeaders?.get?.('cf-ipcountry') || '';
+  const clientCity = reqHeaders?.get?.('cf-ipcity') || reqHeaders?.get?.('x-vercel-ip-city') || '';
+  const clientCountry = reqHeaders?.get?.('cf-ipcountry') || reqHeaders?.get?.('x-vercel-ip-country') || '';
 
-  if (clientIp) headers.set('CF-Connecting-IP', clientIp);
+  if (clientIp) headers.set('X-Client-IP', clientIp);
   if (userAgent) headers.set('User-Agent', userAgent);
-  if (cfCity) headers.set('CF-IPCity', cfCity);
-  if (cfCountry) headers.set('CF-IPCountry', cfCountry);
+  if (clientCity) headers.set('X-Client-City', clientCity);
+  if (clientCountry) headers.set('X-Client-Country', clientCountry);
 
   attachServiceToken(headers, 'backend-service');
   return headers;
