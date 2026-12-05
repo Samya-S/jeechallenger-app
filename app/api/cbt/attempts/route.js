@@ -24,6 +24,6 @@ export async function GET(request) {
     return NextResponse.json({ submissions });
   } catch (error) {
     console.error('Failed to fetch test submissions:', error);
-    return NextResponse.json({ success: false, error: 'INTERNAL_SERVER_ERROR', message: error.message }, { status: 500 });
+    return NextResponse.json({ success: false, error: 'INTERNAL_SERVER_ERROR', message: 'Failed to fetch test submissions' }, { status: 500 });
   }
 }

@@ -14,7 +14,7 @@ export async function POST(req, { params }) {
       return NextResponse.json({ success: false, error: 'UNAUTHORIZED', message: 'Authentication required' }, { status: 401 });
     }
 
-    const res = await fetch(`${BACKEND_API_URL}/playlists/slug/${slug}/clone`, {
+    const res = await fetch(`${BACKEND_API_URL}/playlists/slug/${encodeURIComponent(slug)}/clone`, {
       method: 'POST',
       headers: getAuthHeaders(session.user.id),
       cache: 'no-store',

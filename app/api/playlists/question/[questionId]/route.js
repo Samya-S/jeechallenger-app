@@ -14,7 +14,7 @@ export async function GET(req, { params }) {
 
     const { questionId } = await params;
 
-    const res = await fetch(`${BACKEND_API_URL}/playlists/question/${questionId}`, {
+    const res = await fetch(`${BACKEND_API_URL}/playlists/question/${encodeURIComponent(questionId)}`, {
       headers: getAuthHeaders(session.user.id),
       cache: 'no-store',
     });

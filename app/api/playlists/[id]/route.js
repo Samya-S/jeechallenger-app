@@ -15,7 +15,7 @@ export async function PUT(req, { params }) {
     const { id } = await params;
     const body = await req.json();
 
-    const res = await fetch(`${BACKEND_API_URL}/playlists/${id}`, {
+    const res = await fetch(`${BACKEND_API_URL}/playlists/${encodeURIComponent(id)}`, {
       method: 'PUT',
       headers: getAuthHeaders(session.user.id, {
         'Content-Type': 'application/json',
@@ -41,7 +41,7 @@ export async function DELETE(req, { params }) {
 
     const { id } = await params;
 
-    const res = await fetch(`${BACKEND_API_URL}/playlists/${id}`, {
+    const res = await fetch(`${BACKEND_API_URL}/playlists/${encodeURIComponent(id)}`, {
       method: 'DELETE',
       headers: getAuthHeaders(session.user.id),
     });

@@ -86,6 +86,6 @@ export async function POST(req) {
     });
   } catch (error) {
     console.error('Failed to transfer session lease:', error);
-    return Response.json({ success: false, error: 'INTERNAL_SERVER_ERROR', message: 'Failed to transfer lease: ' + error.message }, { status: 500 });
+    return Response.json({ success: false, error: 'INTERNAL_SERVER_ERROR', message: 'Failed to transfer lease' }, { status: 500 });
   }
 }

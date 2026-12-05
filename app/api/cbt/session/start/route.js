@@ -53,7 +53,7 @@ export async function GET(req) {
     return Response.json({ has_active_session: false });
   } catch (error) {
     console.error('Failed to check CBT session status:', error);
-    return Response.json({ success: false, error: 'INTERNAL_SERVER_ERROR', message: 'Internal server error: ' + error.message }, { status: 500 });
+    return Response.json({ success: false, error: 'INTERNAL_SERVER_ERROR', message: 'Internal server error' }, { status: 500 });
   }
 }
 
@@ -184,6 +184,6 @@ export async function POST(req) {
     });
   } catch (error) {
     console.error('Failed to start/resume CBT session:', error);
-    return Response.json({ success: false, error: 'INTERNAL_SERVER_ERROR', message: 'Internal server error: ' + error.message }, { status: 500 });
+    return Response.json({ success: false, error: 'INTERNAL_SERVER_ERROR', message: 'Internal server error' }, { status: 500 });
   }
 }

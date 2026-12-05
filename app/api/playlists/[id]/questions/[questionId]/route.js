@@ -14,7 +14,7 @@ export async function DELETE(req, { params }) {
 
     const { id, questionId } = await params;
 
-    const res = await fetch(`${BACKEND_API_URL}/playlists/${id}/questions/${questionId}`, {
+    const res = await fetch(`${BACKEND_API_URL}/playlists/${encodeURIComponent(id)}/questions/${encodeURIComponent(questionId)}`, {
       method: 'DELETE',
       headers: getAuthHeaders(session.user.id),
     });

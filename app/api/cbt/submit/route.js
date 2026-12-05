@@ -116,6 +116,6 @@ export async function POST(req) {
     });
   } catch (error) {
     console.error('Failed to submit CBT exam:', error);
-    return Response.json({ success: false, error: 'INTERNAL_SERVER_ERROR', message: 'Failed to process submission: ' + error.message }, { status: 500 });
+    return Response.json({ success: false, error: 'INTERNAL_SERVER_ERROR', message: 'Failed to process submission' }, { status: 500 });
   }
 }

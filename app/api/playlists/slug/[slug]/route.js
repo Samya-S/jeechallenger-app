@@ -12,7 +12,7 @@ export async function GET(req, { params }) {
 
     const headers = session?.user?.id ? getAuthHeaders(session.user.id) : {};
 
-    const res = await fetch(`${BACKEND_API_URL}/playlists/${slug}`, {
+    const res = await fetch(`${BACKEND_API_URL}/playlists/${encodeURIComponent(slug)}`, {
       headers,
       cache: 'no-store',
     });

@@ -59,6 +59,6 @@ export async function POST(req) {
     return Response.json({ success: true, updated_at: Date.now() });
   } catch (error) {
     console.error('Failed to sync CBT delta:', error);
-    return Response.json({ success: false, error: 'INTERNAL_SERVER_ERROR', message: 'Failed to sync delta: ' + error.message }, { status: 500 });
+    return Response.json({ success: false, error: 'INTERNAL_SERVER_ERROR', message: 'Failed to sync delta' }, { status: 500 });
   }
 }

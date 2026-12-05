@@ -24,7 +24,7 @@ export async function GET(request) {
     return NextResponse.json(data);
   } catch (error) {
     console.error('Error fetching mistake vault via pyqsService:', error);
-    return NextResponse.json({ success: false, error: 'INTERNAL_SERVER_ERROR', message: error.message }, { status: 500 });
+    return NextResponse.json({ success: false, error: 'INTERNAL_SERVER_ERROR', message: 'Failed to fetch mistake vault' }, { status: 500 });
   }
 }
 
@@ -60,6 +60,6 @@ export async function POST(request) {
     return NextResponse.json(result.data);
   } catch (error) {
     console.error('Error toggling mistake vault via pyqsService:', error);
-    return NextResponse.json({ success: false, error: 'INTERNAL_SERVER_ERROR', message: error.message }, { status: 500 });
+    return NextResponse.json({ success: false, error: 'INTERNAL_SERVER_ERROR', message: 'Failed to update mistake vault' }, { status: 500 });
   }
 }

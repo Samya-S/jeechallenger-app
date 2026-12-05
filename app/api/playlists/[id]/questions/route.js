@@ -15,7 +15,7 @@ export async function POST(req, { params }) {
     const { id } = await params;
     const body = await req.json();
 
-    const res = await fetch(`${BACKEND_API_URL}/playlists/${id}/questions`, {
+    const res = await fetch(`${BACKEND_API_URL}/playlists/${encodeURIComponent(id)}/questions`, {
       method: 'POST',
       headers: getAuthHeaders(session.user.id, {
         'Content-Type': 'application/json',
