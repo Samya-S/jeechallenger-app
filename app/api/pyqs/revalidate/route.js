@@ -1,3 +1,4 @@
+import crypto from 'crypto';
 import { revalidatePath, revalidateTag } from 'next/cache';
 
 export const dynamic = 'force-dynamic';
@@ -10,13 +11,21 @@ export async function GET(req) {
   return handleRevalidate(req);
 }
 
+function isValidSecret(secret, expectedSecret) {
+  if (!secret || !expectedSecret) return false;
+  const a = Buffer.from(secret);
+  const b = Buffer.from(expectedSecret);
+  if (a.length !== b.length) return false;
+  return crypto.timingSafeEqual(a, b);
+}
+
 async function handleRevalidate(req) {
   try {
     const url = new URL(req.url);
-    const secret = url.searchParams.get('secret');
+    const secret = req.headers.get('x-revalidation-secret');
     const expectedSecret = process.env.REVALIDATION_SECRET;
 
-    if (!expectedSecret || secret !== expectedSecret) {
+    if (!isValidSecret(secret, expectedSecret)) {
       return Response.json({ success: false, error: 'UNAUTHORIZED', message: 'Unauthorized' }, { status: 401 });
     }
 
