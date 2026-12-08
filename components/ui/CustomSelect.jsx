@@ -125,7 +125,7 @@ export default function CustomSelect({
           )}
 
           {/* Options List */}
-          <div className="max-h-60 overflow-y-auto p-1 divide-y divide-transparent">
+          <div className="max-h-60 overflow-y-auto custom-scrollbar p-1 divide-y divide-transparent">
             {filteredOptions.length === 0 ? (
               <div className="px-3 py-2 text-xs text-gray-400 dark:text-gray-500 text-center">
                 No options found

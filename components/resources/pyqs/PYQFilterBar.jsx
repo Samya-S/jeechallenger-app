@@ -2,7 +2,14 @@
 
 import React, { useState, useEffect, useMemo, useRef } from "react";
 import { Search, RotateCcw, Filter, BookOpen, FileText, ChevronDown } from "lucide-react";
-import { getChapterMap, getScopedChapters, getScopedTags, getTagMap } from "@/utils/syllabus-helpers";
+import {
+  chapterMatchesScope,
+  getChapterMap,
+  getScopedChapters,
+  getScopedTags,
+  getTagMap,
+  tagMatchesScope,
+} from "@/utils/syllabus-helpers";
 import CustomSelect from "@/components/ui/CustomSelect";
 
 const EXAM_TYPES = [
@@ -180,7 +187,7 @@ export default function PYQFilterBar({
 }) {
   const [searchInput, setSearchInput] = useState(filters.search || "");
   const [isAdvancedOpen, setIsAdvancedOpen] = useState(false);
-  const [includeArchived, setIncludeArchived] = useState(false);
+  const [includeArchived, setIncludeArchived] = useState(true);
 
   // Debounce search input
   useEffect(() => {
@@ -202,16 +209,20 @@ export default function PYQFilterBar({
   const chapterById = useMemo(() => getChapterMap(taxonomy), [taxonomy]);
   const tagById = useMemo(() => getTagMap(taxonomy), [taxonomy]);
 
-  // Extract canonical SSOT chapters based on current subject + examType + archived toggle
-  const chapterOptions = useMemo(() => {
-    const scope = includeArchived
-      ? "all"
-      : filters.examType === "JEE_MAIN" || filters.examType === "JEE_ADVANCED"
+  const examScope =
+    filters.examType === "JEE_MAIN" || filters.examType === "JEE_ADVANCED"
       ? filters.examType
       : "combined";
-    const list = getScopedChapters(taxonomy, scope, filters.subject);
 
-    // Always include an actively selected chapter_id from URL even if archived/out-of-scope
+  // Extract canonical SSOT chapters based on current subject + examType + archived toggle
+  const chapterOptions = useMemo(() => {
+    const list = includeArchived
+      ? getScopedChapters(taxonomy, "all", filters.subject).filter(
+          (c) => chapterMatchesScope(c, examScope) || chapterMatchesScope(c, "ARCHIVE")
+        )
+      : getScopedChapters(taxonomy, examScope, filters.subject);
+
+    // Always include an actively selected chapter_id from URL even if out-of-scope
     const seen = new Set(list.map((c) => c.id));
     const merged = [...list];
     if (filters.chapterId && filters.chapterId !== "ALL" && !seen.has(filters.chapterId)) {
@@ -226,20 +237,31 @@ export default function PYQFilterBar({
         value: c.id,
       })),
     ];
-  }, [taxonomy, includeArchived, filters.examType, filters.subject, filters.chapterId, chapterById]);
+  }, [taxonomy, includeArchived, examScope, filters.subject, filters.chapterId, chapterById]);
 
-  // Extract chapter-mapped concept tags (prioritizing tags mapped to selected chapterId)
+  // Extract chapter-mapped concept tags (respecting examType + archived toggle + chapter priority)
   const tagOptions = useMemo(() => {
-    const scope = includeArchived ? "all" : "combined";
-    const list = getScopedTags(taxonomy, scope, filters.subject, filters.chapterId);
+    const list = includeArchived
+      ? getScopedTags(taxonomy, "all", filters.subject, filters.chapterId).filter(
+          (t) => tagMatchesScope(t, examScope) || tagMatchesScope(t, "ARCHIVE")
+        )
+      : getScopedTags(taxonomy, examScope, filters.subject, filters.chapterId);
+
+    const seen = new Set(list.map((t) => t.id));
+    const merged = [...list];
+    if (filters.tagId && !seen.has(filters.tagId)) {
+      const activeTag = tagById[filters.tagId];
+      if (activeTag) merged.unshift(activeTag);
+    }
+
     return [
       { label: "All Concept Tags", value: "" },
-      ...list.map((t) => ({
+      ...merged.map((t) => ({
         label: t.name,
         value: t.id,
       })),
     ];
-  }, [taxonomy, includeArchived, filters.subject, filters.chapterId]);
+  }, [taxonomy, includeArchived, examScope, filters.subject, filters.chapterId, filters.tagId, tagById]);
 
   const activeTagName = filters.tagId ? (tagById[filters.tagId]?.name || filters.tagId) : "";
 
