@@ -66,7 +66,7 @@ export const PHYSICS_FAQS = {
     },
     {
       question: "How many chapters are there in JEE Physics syllabus?",
-      answer: "JEE Physics syllabus contains 29 chapters total: 14 from Class 11 (Mechanics, Thermodynamics, Waves) and 15 from Class 12 (Electromagnetism, Optics, Modern Physics). You can track your progress across all chapters using our Syllabus Tracker."
+      answer: "JEE Physics features 29 active chapters (29 for JEE Main and 27 for JEE Advanced, plus 1 archived historical chapter) organized across conceptual units: Mechanics, Properties of Matter, Thermal Physics, Waves & Oscillations, Electrostatics, Current Electricity, Magnetism, Electromagnetic Induction & AC, Optics, and Modern Physics & Electronics. Track all of them in our Syllabus Tracker."
     }
   ]
 };
@@ -91,7 +91,7 @@ export const CHEMISTRY_FAQS = {
     },
     {
       question: "How many chapters are in JEE Chemistry syllabus?",
-      answer: "JEE Chemistry has 30 chapters: 14 from Class 11 (Basic concepts, Physical Chemistry basics, Organic fundamentals, Inorganic chemistry) and 16 from Class 12 (Advanced Physical, Organic reactions, Inorganic chemistry). Track all chapters with our Syllabus Tracker feature."
+      answer: "JEE Chemistry includes 32 active chapters (23 for JEE Main and 31 for JEE Advanced) organized across Physical Chemistry, Inorganic Chemistry, Organic Chemistry, and Practical Chemistry. Track all of them with our Syllabus Tracker feature."
     }
   ]
 };
@@ -116,7 +116,7 @@ export const MATHEMATICS_FAQS = {
     },
     {
       question: "How many chapters are in JEE Maths syllabus?",
-      answer: "JEE Mathematics contains 29 chapters: 14 from Class 11 (Algebra, Trigonometry, Coordinate Geometry basics, Calculus introduction) and 15 from Class 12 (Advanced Calculus, 3D Geometry, Vectors, Probability). Monitor your chapter-wise preparation using our Syllabus Tracker."
+      answer: "JEE Mathematics includes 27 active chapters across both JEE Main and JEE Advanced (plus 4 archived historical chapters) organized into Algebra, Trigonometry, Coordinate Geometry, Calculus, Vector & 3D Geometry, and Statistics & Probability. Monitor your chapter-wise preparation using our Syllabus Tracker."
     }
   ]
 };
