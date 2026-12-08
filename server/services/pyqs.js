@@ -51,6 +51,23 @@ export const pyqsService = {
   baseUrl: BACKEND_API_URL,
 
   /**
+   * Fetches the canonical v2 syllabus taxonomy (SSOT) from the Go backend.
+   * Cached in Next.js Data Cache for 24h and tagged with ['syllabus'] for on-demand revalidation.
+   */
+  async getSyllabus(fetchOptions = {}) {
+    const headers = attachServiceToken(new Headers(fetchOptions.headers), 'backend-service');
+    const res = await loggedFetch(`${BACKEND_API_URL}/syllabus`, {
+      headers,
+      next: { revalidate: 86400, tags: ['syllabus'] },
+      ...fetchOptions,
+    });
+    if (!res.ok) {
+      throw new Error(`Failed to fetch SSOT syllabus taxonomy: ${res.status} ${res.statusText}`);
+    }
+    return res.json();
+  },
+
+  /**
    * Fetches paginated papers catalog.
    * Default caching: caller can pass `{ next: { revalidate: 300 } }` or `{ cache: 'no-store' }`.
    */

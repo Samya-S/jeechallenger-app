@@ -25,7 +25,7 @@ export const HOMEPAGE_FAQS = {
     },
     {
       question: "How do I track my JEE preparation progress?",
-      answer: "Use the Syllabus Tracker feature to monitor your preparation across all 88 chapters of Physics (29 chapters), Chemistry (30 chapters), and Mathematics (29 chapters). Mark your progress for Theory, PYQs, and Revision separately, and visualize your completion percentage with progress indicators."
+      answer: "Use the Syllabus Tracker feature to monitor your preparation across all 88 active JEE chapters — Physics (29 chapters), Chemistry (32 chapters), and Mathematics (27 chapters) — with instant target filtering for JEE Main (79), JEE Advanced (85), or Combined. Mark your progress for Theory, PYQs, and Revision separately, and visualize your completion percentage with progress indicators."
     },
     {
       question: "Are previous year questions important for JEE?",
@@ -175,7 +175,7 @@ export const SYLLABUS_TRACKER_FAQS = {
   questions: [
     {
       question: "How does the JEE Syllabus Tracker work?",
-      answer: "The Syllabus Tracker helps you monitor preparation progress across all 88 chapters of Physics (29), Chemistry (30), and Mathematics (29). Mark each chapter's completion for Theory, PYQs, and Revision separately. View subject-wise and overall progress with visual indicators. All data is saved locally in your browser."
+      answer: "The Syllabus Tracker helps you monitor preparation progress across all 88 active chapters of Physics (29), Chemistry (32), and Mathematics (27), with one-click filtering for JEE Main (79 chapters), JEE Advanced (85 chapters), or Combined. Mark each chapter's completion for Theory, PYQs, and Revision separately, view subject-wise and overall progress, or export/sync your data across devices."
     },
     {
       question: "Can I export my syllabus tracker progress?",

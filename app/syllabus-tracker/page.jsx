@@ -3,17 +3,18 @@ import SyllabusTrackerComponent from './SyllabusTrackerComponent';
 import StructuredData from '@/components/common/StructuredData';
 import { SYLLABUS_TRACKER_FAQS } from '@/data/faq-data';
 import { ogImageMeta } from '@/utils/og-metadata';
+import { pyqsService } from '@/server/services/pyqs';
 
 const pageOg = ogImageMeta({
   title: 'Syllabus Tracker',
-  subtitle: 'Track Theory, PYQs & Revision across all 88 chapters',
+  subtitle: 'Track Theory, PYQs & Revision for JEE Main & Advanced',
   theme: 'syllabus',
   alt: 'JEE Syllabus Tracker - Track Your Preparation Progress',
 });
 
 export const metadata = {
   title: 'Syllabus Tracker | JEE Challenger',
-  description: 'Track your JEE preparation progress free across 88 chapters of Physics, Chemistry & Maths. Monitor Theory, PYQs & Revision completion. Visual progress indicators, export/import data. Stay organized and ace JEE! Start tracking now.',
+  description: 'Track your JEE Main & Advanced preparation across all 88 active chapters (Physics 29, Chemistry 32, Mathematics 27). Filter by JEE Main, JEE Advanced, or Combined syllabus and monitor Theory, PYQs & Revision.',
   alternates: {
     canonical: '/syllabus-tracker',
   },
@@ -23,7 +24,7 @@ export const metadata = {
   },
   openGraph: {
     title: 'Syllabus Tracker | JEE Challenger',
-    description: 'Track your JEE preparation progress free across 88 chapters of Physics, Chemistry & Maths. Monitor Theory, PYQs & Revision completion. Visual progress indicators, export/import data. Stay organized and ace JEE! Start tracking now.',
+    description: 'Track your JEE Main & Advanced preparation across all 88 active chapters (Physics 29, Chemistry 32, Mathematics 27). Filter by JEE Main, JEE Advanced, or Combined syllabus and monitor Theory, PYQs & Revision.',
     url: '/syllabus-tracker',
     siteName: "JEE Challenger",
     images: pageOg.images,
@@ -33,12 +34,13 @@ export const metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Syllabus Tracker | JEE Challenger',
-    description: 'Track your JEE preparation progress free across 88 chapters of Physics, Chemistry & Maths. Monitor Theory, PYQs & Revision completion. Visual progress indicators, export/import data. Stay organized and ace JEE! Start tracking now.',
+    description: 'Track your JEE Main & Advanced preparation across all 88 active chapters (Physics 29, Chemistry 32, Mathematics 27). Filter by JEE Main, JEE Advanced, or Combined syllabus and monitor Theory, PYQs & Revision.',
     images: pageOg.twitterImages,
   },
 };
 
-export default function SyllabusTrackerPage() {
+export default async function SyllabusTrackerPage() {
+  const taxonomy = await pyqsService.getSyllabus();
   return (
     <>
       {/* Structured Data for SEO */}
@@ -56,10 +58,10 @@ export default function SyllabusTrackerPage() {
         type="softwareApplication" 
         data={{
           name: "JEE Syllabus Tracker",
-          description: "Free online progress tracking tool for JEE preparation covering all 88 chapters of Physics, Chemistry, and Mathematics",
+          description: "Free online progress tracking tool for JEE Main & Advanced covering Physics (29), Chemistry (32), and Mathematics (27) active chapters",
           price: "0",
           features: [
-            "88 Chapter Coverage",
+            "JEE Main & Advanced Exam Target Filters",
             "Theory Progress Tracking",
             "PYQ Completion Tracking",
             "Revision Status Monitor",
@@ -75,7 +77,7 @@ export default function SyllabusTrackerPage() {
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
         </div>
       }>
-        <SyllabusTrackerComponent />
+        <SyllabusTrackerComponent taxonomy={taxonomy} />
       </Suspense>
     </>
   );

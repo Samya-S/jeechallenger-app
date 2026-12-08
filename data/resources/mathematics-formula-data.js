@@ -1,6 +1,7 @@
-// Mathematics Formula Data — chapters match syllabusData.js exactly (29 chapters)
+// Mathematics Formula Data — aligned with JEE Syllabus Taxonomy v2 (chapter_id SSOT, 31 chapters)
 const MathematicsFormulaData = [
   {
+    chapter_id: "math-sets",
     chapter: "Sets",
     formulas: [
       { name: "Subset", latex: "A \\subseteq B \\Leftrightarrow \\forall x \\in A,\\; x \\in B", description: "Every element of A is in B" },
@@ -15,18 +16,22 @@ const MathematicsFormulaData = [
     ]
   },
   {
+    chapter_id: "math-relations-functions",
     chapter: "Relations and Functions",
     formulas: [
       { name: "Number of Relations", latex: "\\text{From A to B: } 2^{|A|\\times|B|}", description: "Each ordered pair is either included or not" },
       { name: "Number of Functions", latex: "\\text{From A to B: } |B|^{|A|}", description: "Each element of A maps to one of |B| elements" },
       { name: "Number of One-One Functions", latex: "\\text{From A to B: } ^{|B|}P_{|A|} = \\frac{|B|!}{(|B|-|A|)!}", description: "Only possible when |B| ≥ |A|" },
+      { name: "Types of Functions (Injective / Surjective)", latex: "\\text{Injective: }f(x_1)=f(x_2)\\Rightarrow x_1=x_2;\\quad\\text{Surjective: }\\text{Range}=\\text{Codomain}", description: "Bijective = injective + surjective (invertible)" },
       { name: "Composition of Functions", latex: "(g \\circ f)(x) = g(f(x))", description: "Apply f first, then g" },
       { name: "Inverse Function Condition", latex: "f^{-1}\\text{ exists iff }f\\text{ is bijective (one-one and onto)}", description: "Bijective = injective + surjective" },
       { name: "Equivalence Relation", latex: "\\text{Reflexive}\\;(aRa) + \\text{Symmetric}\\;(aRb\\Rightarrow bRa) + \\text{Transitive}\\;(aRb,bRc\\Rightarrow aRc)", description: "All three properties together" },
+      { name: "Even, Odd & Periodic Functions", latex: "f(-x)=\\pm f(x);\\quad f(x+T)=f(x)\\;\\forall x", description: "Smallest positive T is fundamental period" },
     ]
   },
   {
-    chapter: "Trigonometric Functions",
+    chapter_id: "math-trigonometric-functions",
+    chapter: "Trigonometric Functions and Equations",
     formulas: [
       { name: "Pythagorean Identities", latex: "\\sin^2\\theta + \\cos^2\\theta = 1,\\quad 1+\\tan^2\\theta = \\sec^2\\theta,\\quad 1+\\cot^2\\theta = \\csc^2\\theta", description: "Fundamental identities derived from unit circle" },
       { name: "Angle Sum (sin)", latex: "\\sin(A \\pm B) = \\sin A\\cos B \\pm \\cos A\\sin B", description: "Addition and subtraction formula" },
@@ -43,6 +48,7 @@ const MathematicsFormulaData = [
     ]
   },
   {
+    chapter_id: "math-mathematical-induction",
     chapter: "Principle of Mathematical Induction",
     formulas: [
       { name: "Sum of first n natural numbers", latex: "\\sum_{k=1}^n k = \\frac{n(n+1)}{2}", description: "Proved by induction; Gauss's formula" },
@@ -53,7 +59,8 @@ const MathematicsFormulaData = [
     ]
   },
   {
-    chapter: "Complex Numbers and Quadratic Equations",
+    chapter_id: "math-complex-numbers",
+    chapter: "Complex Numbers",
     formulas: [
       { name: "Imaginary Unit", latex: "i = \\sqrt{-1},\\quad i^2=-1,\\quad i^3=-i,\\quad i^4=1", description: "Powers of i repeat with period 4" },
       { name: "Modulus", latex: "|z| = |a+ib| = \\sqrt{a^2+b^2}", description: "Distance from origin in Argand plane" },
@@ -62,12 +69,21 @@ const MathematicsFormulaData = [
       { name: "De Moivre's Theorem", latex: "(\\cos\\theta + i\\sin\\theta)^n = \\cos n\\theta + i\\sin n\\theta", description: "For integer n; used to find nth roots" },
       { name: "Conjugate", latex: "\\bar{z} = a-ib,\\quad z\\bar{z} = |z|^2 = a^2+b^2", description: "Reflect across real axis" },
       { name: "Cube Roots of Unity", latex: "\\omega = e^{2\\pi i/3} = \\frac{-1+i\\sqrt3}{2},\\quad 1+\\omega+\\omega^2=0,\\quad\\omega^3=1", description: "ω and ω² are the complex cube roots; ω² = conjugate of ω" },
-      { name: "Quadratic Formula", latex: "x = \\frac{-b \\pm \\sqrt{b^2-4ac}}{2a}", description: "Solutions of ax² + bx + c = 0" },
-      { name: "Discriminant", latex: "D = b^2-4ac:\\quad D>0\\text{ (real distinct)},\\;D=0\\text{ (equal)},\\;D<0\\text{ (complex)}", description: "Nature of roots of quadratic" },
-      { name: "Vieta's Formulas (Quadratic)", latex: "\\alpha+\\beta = -\\frac{b}{a},\\quad \\alpha\\beta = \\frac{c}{a}", description: "Sum and product of roots" },
     ]
   },
   {
+    chapter_id: "math-quadratic-equations",
+    chapter: "Quadratic Equations",
+    formulas: [
+      { name: "Quadratic Formula", latex: "x = \\frac{-b \\pm \\sqrt{b^2-4ac}}{2a}", description: "Solutions of ax² + bx + c = 0" },
+      { name: "Discriminant", latex: "D = b^2-4ac:\\quad D>0\\text{ (real distinct)},\\;D=0\\text{ (equal)},\\;D<0\\text{ (complex)}", description: "Nature of roots of quadratic" },
+      { name: "Vieta's Formulas (Quadratic)", latex: "\\alpha+\\beta = -\\frac{b}{a},\\quad \\alpha\\beta = \\frac{c}{a}", description: "Sum and product of roots" },
+      { name: "Location of Roots (both > k)", latex: "D\\geq0,\\quad a\\cdot f(k) > 0,\\quad -\\frac{b}{2a} > k", description: "Parabola value and vertex condition w.r.t. point k" },
+      { name: "Common Roots Condition", latex: "(a_1b_2-a_2b_1)(b_1c_2-b_2c_1) = (c_1a_2-c_2a_1)^2", description: "Condition for two quadratics to share one root" },
+    ]
+  },
+  {
+    chapter_id: "math-linear-inequalities",
     chapter: "Linear Inequalities",
     formulas: [
       { name: "Absolute Value Inequality", latex: "|x| < a \\Rightarrow -a < x < a,\\quad |x| > a \\Rightarrow x < -a \\text{ or } x > a", description: "a > 0; open intervals" },
@@ -77,6 +93,7 @@ const MathematicsFormulaData = [
     ]
   },
   {
+    chapter_id: "math-permutations-combinations",
     chapter: "Permutations and Combinations",
     formulas: [
       { name: "Factorial", latex: "n! = n\\cdot(n-1)\\cdot(n-2)\\cdots2\\cdot1,\\quad 0! = 1", description: "Grows rapidly: 10! = 3,628,800" },
@@ -90,6 +107,7 @@ const MathematicsFormulaData = [
     ]
   },
   {
+    chapter_id: "math-binomial-theorem",
     chapter: "Binomial Theorem",
     formulas: [
       { name: "Binomial Theorem", latex: "(a+b)^n = \\sum_{r=0}^n \\binom{n}{r} a^{n-r}b^r", description: "Expansion of (a+b)^n for non-negative integer n" },
@@ -103,6 +121,7 @@ const MathematicsFormulaData = [
     ]
   },
   {
+    chapter_id: "math-sequences-series",
     chapter: "Sequences and Series",
     formulas: [
       { name: "AP — nth Term", latex: "a_n = a + (n-1)d", description: "a = first term; d = common difference" },
@@ -118,6 +137,7 @@ const MathematicsFormulaData = [
     ]
   },
   {
+    chapter_id: "math-straight-lines",
     chapter: "Straight Lines",
     formulas: [
       { name: "Slope of Line", latex: "m = \\tan\\theta = \\frac{y_2-y_1}{x_2-x_1}", description: "θ = angle with positive x-axis" },
@@ -133,44 +153,57 @@ const MathematicsFormulaData = [
     ]
   },
   {
-    chapter: "Conic Sections",
+    chapter_id: "math-circles",
+    chapter: "Circles",
     formulas: [
-      { name: "Circle", latex: "(x-h)^2+(y-k)^2 = r^2", description: "Center (h,k), radius r" },
+      { name: "Circle (Standard Form)", latex: "(x-h)^2+(y-k)^2 = r^2", description: "Center (h,k), radius r" },
       { name: "General Circle Equation", latex: "x^2+y^2+2gx+2fy+c = 0", description: "Center (−g,−f); radius = √(g²+f²−c)" },
+      { name: "Tangent at Point (x₁,y₁)", latex: "xx_1+yy_1+g(x+x_1)+f(y+y_1)+c = 0", description: "Valid for any point (x₁,y₁) on the circle" },
+      { name: "Orthogonal Circles Condition", latex: "2g_1g_2+2f_1f_2 = c_1+c_2", description: "Angles between tangents at intersection is 90°" },
+    ]
+  },
+  {
+    chapter_id: "math-parabola",
+    chapter: "Parabola",
+    formulas: [
       { name: "Parabola (standard)", latex: "y^2 = 4ax", description: "Focus (a,0); directrix x=−a; axis along x-axis" },
       { name: "Parabola — Other Forms", latex: "y^2=-4ax,\\;x^2=4ay,\\;x^2=-4ay", description: "Corresponding foci and directrices" },
+      { name: "Focal Chord (Parabola)", latex: "\\frac{1}{SP}+\\frac{1}{SQ} = \\frac{1}{a}", description: "P, Q are ends of focal chord; S is focus" },
+      { name: "Parametric Tangent (Parabola)", latex: "ty = x + at^2", description: "Tangent at point (at², 2at)" },
+    ]
+  },
+  {
+    chapter_id: "math-ellipse",
+    chapter: "Ellipse",
+    formulas: [
       { name: "Ellipse (standard)", latex: "\\frac{x^2}{a^2}+\\frac{y^2}{b^2} = 1,\\quad a > b > 0", description: "Foci: (±c,0); c²=a²−b²; e=c/a<1" },
       { name: "Ellipse — Key Relations", latex: "b^2 = a^2(1-e^2),\\quad e = \\frac{c}{a} < 1", description: "e = eccentricity; b²+c²=a²" },
-      { name: "Hyperbola (standard)", latex: "\\frac{x^2}{a^2}-\\frac{y^2}{b^2} = 1", description: "Foci: (±c,0); c²=a²+b²; e=c/a>1" },
-      { name: "Hyperbola — Asymptotes", latex: "y = \\pm\\frac{b}{a}x", description: "Lines approached but never touched" },
-      { name: "Rectangular Hyperbola", latex: "xy = c^2", description: "Asymptotes are coordinate axes; eccentricity = √2" },
-      { name: "Focal Chord (Parabola)", latex: "\\frac{1}{SP}+\\frac{1}{SQ} = \\frac{1}{a}", description: "P, Q are ends of focal chord; S is focus" },
+      { name: "Focal Property of Ellipse", latex: "PS + PS' = 2a", description: "Sum of distances from any point to both foci is constant" },
+      { name: "Director Circle (Ellipse)", latex: "x^2+y^2 = a^2+b^2", description: "Locus of intersection of perpendicular tangents" },
     ]
   },
   {
-    chapter: "Introduction to Three Dimensional Geometry",
+    chapter_id: "math-hyperbola",
+    chapter: "Hyperbola",
     formulas: [
-      { name: "Distance in 3D", latex: "PQ = \\sqrt{(x_2-x_1)^2+(y_2-y_1)^2+(z_2-z_1)^2}", description: "3D extension of distance formula" },
-      { name: "Section Formula (3D)", latex: "P = \\left(\\frac{mx_2+nx_1}{m+n},\\frac{my_2+ny_1}{m+n},\\frac{mz_2+nz_1}{m+n}\\right)", description: "Internal division in ratio m:n" },
-      { name: "Centroid of Triangle (3D)", latex: "G = \\left(\\frac{x_1+x_2+x_3}{3},\\frac{y_1+y_2+y_3}{3},\\frac{z_1+z_2+z_3}{3}\\right)", description: "Average of all three vertices" },
-      { name: "Direction Cosines", latex: "l^2+m^2+n^2 = 1,\\quad l=\\cos\\alpha,\\;m=\\cos\\beta,\\;n=\\cos\\gamma", description: "α,β,γ = angles with x,y,z axes" },
-      { name: "Direction Ratios to Direction Cosines", latex: "l = \\frac{a}{\\sqrt{a^2+b^2+c^2}},\\;m=\\frac{b}{\\sqrt{...}},\\;n=\\frac{c}{\\sqrt{...}}", description: "(a,b,c) are direction ratios" },
+      { name: "Hyperbola (standard)", latex: "\\frac{x^2}{a^2}-\\frac{y^2}{b^2} = 1", description: "Foci: (±c,0); c²=a²+b²; e=c/a>1" },
+      { name: "Hyperbola — Asymptotes", latex: "y = \\pm\\frac{b}{a}x", description: "Lines approached at infinity" },
+      { name: "Rectangular Hyperbola", latex: "xy = c^2", description: "Asymptotes are coordinate axes; eccentricity = √2" },
     ]
   },
   {
-    chapter: "Limits and Derivatives",
+    chapter_id: "math-limits",
+    chapter: "Limits",
     formulas: [
       { name: "Standard Limit", latex: "\\lim_{x\\to0}\\frac{\\sin x}{x} = 1", description: "x must be in radians; fundamental trigonometric limit" },
       { name: "Standard Limit (exponential)", latex: "\\lim_{x\\to0}\\frac{e^x-1}{x} = 1,\\quad\\lim_{x\\to0}\\frac{\\ln(1+x)}{x} = 1", description: "Exponential and log limits" },
       { name: "Standard Limit (algebraic)", latex: "\\lim_{x\\to a}\\frac{x^n-a^n}{x-a} = na^{n-1}", description: "Works for all real n" },
+      { name: "Euler Limit (1^∞ form)", latex: "\\lim_{x\\to a} f(x)^{g(x)} = e^{\\lim_{x\\to a} g(x)[f(x)-1]}", description: "When f(x)→1 and g(x)→∞" },
       { name: "L'Hôpital's Rule", latex: "\\lim_{x\\to a}\\frac{f(x)}{g(x)} = \\lim_{x\\to a}\\frac{f'(x)}{g'(x)},\\quad\\text{if }\\frac{0}{0}\\text{ or }\\frac{\\infty}{\\infty}", description: "Differentiate numerator and denominator separately" },
-      { name: "Derivative from First Principles", latex: "f'(x) = \\lim_{h\\to0}\\frac{f(x+h)-f(x)}{h}", description: "Definition of derivative" },
-      { name: "Power Rule", latex: "\\frac{d}{dx}(x^n) = nx^{n-1}", description: "For all real n" },
-      { name: "Product Rule", latex: "(uv)' = u'v + uv'", description: "Derivative of product of two functions" },
-      { name: "Quotient Rule", latex: "\\left(\\frac{u}{v}\\right)' = \\frac{u'v - uv'}{v^2}", description: "Derivative of quotient; v ≠ 0" },
     ]
   },
   {
+    chapter_id: "math-mathematical-reasoning",
     chapter: "Mathematical Reasoning",
     formulas: [
       { name: "Negation", latex: "\\sim p\\;(\\text{not }p)", description: "True when p is false; false when p is true" },
@@ -183,6 +216,7 @@ const MathematicsFormulaData = [
     ]
   },
   {
+    chapter_id: "math-statistics",
     chapter: "Statistics",
     formulas: [
       { name: "Mean", latex: "\\bar{x} = \\frac{\\sum x_i}{n} = \\frac{\\sum f_i x_i}{\\sum f_i}", description: "Arithmetic average; second form for frequency distribution" },
@@ -195,27 +229,7 @@ const MathematicsFormulaData = [
     ]
   },
   {
-    chapter: "Probability",
-    formulas: [
-      { name: "Classical Probability", latex: "P(A) = \\frac{n(A)}{n(S)}", description: "Favorable outcomes / total equally likely outcomes" },
-      { name: "Complementary Events", latex: "P(A') = 1 - P(A)", description: "P(A) + P(A') = 1 always" },
-      { name: "Addition Rule", latex: "P(A\\cup B) = P(A)+P(B)-P(A\\cap B)", description: "For mutually exclusive: P(A∩B) = 0" },
-      { name: "Conditional Probability", latex: "P(A|B) = \\frac{P(A\\cap B)}{P(B)},\\quad P(B)\\neq0", description: "Probability of A given B has occurred" },
-      { name: "Multiplication Rule", latex: "P(A\\cap B) = P(A)\\cdot P(B|A) = P(B)\\cdot P(A|B)", description: "Joint probability" },
-      { name: "Independent Events", latex: "P(A\\cap B) = P(A)\\cdot P(B)", description: "A and B are independent iff this holds" },
-    ]
-  },
-  {
-    chapter: "Relations and Functions (Advanced)",
-    formulas: [
-      { name: "Types of Functions", latex: "\\text{Injective (1-1): }f(x_1)=f(x_2)\\Rightarrow x_1=x_2", description: "Each output comes from at most one input" },
-      { name: "Surjective (Onto)", latex: "\\forall y\\in B,\\;\\exists x\\in A:\\;f(x)=y", description: "Every element of codomain is in range" },
-      { name: "Bijective", latex: "\\text{One-one}\\;(\\text{injective}) + \\text{onto}\\;(\\text{surjective})", description: "Perfect pairing; invertible" },
-      { name: "Even and Odd Functions", latex: "f(-x)=f(x)\\text{ (even)};\\quad f(-x)=-f(x)\\text{ (odd)}", description: "Even: symmetric about y-axis; Odd: 180° rotational symmetry" },
-      { name: "Periodic Function", latex: "f(x+T) = f(x)\\;\\forall x,\\quad T = \\text{period}", description: "Smallest positive T is the fundamental period" },
-    ]
-  },
-  {
+    chapter_id: "math-inverse-trig",
     chapter: "Inverse Trigonometric Functions",
     formulas: [
       { name: "Domain and Range", latex: "\\sin^{-1}x: [-1,1]\\to[-\\tfrac{\\pi}{2},\\tfrac{\\pi}{2}],\\quad\\cos^{-1}x:[-1,1]\\to[0,\\pi]", description: "Principal value branches" },
@@ -228,6 +242,7 @@ const MathematicsFormulaData = [
     ]
   },
   {
+    chapter_id: "math-matrices",
     chapter: "Matrices",
     formulas: [
       { name: "Matrix Addition/Subtraction", latex: "(A \\pm B)_{ij} = A_{ij} \\pm B_{ij}", description: "Same order matrices; element-wise operation" },
@@ -240,6 +255,7 @@ const MathematicsFormulaData = [
     ]
   },
   {
+    chapter_id: "math-determinants",
     chapter: "Determinants",
     formulas: [
       { name: "2×2 Determinant", latex: "\\det\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix} = ad-bc", description: "Product of main diagonal minus anti-diagonal" },
@@ -253,6 +269,7 @@ const MathematicsFormulaData = [
     ]
   },
   {
+    chapter_id: "math-continuity-differentiability",
     chapter: "Continuity and Differentiability",
     formulas: [
       { name: "Continuity Condition", latex: "f\\text{ continuous at }x=a \\Leftrightarrow \\lim_{x\\to a}f(x) = f(a)", description: "Left limit = right limit = value at a" },
@@ -267,6 +284,7 @@ const MathematicsFormulaData = [
     ]
   },
   {
+    chapter_id: "math-application-of-derivatives",
     chapter: "Application of Derivatives",
     formulas: [
       { name: "Equation of Tangent", latex: "y - y_1 = f'(x_1)(x - x_1)", description: "Slope = f'(x₁) at point (x₁, y₁)" },
@@ -280,20 +298,31 @@ const MathematicsFormulaData = [
     ]
   },
   {
-    chapter: "Integrals",
+    chapter_id: "math-indefinite-integrals",
+    chapter: "Indefinite Integrals",
     formulas: [
-      { name: "Fundamental Theorem of Calculus", latex: "\\int_a^b f(x)\\,dx = F(b)-F(a),\\quad F'(x)=f(x)", description: "Connects differentiation and integration" },
       { name: "Power Rule (Integration)", latex: "\\int x^n\\,dx = \\frac{x^{n+1}}{n+1} + C,\\quad n\\neq-1", description: "Add 1 to power, divide by new power" },
       { name: "Standard Integrals", latex: "\\int e^x dx = e^x+C,\\;\\int\\frac{1}{x}dx = \\ln|x|+C,\\;\\int\\sin x\\,dx = -\\cos x+C", description: "Most frequently used" },
       { name: "Integration by Parts", latex: "\\int u\\,dv = uv - \\int v\\,du", description: "ILATE: Inverse trig > Log > Algebraic > Trig > Exponential (choose u)" },
       { name: "Substitution", latex: "\\int f(g(x))g'(x)\\,dx = \\int f(t)\\,dt,\\quad t=g(x)", description: "Reversal of chain rule" },
       { name: "Partial Fractions", latex: "\\frac{P(x)}{Q(x)} = \\frac{A}{x-a}+\\frac{B}{x-b}+...", description: "When degree of P < degree of Q and Q factorises" },
-      { name: "King's Property", latex: "\\int_a^b f(x)\\,dx = \\int_a^b f(a+b-x)\\,dx", description: "Substitute x → a+b−x; very useful for definite integrals" },
-      { name: "Even/Odd Function Property", latex: "\\int_{-a}^a f(x)\\,dx = \\begin{cases}2\\int_0^a f\\,dx & f\\text{ even}\\\\0 & f\\text{ odd}\\end{cases}", description: "Simplifies symmetric integrals" },
+      { name: "e^x [f(x) + f'(x)]", latex: "\\int e^x[f(x)+f'(x)]\\,dx = e^x f(x) + C", description: "High-frequency JEE Main & Advanced pattern" },
     ]
   },
   {
-    chapter: "Application of Integrals",
+    chapter_id: "math-definite-integrals",
+    chapter: "Definite Integrals",
+    formulas: [
+      { name: "Fundamental Theorem of Calculus", latex: "\\int_a^b f(x)\\,dx = F(b)-F(a),\\quad F'(x)=f(x)", description: "Connects differentiation and integration" },
+      { name: "King's Property", latex: "\\int_a^b f(x)\\,dx = \\int_a^b f(a+b-x)\\,dx", description: "Substitute x → a+b−x; very useful for definite integrals" },
+      { name: "Even/Odd Function Property", latex: "\\int_{-a}^a f(x)\\,dx = \\begin{cases}2\\int_0^a f\\,dx & f\\text{ even}\\\\0 & f\\text{ odd}\\end{cases}", description: "Simplifies symmetric integrals" },
+      { name: "Leibnitz Rule (Differentiation under Integral)", latex: "\\frac{d}{dx}\\int_{g(x)}^{h(x)} f(t)\\,dt = f(h(x))h'(x) - f(g(x))g'(x)", description: "Differentiating definite integrals with variable limits" },
+      { name: "Walli's Reduction Formula", latex: "\\int_0^{\\pi/2}\\sin^n x\\,dx = \\frac{n-1}{n}\\cdot\\frac{n-3}{n-2}\\cdots K", description: "K = π/2 for even n; K = 1 for odd n" },
+    ]
+  },
+  {
+    chapter_id: "math-area-under-curves",
+    chapter: "Area Under Curves (Application of Integrals)",
     formulas: [
       { name: "Area under Curve", latex: "A = \\int_a^b |f(x)|\\,dx", description: "Absolute value ensures positive area" },
       { name: "Area between Two Curves", latex: "A = \\int_a^b [f(x)-g(x)]\\,dx,\\quad f(x)\\geq g(x)\\text{ on }[a,b]", description: "Upper curve minus lower curve" },
@@ -303,6 +332,7 @@ const MathematicsFormulaData = [
     ]
   },
   {
+    chapter_id: "math-differential-equations",
     chapter: "Differential Equations",
     formulas: [
       { name: "Order and Degree", latex: "\\text{Order: highest derivative; Degree: power of highest derivative (after rationalising)}", description: "Degree defined only for polynomial differential equations" },
@@ -315,6 +345,7 @@ const MathematicsFormulaData = [
     ]
   },
   {
+    chapter_id: "math-vector-algebra",
     chapter: "Vector Algebra",
     formulas: [
       { name: "Magnitude of Vector", latex: "|\\vec{a}| = \\sqrt{a_x^2+a_y^2+a_z^2}", description: "Length of vector \\vec{a} = a_x\\hat{i}+a_y\\hat{j}+a_z\\hat{k}" },
@@ -328,8 +359,10 @@ const MathematicsFormulaData = [
     ]
   },
   {
+    chapter_id: "math-3d-geometry",
     chapter: "Three Dimensional Geometry",
     formulas: [
+      { name: "Distance & Direction Cosines in 3D", latex: "l^2+m^2+n^2 = 1,\\quad PQ = \\sqrt{(x_2-x_1)^2+(y_2-y_1)^2+(z_2-z_1)^2}", description: "Fundamental 3D metric & direction cosine identity" },
       { name: "Equation of Line (Vector Form)", latex: "\\vec{r} = \\vec{a} + \\lambda\\vec{b}", description: "\\vec{a} = position vector of point on line; \\vec{b} = direction vector" },
       { name: "Equation of Line (Cartesian)", latex: "\\frac{x-x_1}{l} = \\frac{y-y_1}{m} = \\frac{z-z_1}{n}", description: "(l,m,n) = direction cosines or ratios" },
       { name: "Angle between Two Lines", latex: "\\cos\\theta = |l_1l_2+m_1m_2+n_1n_2|", description: "Acute angle between lines with direction cosines (l₁,m₁,n₁) and (l₂,m₂,n₂)" },
@@ -342,6 +375,7 @@ const MathematicsFormulaData = [
     ]
   },
   {
+    chapter_id: "math-linear-programming",
     chapter: "Linear Programming",
     formulas: [
       { name: "Objective Function", latex: "Z = ax + by,\\text{ maximise or minimise}", description: "Linear function to optimise" },
@@ -351,8 +385,11 @@ const MathematicsFormulaData = [
     ]
   },
   {
-    chapter: "Probability (Advanced)",
+    chapter_id: "math-probability",
+    chapter: "Probability",
     formulas: [
+      { name: "Classical & Addition Rule", latex: "P(A\\cup B) = P(A)+P(B)-P(A\\cap B),\\quad P(A')=1-P(A)", description: "For mutually exclusive: P(A∩B) = 0" },
+      { name: "Conditional Probability & Independence", latex: "P(A|B) = \\frac{P(A\\cap B)}{P(B)};\\quad P(A\\cap B)=P(A)P(B)\\text{ (independent)}", description: "Probability of A given B has occurred" },
       { name: "Bayes' Theorem", latex: "P(A_i|B) = \\frac{P(A_i)P(B|A_i)}{\\sum_j P(A_j)P(B|A_j)}", description: "Posterior probability; updates prior with evidence" },
       { name: "Total Probability Theorem", latex: "P(B) = \\sum_{i=1}^n P(A_i)P(B|A_i)", description: "A₁, A₂,..., Aₙ form a partition of sample space" },
       { name: "Binomial Distribution", latex: "P(X=r) = \\binom{n}{r}p^r q^{n-r},\\quad q=1-p", description: "n = trials, p = success probability, r = successes" },

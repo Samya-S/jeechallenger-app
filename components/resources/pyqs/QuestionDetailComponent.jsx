@@ -265,7 +265,7 @@ export default function QuestionDetailComponent({ question }) {
           />
 
           <Link
-            href={`/previous-year-questions?subject=${question.subject || "ALL"}&chapter=${encodeURIComponent(question.chapter || "ALL")}`}
+            href={`/previous-year-questions?subject=${encodeURIComponent(question.subject || "ALL")}&chapter_id=${encodeURIComponent(question.chapter_id || "ALL")}`}
             className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 shadow-sm transition-all whitespace-nowrap shrink-0"
           >
             <ArrowLeft className="w-3.5 h-3.5 shrink-0" />

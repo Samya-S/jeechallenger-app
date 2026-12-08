@@ -1,3 +1,5 @@
+import { normalizeProgressV1ToV2 } from '@/utils/syllabus-helpers';
+
 // Utility functions for progress tracking and localStorage management
 
 export const LEGACY_STORAGE_KEY = 'jee_syllabus_progress';
@@ -273,10 +275,13 @@ export const exportProgress = (userId) => {
 /**
  * Import progress data from JSON
  */
-export const importProgress = (userId, jsonString) => {
+export const importProgress = (userId, jsonString, taxonomy = null) => {
   try {
-    const data = JSON.parse(jsonString);
-    saveProgressData(userId, data);
+    const parsed = JSON.parse(jsonString);
+    const dataToSave = taxonomy
+      ? normalizeProgressV1ToV2(taxonomy, parsed).progress
+      : parsed;
+    saveProgressData(userId, dataToSave);
     return true;
   } catch (error) {
     console.error('Error importing progress data:', error);

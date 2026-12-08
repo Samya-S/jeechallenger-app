@@ -1,14 +1,15 @@
 'use client';
 
 import React from 'react';
-import { SYLLABUS_DATA } from '@/data/syllabus-data';
 import { calculateSubjectProgress } from '../progressUtils';
 
 export default function SyllabusOverviewCard({
   overallStats,
   statusSummary,
   progressData,
+  syllabusData = {},
 }) {
+  const totalChapters = statusSummary?.all || 0;
   return (
     <div className="bg-white dark:bg-gray-900 rounded-3xl shadow-md shadow-slate-200/70 dark:shadow-none border border-slate-200 dark:border-gray-800 p-6 sm:p-8 mb-6">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
@@ -44,7 +45,7 @@ export default function SyllabusOverviewCard({
           <div className="grid grid-cols-3 gap-2.5 pt-1">
             <div className="p-3 rounded-2xl bg-slate-50 dark:bg-[#0d1320] border border-slate-200 dark:border-gray-800">
               <div className="text-base sm:text-lg font-bold text-blue-600 dark:text-blue-400">
-                {statusSummary.totalTheory}/88
+                {statusSummary.totalTheory}/{totalChapters}
               </div>
               <div className="text-xs font-medium text-gray-500 dark:text-gray-400">
                 Theory Done
@@ -52,7 +53,7 @@ export default function SyllabusOverviewCard({
             </div>
             <div className="p-3 rounded-2xl bg-slate-50 dark:bg-[#0d1320] border border-slate-200 dark:border-gray-800">
               <div className="text-base sm:text-lg font-bold text-orange-600 dark:text-orange-400">
-                {statusSummary.totalPyqs}/88
+                {statusSummary.totalPyqs}/{totalChapters}
               </div>
               <div className="text-xs font-medium text-gray-500 dark:text-gray-400">
                 PYQs Done
@@ -60,7 +61,7 @@ export default function SyllabusOverviewCard({
             </div>
             <div className="p-3 rounded-2xl bg-slate-50 dark:bg-[#0d1320] border border-slate-200 dark:border-gray-800">
               <div className="text-base sm:text-lg font-bold text-emerald-600 dark:text-emerald-400">
-                {statusSummary.totalRevision}/88
+                {statusSummary.totalRevision}/{totalChapters}
               </div>
               <div className="text-xs font-medium text-gray-500 dark:text-gray-400">
                 Revision Done
@@ -71,7 +72,7 @@ export default function SyllabusOverviewCard({
 
         {/* Right: 3 Subject Progress Cards with Open-Bottom Circular Arc */}
         <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-          {Object.entries(SYLLABUS_DATA).map(([subjectKey, subjectObj]) => {
+          {Object.entries(syllabusData).map(([subjectKey, subjectObj]) => {
             const st = calculateSubjectProgress(subjectKey, subjectObj.chapters, progressData);
             const radius = 36;
             const circumference = 2 * Math.PI * radius;

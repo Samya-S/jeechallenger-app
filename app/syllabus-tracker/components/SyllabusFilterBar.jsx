@@ -4,6 +4,8 @@ import React from 'react';
 import { Search, X, ChevronsDownUp, ChevronsUpDown } from 'lucide-react';
 
 export default function SyllabusFilterBar({
+  examTarget = 'combined',
+  onExamTargetChange,
   searchQuery,
   onSearchChange,
   onClearSearch,
@@ -14,7 +16,39 @@ export default function SyllabusFilterBar({
   onToggleExpandAll,
 }) {
   return (
-    <div className="bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-slate-200 dark:border-gray-800 p-4 mb-6">
+    <div className="bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-slate-200 dark:border-gray-800 p-4 mb-6 space-y-3.5">
+      {/* Exam Target Switcher */}
+      {onExamTargetChange && (
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-gray-800">
+          <span className="text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+            Target Syllabus
+          </span>
+          <div className="inline-flex items-center p-1 rounded-xl bg-slate-100 dark:bg-[#0d1320] border border-slate-200 dark:border-gray-800">
+            {[
+              { key: 'combined', label: 'Main + Adv' },
+              { key: 'JEE_MAIN', label: 'JEE Main' },
+              { key: 'JEE_ADVANCED', label: 'JEE Advanced' },
+            ].map((opt) => {
+              const active = examTarget === opt.key;
+              return (
+                <button
+                  key={opt.key}
+                  type="button"
+                  onClick={() => onExamTargetChange(opt.key)}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                    active
+                      ? 'bg-white dark:bg-gray-800 text-blue-600 dark:text-blue-400 shadow-xs'
+                      : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200'
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
       <div className="flex flex-wrap items-center justify-between gap-3.5">
         {/* Search Input */}
         <div className="relative flex-1 min-w-[260px]">

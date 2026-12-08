@@ -1,6 +1,7 @@
-// Physics Formula Data — chapters match syllabusData.js exactly
+// Physics Formula Data — aligned with JEE Syllabus Taxonomy v2 (chapter_id SSOT)
 const PhysicsFormulaData = [
   {
+    chapter_id: "phy-units-measurements",
     chapter: "Units and Measurements",
     formulas: [
       { name: "Dimensional Formula — Force", latex: "[F] = [M\\,L\\,T^{-2}]", description: "Newton (N) = kg·m/s²" },
@@ -18,6 +19,7 @@ const PhysicsFormulaData = [
     ]
   },
   {
+    chapter_id: "phy-kinematics-1d",
     chapter: "Motion in a Straight Line",
     formulas: [
       { name: "Average Velocity", latex: "v_{avg} = \\frac{\\Delta x}{\\Delta t} = \\frac{x_2 - x_1}{t_2 - t_1}", description: "Displacement divided by time interval" },
@@ -31,6 +33,7 @@ const PhysicsFormulaData = [
     ]
   },
   {
+    chapter_id: "phy-kinematics-2d",
     chapter: "Motion in a Plane",
     formulas: [
       { name: "Projectile — Range", latex: "R = \\frac{u^2 \\sin 2\\theta}{g}", description: "Maximum when θ = 45°" },
@@ -45,6 +48,7 @@ const PhysicsFormulaData = [
     ]
   },
   {
+    chapter_id: "phy-laws-of-motion",
     chapter: "Laws of Motion",
     formulas: [
       { name: "Newton's Second Law", latex: "\\vec{F}_{net} = m\\vec{a}", description: "Net external force = mass × acceleration" },
@@ -59,6 +63,7 @@ const PhysicsFormulaData = [
     ]
   },
   {
+    chapter_id: "phy-work-energy-power",
     chapter: "Work, Energy and Power",
     formulas: [
       { name: "Work Done", latex: "W = \\vec{F}\\cdot\\vec{d} = Fd\\cos\\theta", description: "Scalar product of force and displacement" },
@@ -74,9 +79,20 @@ const PhysicsFormulaData = [
     ]
   },
   {
-    chapter: "System of Particles and Rotational Motion",
+    chapter_id: "phy-center-of-mass-collisions",
+    chapter: "Center of Mass, Momentum and Collisions",
     formulas: [
       { name: "Centre of Mass", latex: "\\vec{r}_{cm} = \\frac{m_1\\vec{r}_1 + m_2\\vec{r}_2 + ...}{m_1 + m_2 + ...}", description: "Weighted average of position vectors" },
+      { name: "Velocity & Acceleration of COM", latex: "\\vec{v}_{cm} = \\frac{\\sum m_i\\vec{v}_i}{M},\\quad \\vec{F}_{ext} = M\\vec{a}_{cm}", description: "Internal forces cancel; only external forces accelerate COM" },
+      { name: "Conservation of Linear Momentum", latex: "\\vec{F}_{ext} = 0 \\Rightarrow \\vec{P}_{sys} = \\sum m_i\\vec{v}_i = \\text{const}", description: "Applies in collisions and explosions with zero net external force" },
+      { name: "1D Elastic Collision Velocities", latex: "v_1' = \\frac{m_1-m_2}{m_1+m_2}u_1 + \\frac{2m_2}{m_1+m_2}u_2", description: "Both momentum and kinetic energy conserved (e = 1)" },
+      { name: "Coefficient of Restitution", latex: "e = \\frac{v_2' - v_1'}{u_1 - u_2}", description: "Line-of-impact relative velocity ratio; e=1 elastic, e=0 perfectly inelastic" },
+    ]
+  },
+  {
+    chapter_id: "phy-rotational-motion",
+    chapter: "Rotational Motion",
+    formulas: [
       { name: "Torque", latex: "\\vec{\\tau} = \\vec{r}\\times\\vec{F},\\quad |\\tau| = rF\\sin\\theta", description: "Rotational analog of force" },
       { name: "Angular Momentum", latex: "\\vec{L} = \\vec{r}\\times\\vec{p} = I\\vec{\\omega}", description: "Conserved when net torque = 0" },
       { name: "Newton's Second Law (Rotation)", latex: "\\vec{\\tau}_{net} = I\\vec{\\alpha}", description: "Rotational analog of F = ma" },
@@ -92,6 +108,7 @@ const PhysicsFormulaData = [
     ]
   },
   {
+    chapter_id: "phy-gravitation",
     chapter: "Gravitation",
     formulas: [
       { name: "Newton's Law of Gravitation", latex: "F = \\frac{Gm_1 m_2}{r^2}", description: "G = 6.674 × 10⁻¹¹ N·m²/kg²" },
@@ -107,6 +124,7 @@ const PhysicsFormulaData = [
     ]
   },
   {
+    chapter_id: "phy-solids",
     chapter: "Mechanical Properties of Solids",
     formulas: [
       { name: "Stress", latex: "\\sigma = \\frac{F}{A}", description: "Force per unit area; unit: Pa = N/m²" },
@@ -120,6 +138,7 @@ const PhysicsFormulaData = [
     ]
   },
   {
+    chapter_id: "phy-fluids",
     chapter: "Mechanical Properties of Fluids",
     formulas: [
       { name: "Pressure in Fluid", latex: "P = P_0 + \\rho g h", description: "Absolute pressure at depth h" },
@@ -135,6 +154,7 @@ const PhysicsFormulaData = [
     ]
   },
   {
+    chapter_id: "phy-thermal-properties",
     chapter: "Thermal Properties of Matter",
     formulas: [
       { name: "Linear Thermal Expansion", latex: "\\Delta L = L_0\\,\\alpha\\,\\Delta T,\\quad L = L_0(1+\\alpha\\Delta T)", description: "α = linear expansion coefficient" },
@@ -150,6 +170,7 @@ const PhysicsFormulaData = [
     ]
   },
   {
+    chapter_id: "phy-thermodynamics",
     chapter: "Thermodynamics",
     formulas: [
       { name: "First Law", latex: "\\Delta U = Q - W", description: "Q = heat added to system; W = work done by system" },
@@ -164,7 +185,8 @@ const PhysicsFormulaData = [
     ]
   },
   {
-    chapter: "Kinetic Theory",
+    chapter_id: "phy-kinetic-theory",
+    chapter: "Kinetic Theory of Gases",
     formulas: [
       { name: "Ideal Gas Equation", latex: "PV = nRT = NkT", description: "R = 8.314 J/mol·K; k_B = 1.38 × 10⁻²³ J/K" },
       { name: "Pressure by Gas", latex: "P = \\frac{1}{3}\\rho\\,\\overline{v^2} = \\frac{1}{3}\\frac{mN}{V}\\,\\overline{v^2}", description: "Derived from kinetic theory" },
@@ -178,6 +200,7 @@ const PhysicsFormulaData = [
     ]
   },
   {
+    chapter_id: "phy-oscillations",
     chapter: "Oscillations",
     formulas: [
       { name: "SHM Equation", latex: "x = A\\sin(\\omega t + \\phi)", description: "A = amplitude, φ = initial phase" },
@@ -192,6 +215,7 @@ const PhysicsFormulaData = [
     ]
   },
   {
+    chapter_id: "phy-waves",
     chapter: "Waves",
     formulas: [
       { name: "Wave Equation", latex: "y = A\\sin(kx - \\omega t)", description: "Transverse progressive wave in +x direction" },
@@ -208,6 +232,7 @@ const PhysicsFormulaData = [
     ]
   },
   {
+    chapter_id: "phy-electric-charges-fields",
     chapter: "Electric Charges and Fields",
     formulas: [
       { name: "Coulomb's Law", latex: "F = k\\frac{q_1 q_2}{r^2},\\quad k = \\frac{1}{4\\pi\\epsilon_0} = 9\\times10^9\\,\\text{N·m}^2\\text{/C}^2", description: "Force between two point charges" },
@@ -222,6 +247,7 @@ const PhysicsFormulaData = [
     ]
   },
   {
+    chapter_id: "phy-electrostatic-potential-capacitance",
     chapter: "Electrostatic Potential and Capacitance",
     formulas: [
       { name: "Electric Potential (Point Charge)", latex: "V = \\frac{kq}{r}", description: "Work done per unit charge from ∞ to r" },
@@ -238,6 +264,7 @@ const PhysicsFormulaData = [
     ]
   },
   {
+    chapter_id: "phy-current-electricity",
     chapter: "Current Electricity",
     formulas: [
       { name: "Electric Current", latex: "I = \\frac{dq}{dt} = nAev_d", description: "n = free e⁻ density; v_d = drift velocity" },
@@ -255,6 +282,7 @@ const PhysicsFormulaData = [
     ]
   },
   {
+    chapter_id: "phy-moving-charges-magnetism",
     chapter: "Moving Charges and Magnetism",
     formulas: [
       { name: "Biot-Savart Law", latex: "d\\vec{B} = \\frac{\\mu_0}{4\\pi}\\frac{I\\,d\\vec{l}\\times\\hat{r}}{r^2}", description: "μ₀ = 4π × 10⁻⁷ T·m/A" },
@@ -270,6 +298,7 @@ const PhysicsFormulaData = [
     ]
   },
   {
+    chapter_id: "phy-magnetism-matter",
     chapter: "Magnetism and Matter",
     formulas: [
       { name: "Magnetic Dipole Moment", latex: "\\vec{m} = IA\\hat{n}", description: "Current loop; direction by right-hand rule" },
@@ -283,6 +312,7 @@ const PhysicsFormulaData = [
     ]
   },
   {
+    chapter_id: "phy-emi",
     chapter: "Electromagnetic Induction",
     formulas: [
       { name: "Magnetic Flux", latex: "\\Phi_B = \\vec{B}\\cdot\\vec{A} = BA\\cos\\theta", description: "Unit: Weber (Wb) = T·m²" },
@@ -296,6 +326,7 @@ const PhysicsFormulaData = [
     ]
   },
   {
+    chapter_id: "phy-alternating-current",
     chapter: "Alternating Current",
     formulas: [
       { name: "RMS Values", latex: "V_{rms} = \\frac{V_0}{\\sqrt{2}},\\quad I_{rms} = \\frac{I_0}{\\sqrt{2}}", description: "For sinusoidal AC; V₀, I₀ = peak values" },
@@ -311,6 +342,7 @@ const PhysicsFormulaData = [
     ]
   },
   {
+    chapter_id: "phy-em-waves",
     chapter: "Electromagnetic Waves",
     formulas: [
       { name: "Speed of EM Wave", latex: "c = \\frac{1}{\\sqrt{\\mu_0\\epsilon_0}} = 3\\times10^8\\text{ m/s}", description: "In vacuum; μ₀ = 4π × 10⁻⁷, ε₀ = 8.85 × 10⁻¹²" },
@@ -322,6 +354,7 @@ const PhysicsFormulaData = [
     ]
   },
   {
+    chapter_id: "phy-ray-optics",
     chapter: "Ray Optics and Optical Instruments",
     formulas: [
       { name: "Snell's Law", latex: "n_1\\sin\\theta_1 = n_2\\sin\\theta_2", description: "Refraction at interface" },
@@ -340,6 +373,7 @@ const PhysicsFormulaData = [
     ]
   },
   {
+    chapter_id: "phy-wave-optics",
     chapter: "Wave Optics",
     formulas: [
       { name: "YDSE — Fringe Width", latex: "\\beta = \\frac{\\lambda D}{d}", description: "D = screen distance; d = slit separation" },
@@ -355,6 +389,7 @@ const PhysicsFormulaData = [
     ]
   },
   {
+    chapter_id: "phy-dual-nature",
     chapter: "Dual Nature of Radiation and Matter",
     formulas: [
       { name: "Photoelectric Equation (Einstein)", latex: "KE_{max} = h\\nu - \\phi = eV_0", description: "φ = work function; V₀ = stopping potential" },
@@ -367,6 +402,7 @@ const PhysicsFormulaData = [
     ]
   },
   {
+    chapter_id: "phy-atoms",
     chapter: "Atoms",
     formulas: [
       { name: "Bohr's Radius (nth orbit)", latex: "r_n = a_0\\frac{n^2}{Z},\\quad a_0 = 0.529\\text{ Å}", description: "Z = atomic number; hydrogen: Z=1" },
@@ -379,6 +415,7 @@ const PhysicsFormulaData = [
     ]
   },
   {
+    chapter_id: "phy-nuclei",
     chapter: "Nuclei",
     formulas: [
       { name: "Nuclear Radius", latex: "R = R_0 A^{1/3},\\quad R_0 = 1.2\\times10^{-15}\\text{ m}", description: "A = mass number; nuclear density is constant" },
@@ -393,6 +430,7 @@ const PhysicsFormulaData = [
     ]
   },
   {
+    chapter_id: "phy-semiconductors",
     chapter: "Semiconductor Electronics",
     formulas: [
       { name: "Intrinsic Carrier Concentration", latex: "n_i^2 = n_e \\cdot n_h", description: "Mass action law; n_i increases with temperature" },
@@ -406,6 +444,7 @@ const PhysicsFormulaData = [
     ]
   },
   {
+    chapter_id: "phy-communication-systems",
     chapter: "Communication Systems",
     formulas: [
       { name: "Modulation Index (AM)", latex: "m_a = \\frac{A_m}{A_c}", description: "A_m = message amplitude; A_c = carrier amplitude; m_a ≤ 1 for no distortion" },

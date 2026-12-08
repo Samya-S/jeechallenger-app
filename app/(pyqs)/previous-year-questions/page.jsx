@@ -2,6 +2,7 @@ import PreviousYearQuestionsComponent from './PreviousYearQuestionsComponent'
 import StructuredData from '@/components/common/StructuredData'
 import { PYQ_FAQS } from '@/data/faq-data'
 import { ogImageMeta } from '@/utils/og-metadata'
+import { pyqsService } from '@/server/services/pyqs'
 
 const pageOg = ogImageMeta({
   title: 'Previous Year Questions',
@@ -57,7 +58,8 @@ export const metadata = {
   },
 };
 
-const PreviousYearQuestionsPage = () => {
+const PreviousYearQuestionsPage = async () => {
+  const taxonomy = await pyqsService.getSyllabus();
   return (
     <>
       {/* Structured Data for SEO */}
@@ -81,7 +83,7 @@ const PreviousYearQuestionsPage = () => {
           learningResourceType: ["Interactive Resource", "Previous Year Questions", "Exam Papers", "Practice Problems"],
         }}
       />
-      <PreviousYearQuestionsComponent />
+      <PreviousYearQuestionsComponent taxonomy={taxonomy} />
     </>
   )
 }

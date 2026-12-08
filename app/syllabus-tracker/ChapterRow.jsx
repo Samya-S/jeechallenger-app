@@ -14,17 +14,22 @@ const SUBJECT_MAP = {
  * ChapterRow Component - Modern row with status indicator, PYQ link, and pill task toggles
  */
 const ChapterRow = memo(({ chapter, subject, progress, onToggle }) => {
-  const { id, name } = chapter;
+  const { id, name, exam_scope: examScope = [] } = chapter;
   const doneCount = (progress.theory ? 1 : 0) + (progress.pyqs ? 1 : 0) + (progress.revision ? 1 : 0);
   const isFullyCompleted = doneCount === 3;
   const isInProgress = doneCount > 0 && doneCount < 3;
 
-  const subjectTitle = SUBJECT_MAP[subject?.toLowerCase()] || subject;
+  const subjectSlug = subject?.toLowerCase();
+  const subjectTitle = SUBJECT_MAP[subjectSlug] || subject;
   const pyqParams = new URLSearchParams({
     subject: subjectTitle,
-    chapter: name,
+    chapter_id: id,
   });
   const pyqHref = `/previous-year-questions?${pyqParams.toString()}`;
+  const formulasHref = `/${subjectSlug}?chapter_id=${encodeURIComponent(id)}`;
+
+  const isMainOnly = examScope.includes('JEE_MAIN') && !examScope.includes('JEE_ADVANCED');
+  const isAdvOnly = examScope.includes('JEE_ADVANCED') && !examScope.includes('JEE_MAIN');
 
   const handleToggleTask = useCallback((taskType) => {
     onToggle(subject, id, taskType, !progress[taskType]);
@@ -57,18 +62,39 @@ const ChapterRow = memo(({ chapter, subject, progress, onToggle }) => {
           >
             {name}
           </span>
+          {isMainOnly && (
+            <span className="px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-sky-50 dark:bg-sky-950/50 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800/60 shrink-0">
+              Main Only
+            </span>
+          )}
+          {isAdvOnly && (
+            <span className="px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-purple-50 dark:bg-purple-950/50 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800/60 shrink-0">
+              Adv Only
+            </span>
+          )}
         </div>
 
-        <Link
-          href={pyqHref}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium text-orange-700 dark:text-orange-300 bg-orange-50 dark:bg-orange-950/50 border border-orange-200 dark:border-orange-800/60 hover:bg-orange-100 dark:hover:bg-orange-900/60 hover:border-orange-300 dark:hover:border-orange-700 transition-colors shrink-0"
-          title={`Practice Previous Year Questions for ${name}`}
-        >
-          <span>Practice PYQs</span>
-          <ArrowUpRight className="w-3 h-3" />
-        </Link>
+        <div className="flex items-center gap-1.5 shrink-0">
+          <Link
+            href={formulasHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-950/50 border border-blue-200 dark:border-blue-800/60 hover:bg-blue-100 dark:hover:bg-blue-900/60 hover:border-blue-300 dark:hover:border-blue-700 transition-colors shrink-0"
+            title={`Open Formula Sheet for ${name}`}
+          >
+            <span>Formulas</span>
+          </Link>
+          <Link
+            href={pyqHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium text-orange-700 dark:text-orange-300 bg-orange-50 dark:bg-orange-950/50 border border-orange-200 dark:border-orange-800/60 hover:bg-orange-100 dark:hover:bg-orange-900/60 hover:border-orange-300 dark:hover:border-orange-700 transition-colors shrink-0"
+            title={`Practice Previous Year Questions for ${name}`}
+          >
+            <span>Practice PYQs</span>
+            <ArrowUpRight className="w-3 h-3" />
+          </Link>
+        </div>
       </div>
 
       {/* Right: 3 Interactive Pill Checkboxes (Theory, PYQs, Revision) */}

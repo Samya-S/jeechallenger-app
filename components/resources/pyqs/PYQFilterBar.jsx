@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useMemo, useRef } from "react";
 import { Search, RotateCcw, Filter, BookOpen, FileText, ChevronDown } from "lucide-react";
-import { SYLLABUS_DATA } from "@/data/syllabus-data";
+import { getChapterMap, getScopedChapters, getScopedTags, getTagMap } from "@/utils/syllabus-helpers";
 import CustomSelect from "@/components/ui/CustomSelect";
 
 const EXAM_TYPES = [
@@ -168,6 +168,7 @@ export function YearFilterPills({
 }
 
 export default function PYQFilterBar({
+  taxonomy,
   activeTab,
   setActiveTab,
   filters,
@@ -179,6 +180,7 @@ export default function PYQFilterBar({
 }) {
   const [searchInput, setSearchInput] = useState(filters.search || "");
   const [isAdvancedOpen, setIsAdvancedOpen] = useState(false);
+  const [includeArchived, setIncludeArchived] = useState(false);
 
   // Debounce search input
   useEffect(() => {
@@ -197,37 +199,59 @@ export default function PYQFilterBar({
     setSearchInput(filters.search || "");
   }
 
-  // Extract chapters based on current subject
+  const chapterById = useMemo(() => getChapterMap(taxonomy), [taxonomy]);
+  const tagById = useMemo(() => getTagMap(taxonomy), [taxonomy]);
+
+  // Extract canonical SSOT chapters based on current subject + examType + archived toggle
   const chapterOptions = useMemo(() => {
-    let list = [];
-    if (!filters.subject || filters.subject === "ALL") {
-      const allChaps = [
-        ...(SYLLABUS_DATA.physics?.chapters || []),
-        ...(SYLLABUS_DATA.chemistry?.chapters || []),
-        ...(SYLLABUS_DATA.mathematics?.chapters || []),
-      ];
-      list = Array.from(new Set(allChaps.map((c) => c.name))).sort();
-    } else {
-      const subKey = filters.subject.toLowerCase();
-      const chaps = SYLLABUS_DATA[subKey]?.chapters || [];
-      list = chaps.map((c) => c.name);
+    const scope = includeArchived
+      ? "all"
+      : filters.examType === "JEE_MAIN" || filters.examType === "JEE_ADVANCED"
+      ? filters.examType
+      : "combined";
+    const list = getScopedChapters(taxonomy, scope, filters.subject);
+
+    // Always include an actively selected chapter_id from URL even if archived/out-of-scope
+    const seen = new Set(list.map((c) => c.id));
+    const merged = [...list];
+    if (filters.chapterId && filters.chapterId !== "ALL" && !seen.has(filters.chapterId)) {
+      const activeChap = chapterById[filters.chapterId];
+      if (activeChap) merged.unshift(activeChap);
     }
 
     return [
       { label: `All Chapters (${filters.subject === "ALL" ? "All Subjects" : filters.subject})`, value: "ALL" },
-      ...list.map((c) => ({ label: c, value: c })),
+      ...merged.map((c) => ({
+        label: filters.subject === "ALL" ? `${c.name} (${c.unit})` : c.name,
+        value: c.id,
+      })),
     ];
-  }, [filters.subject]);
+  }, [taxonomy, includeArchived, filters.examType, filters.subject, filters.chapterId, chapterById]);
+
+  // Extract chapter-mapped concept tags (prioritizing tags mapped to selected chapterId)
+  const tagOptions = useMemo(() => {
+    const scope = includeArchived ? "all" : "combined";
+    const list = getScopedTags(taxonomy, scope, filters.subject, filters.chapterId);
+    return [
+      { label: "All Concept Tags", value: "" },
+      ...list.map((t) => ({
+        label: t.name,
+        value: t.id,
+      })),
+    ];
+  }, [taxonomy, includeArchived, filters.subject, filters.chapterId]);
+
+  const activeTagName = filters.tagId ? (tagById[filters.tagId]?.name || filters.tagId) : "";
 
   const hasActiveFilters =
     filters.subject !== "ALL" ||
-    filters.chapter !== "ALL" ||
+    filters.chapterId !== "ALL" ||
     filters.examType !== "ALL" ||
     filters.year !== "All" ||
     filters.difficulty !== "ALL" ||
     filters.questionType !== "ALL" ||
     filters.search !== "" ||
-    !!filters.tag;
+    !!filters.tagId;
 
   return (
     <div className="relative z-20 bg-white dark:bg-gray-900 rounded-3xl shadow-lg shadow-slate-200/50 dark:shadow-[0_4px_20px_rgba(0,0,0,0.4)] border border-slate-200 dark:border-gray-800 ring-1 ring-black/[0.03] dark:ring-white/[0.06] p-4 md:p-6 mb-8 transition-all">
@@ -348,8 +372,8 @@ export default function PYQFilterBar({
             {/* Custom Chapter Select with search filter inside */}
             <div className="md:col-span-6">
               <CustomSelect
-                value={filters.chapter}
-                onChange={(val) => onFilterChange("chapter", val)}
+                value={filters.chapterId}
+                onChange={(val) => onFilterChange("chapterId", val)}
                 options={chapterOptions}
                 placeholder="Select Chapter"
                 searchable={true}
@@ -374,12 +398,12 @@ export default function PYQFilterBar({
             {/* Actions: More Filters + Active Tag + Reset */}
             <div className="flex items-center gap-2 ml-auto sm:ml-0 shrink-0 flex-wrap sm:flex-nowrap">
               {/* Active concept tag pill */}
-              {filters.tag && (
+              {filters.tagId && (
                 <span className="flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-orange-100 dark:bg-orange-950/40 text-orange-700 dark:text-orange-300 border border-orange-200 dark:border-orange-800">
-                  <span># {filters.tag}</span>
+                  <span># {activeTagName}</span>
                   <button
                     type="button"
-                    onClick={() => onFilterChange("tag", "")}
+                    onClick={() => onFilterChange("tagId", "")}
                     className="ml-0.5 text-orange-500 hover:text-orange-700 dark:hover:text-orange-200 cursor-pointer leading-none"
                     aria-label="Remove tag filter"
                   >
@@ -412,42 +436,68 @@ export default function PYQFilterBar({
 
           {/* Collapsible Advanced Filters with CustomSelects */}
           {isAdvancedOpen && (
-            <div className="pt-4 border-t border-gray-100 dark:border-gray-800 grid grid-cols-1 sm:grid-cols-3 gap-3">
-              {/* Exam Type */}
-              <div>
-                <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 mb-1.5">
-                  Exam Type
-                </label>
-                <CustomSelect
-                  value={filters.examType}
-                  onChange={(val) => onFilterChange("examType", val)}
-                  options={EXAM_TYPES}
-                />
+            <div className="pt-4 border-t border-gray-100 dark:border-gray-800 space-y-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                {/* Exam Type */}
+                <div>
+                  <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 mb-1.5">
+                    Exam Type
+                  </label>
+                  <CustomSelect
+                    value={filters.examType}
+                    onChange={(val) => onFilterChange("examType", val)}
+                    options={EXAM_TYPES}
+                  />
+                </div>
+
+                {/* Difficulty */}
+                <div>
+                  <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 mb-1.5">
+                    Difficulty Level
+                  </label>
+                  <CustomSelect
+                    value={filters.difficulty}
+                    onChange={(val) => onFilterChange("difficulty", val)}
+                    options={DIFFICULTIES}
+                  />
+                </div>
+
+                {/* Question Type */}
+                <div>
+                  <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 mb-1.5">
+                    Question Format
+                  </label>
+                  <CustomSelect
+                    value={filters.questionType}
+                    onChange={(val) => onFilterChange("questionType", val)}
+                    options={QUESTION_TYPES}
+                  />
+                </div>
+
+                {/* Concept Tag */}
+                <div>
+                  <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 mb-1.5">
+                    Concept Tag
+                  </label>
+                  <CustomSelect
+                    value={filters.tagId}
+                    onChange={(val) => onFilterChange("tagId", val)}
+                    options={tagOptions}
+                    searchable={true}
+                    searchPlaceholder="Filter tags..."
+                  />
+                </div>
               </div>
 
-              {/* Difficulty */}
-              <div>
-                <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 mb-1.5">
-                  Difficulty Level
-                </label>
-                <CustomSelect
-                  value={filters.difficulty}
-                  onChange={(val) => onFilterChange("difficulty", val)}
-                  options={DIFFICULTIES}
+              <label className="inline-flex items-center gap-2 text-xs font-medium text-gray-600 dark:text-gray-400 cursor-pointer select-none">
+                <input
+                  type="checkbox"
+                  checked={includeArchived}
+                  onChange={(e) => setIncludeArchived(e.target.checked)}
+                  className="rounded border-gray-300 dark:border-gray-700 text-orange-600 focus:ring-orange-500 cursor-pointer"
                 />
-              </div>
-
-              {/* Question Type */}
-              <div>
-                <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 mb-1.5">
-                  Question Format
-                </label>
-                <CustomSelect
-                  value={filters.questionType}
-                  onChange={(val) => onFilterChange("questionType", val)}
-                  options={QUESTION_TYPES}
-                />
-              </div>
+                <span>Include Out-of-Syllabus / Archived Chapters &amp; Topics</span>
+              </label>
             </div>
           )}
         </div>

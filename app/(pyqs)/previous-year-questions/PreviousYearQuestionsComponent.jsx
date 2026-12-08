@@ -14,22 +14,22 @@ const ScrollToTopButton = dynamic(() => import("@/components/ui/ScrollToTopButto
   ssr: false,
 });
 
-function PreviousYearQuestionsContent() {
+function PreviousYearQuestionsContent({ taxonomy }) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const pathname = usePathname();
 
-  // Read initial filter values from URL
+  // Read initial filter values from URL (strict v2 chapter_id & tag_ids)
   const [activeTab, setActiveTab] = useState(searchParams.get("tab") || "practice"); // "practice" | "papers"
   const [filters, setFilters] = useState({
     subject: searchParams.get("subject") || "ALL",
-    chapter: searchParams.get("chapter") || "ALL",
+    chapterId: searchParams.get("chapter_id") || "ALL",
     examType: searchParams.get("exam_type") || "ALL",
     year: searchParams.get("year") || "All",
     difficulty: searchParams.get("difficulty") || "ALL",
     questionType: searchParams.get("question_type") || "ALL",
     search: searchParams.get("search") || "",
-    tag: searchParams.get("tags") || "",   // single concept tag from badge click
+    tagId: searchParams.get("tag_ids") || "",
   });
 
   const [availableYears, setAvailableYears] = useState(["All", "2026", "2025", "2024"]);
@@ -75,13 +75,13 @@ function PreviousYearQuestionsContent() {
       if (page > 1) params.set("page", String(page));
     } else {
       if (filters.subject && filters.subject !== "ALL") params.set("subject", filters.subject);
-      if (filters.chapter && filters.chapter !== "ALL") params.set("chapter", filters.chapter);
+      if (filters.chapterId && filters.chapterId !== "ALL") params.set("chapter_id", filters.chapterId);
       if (filters.examType && filters.examType !== "ALL") params.set("exam_type", filters.examType);
       if (filters.year && filters.year !== "All") params.set("year", filters.year);
       if (filters.difficulty && filters.difficulty !== "ALL") params.set("difficulty", filters.difficulty);
       if (filters.questionType && filters.questionType !== "ALL") params.set("question_type", filters.questionType);
       if (filters.search) params.set("search", filters.search);
-      if (filters.tag) params.set("tags", filters.tag);
+      if (filters.tagId) params.set("tag_ids", filters.tagId);
       if (page > 1) params.set("page", String(page));
     }
 
@@ -94,8 +94,8 @@ function PreviousYearQuestionsContent() {
     setFilters((prev) => {
       const updated = { ...prev, [key]: value };
       if (key === "subject") {
-        updated.chapter = "ALL"; // reset chapter atomically with subject change
-        updated.tag = "";        // reset tag when subject changes
+        updated.chapterId = "ALL"; // reset chapter atomically with subject change
+        updated.tagId = "";        // reset tag when subject changes
       }
       return updated;
     });
@@ -105,13 +105,13 @@ function PreviousYearQuestionsContent() {
   const handleResetFilters = () => {
     setFilters({
       subject: "ALL",
-      chapter: "ALL",
+      chapterId: "ALL",
       examType: "ALL",
       year: "All",
       difficulty: "ALL",
       questionType: "ALL",
       search: "",
-      tag: "",
+      tagId: "",
     });
     setPage(1);
   };
@@ -129,13 +129,13 @@ function PreviousYearQuestionsContent() {
     setLoading(true);
     const params = new URLSearchParams();
     if (filters.subject !== "ALL") params.set("subject", filters.subject);
-    if (filters.chapter !== "ALL") params.set("chapter", filters.chapter);
+    if (filters.chapterId !== "ALL") params.set("chapter_id", filters.chapterId);
     if (filters.examType !== "ALL") params.set("exam_type", filters.examType);
     if (filters.year !== "All") params.set("exam_year", filters.year);
     if (filters.difficulty !== "ALL") params.set("difficulty", filters.difficulty);
     if (filters.questionType !== "ALL") params.set("question_type", filters.questionType);
     if (filters.search) params.set("search", filters.search);
-    if (filters.tag) params.set("tags", filters.tag);
+    if (filters.tagId) params.set("tag_ids", filters.tagId);
     params.set("page", String(page));
     params.set("limit", String(limit));
 
@@ -200,6 +200,7 @@ function PreviousYearQuestionsContent() {
 
         {/* Filter Bar */}
         <PYQFilterBar
+          taxonomy={taxonomy}
           activeTab={activeTab}
           setActiveTab={handleTabChange}
           filters={filters}
@@ -322,7 +323,7 @@ function PreviousYearQuestionsContent() {
   );
 }
 
-export default function PreviousYearQuestionsComponent() {
+export default function PreviousYearQuestionsComponent({ taxonomy }) {
   return (
     <Suspense
       fallback={
@@ -331,7 +332,7 @@ export default function PreviousYearQuestionsComponent() {
         </div>
       }
     >
-      <PreviousYearQuestionsContent />
+      <PreviousYearQuestionsContent taxonomy={taxonomy} />
     </Suspense>
   );
 }

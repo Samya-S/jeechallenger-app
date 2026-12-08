@@ -199,7 +199,7 @@ A comprehensive one-stop platform for all your JEE preparation needs, featuring 
 ### Backend & APIs
 
 - **Unified Service Layer (`server/services/`)**: Centralized internal SDK and single source of truth for microservice communication, token signing, and caching rules:
-  - `pyqs.js`: Go backend client (`backend-api.jeechallenger.com`) for questions, papers, attempts, mistake vault, and test submissions.
+  - `pyqs.js`: Go backend client (`backend-api.jeechallenger.com`) for SSOT syllabus (`getSyllabus` cached 24h), questions, papers, attempts, mistake vault, and test submissions.
   - `ai.js`: Python AI Tutor microservice client (`ai-api.jeechallenger.com`) with streaming chat proxy and multipart file upload forwarding.
   - `syllabus-tracker.js`: Syllabus tracker microservice client delegating progress synchronization and milestone retrieval to the Go backend (`backend-api.jeechallenger.com`).
 - **Authentication**: Native Google OAuth 2.0 (`/api/auth/signin/google`, `/callback/google`, `/session`, `/logout`) using a daily IST `HttpOnly` `user_session` access JWT paired with a 30-day `HttpOnly` `refresh_token` silently refreshed via `proxy.js` → Go `/auth/refresh`
@@ -386,7 +386,8 @@ jeechallenger-app/
     ├── og-image.jsx            # Edge JSX OpenGraph image generator template
     ├── og-metadata.js          # Route-level OpenGraph & Twitter metadata generator
     ├── pyq-helpers.js          # PYQ taxonomy, slugs, badges, and search snippet helpers
-    └── redis.js                # Upstash Redis client singleton
+    ├── redis.js                # Upstash Redis client singleton
+    └── syllabus-helpers.js     # Pure v2 SSOT syllabus scope/tag filtering & v1->v2 client upgrade helpers
 ```
 
 

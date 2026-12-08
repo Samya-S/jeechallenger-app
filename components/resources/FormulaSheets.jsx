@@ -84,6 +84,19 @@ const FormulaSheets = ({ formulaData = [], colorTheme = "blue" }) => {
   const boardTopRef = useRef(null);
   const isFirstRender = useRef(true);
 
+  // Support direct deep links via ?chapter_id=<v2-chapter-id> (e.g. from Syllabus Tracker)
+  useEffect(() => {
+    if (typeof window === "undefined" || !formulaData?.length) return;
+    const targetChapterId = new URLSearchParams(window.location.search).get("chapter_id");
+    if (!targetChapterId) return;
+    const matchedIdx = formulaData.findIndex((ch) => ch.chapter_id === targetChapterId);
+    if (matchedIdx === -1) return;
+    const frame = window.requestAnimationFrame(() => {
+      setActiveChapterIndex(matchedIdx);
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [formulaData]);
+
   // Total formulas count
   const totalFormulas = useMemo(
     () => formulaData.reduce((acc, ch) => acc + ch.formulas.length, 0),
@@ -172,11 +185,11 @@ const FormulaSheets = ({ formulaData = [], colorTheme = "blue" }) => {
     }
   };
 
-  // PYQ link
+  // PYQ link (strict v2 chapter_id)
   const pyqUrl = currentChapter
     ? `/previous-year-questions?subject=${encodeURIComponent(
       theme.subject
-    )}&chapter=${encodeURIComponent(currentChapter.chapter)}`
+    )}&chapter_id=${encodeURIComponent(currentChapter.chapter_id || "")}`
     : "#";
 
   return (

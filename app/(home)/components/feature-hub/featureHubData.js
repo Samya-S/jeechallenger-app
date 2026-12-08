@@ -8,7 +8,7 @@ import {
 } from "lucide-react";
 import { FaChalkboardTeacher } from "react-icons/fa";
 
-// Realistic demo state for Syllabus Tracker preview (based on full 88 chapters & 264 tasks)
+// Realistic demo state for Syllabus Tracker preview (based on 88 active JEE Main + Advanced chapters & 264 tasks)
 export const trackerDemoData = {
     overall: {
       percentage: 64,
@@ -34,10 +34,10 @@ export const trackerDemoData = {
       {
         key: "chemistry",
         name: "Chemistry",
-        totalChapters: 30,
-        chaptersCompleted: 19,
-        totalTasks: 90,
-        completedTasks: 58,
+        totalChapters: 32,
+        chaptersCompleted: 20,
+        totalTasks: 96,
+        completedTasks: 61,
         percentage: 64,
         accentStroke: "text-emerald-600 dark:text-emerald-500",
         accentFill: "fill-emerald-600 dark:fill-emerald-400",
@@ -45,11 +45,11 @@ export const trackerDemoData = {
       {
         key: "mathematics",
         name: "Mathematics",
-        totalChapters: 29,
-        chaptersCompleted: 16,
-        totalTasks: 87,
-        completedTasks: 50,
-        percentage: 57,
+        totalChapters: 27,
+        chaptersCompleted: 15,
+        totalTasks: 81,
+        completedTasks: 47,
+        percentage: 58,
         accentStroke: "text-purple-600 dark:text-purple-500",
         accentFill: "fill-purple-600 dark:fill-purple-400",
       },
@@ -90,7 +90,7 @@ export const getFeatureHubTabs = (yearRangeDisplay = "2024–2026") => [
     {
       id: "syllabus-tracker",
       label: "Syllabus Tracker",
-      badge: "88 Chapters",
+      badge: "Main & Adv",
       icon: CheckCircle2,
     },
     {

@@ -5,7 +5,10 @@ import { useSession } from '@/components/AuthProvider';
 import { RotateCcw } from 'lucide-react';
 import { usePathname, useSearchParams } from 'next/navigation';
 import Breadcrumbs from '@/components/common/Breadcrumbs';
-import { SYLLABUS_DATA } from '@/data/syllabus-data';
+import {
+  buildScopedSyllabusData,
+  normalizeProgressV1ToV2,
+} from '@/utils/syllabus-helpers';
 import {
   subscribeProgressData,
   getProgressStorageSnapshot,
@@ -52,7 +55,7 @@ const getChapterStatus = (progress) => {
   return 'not-started';
 };
 
-const SyllabusTrackerComponent = () => {
+const SyllabusTrackerComponent = ({ taxonomy }) => {
   const { data: session, status } = useSession();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -63,10 +66,28 @@ const SyllabusTrackerComponent = () => {
   const fullCurrentPath = currentSearchParams ? `${pathname}?${currentSearchParams}` : (pathname || '/syllabus-tracker');
   const encodedReturnUrl = encodeURIComponent(fullCurrentPath);
 
-  const progressData = useProgressDataFromStorage(userId);
+  const [examTarget, setExamTarget] = useState('combined'); // 'combined' | 'JEE_MAIN' | 'JEE_ADVANCED'
+  const scopedSyllabusData = useMemo(
+    () => buildScopedSyllabusData(taxonomy, examTarget),
+    [taxonomy, examTarget]
+  );
+
+  const rawProgressData = useProgressDataFromStorage(userId);
+  const { progress: progressData, changed: hasLegacyProgressKeys } = useMemo(
+    () => normalizeProgressV1ToV2(taxonomy, rawProgressData),
+    [taxonomy, rawProgressData]
+  );
+
+  // One-time transparent localStorage v1 -> v2 upgrade
+  useEffect(() => {
+    if (hasLegacyProgressKeys) {
+      saveProgressData(userId, progressData);
+    }
+  }, [hasLegacyProgressKeys, userId, progressData]);
+
   const overallStats = useMemo(
-    () => calculateOverallProgress(SYLLABUS_DATA, progressData),
-    [progressData]
+    () => calculateOverallProgress(scopedSyllabusData, progressData),
+    [scopedSyllabusData, progressData]
   );
 
   const [expandedSubjects, setExpandedSubjects] = useState({
@@ -150,9 +171,10 @@ const SyllabusTrackerComponent = () => {
         let claimingAnonymous = false;
 
         if (isEmptyProgress(localData)) {
-          const anonData = getAnonymousProgressData();
-          if (!isEmptyProgress(anonData)) {
-            localData = anonData;
+          const anonRaw = getAnonymousProgressData();
+          const { progress: anonNormalized } = normalizeProgressV1ToV2(taxonomy, anonRaw);
+          if (!isEmptyProgress(anonNormalized)) {
+            localData = anonNormalized;
             claimingAnonymous = true;
           }
         }
@@ -197,7 +219,7 @@ const SyllabusTrackerComponent = () => {
     return () => {
       isMounted = false;
     };
-  }, [isAuthenticated, syncEnabled, syncInitialized, userId, progressData]);
+  }, [isAuthenticated, syncEnabled, syncInitialized, userId, progressData, taxonomy]);
 
   const handleConflictResolve = async (resolution) => {
     setSyncStatus('syncing');
@@ -287,7 +309,7 @@ const SyllabusTrackerComponent = () => {
     if (file) {
       const reader = new FileReader();
       reader.onload = (e) => {
-        const success = importProgress(userId, e.target.result);
+        const success = importProgress(userId, e.target.result, taxonomy);
         if (success) {
           setNoticeModal({
             isOpen: true,
@@ -319,7 +341,7 @@ const SyllabusTrackerComponent = () => {
     let totalPyqs = 0;
     let totalRevision = 0;
 
-    Object.entries(SYLLABUS_DATA).forEach(([subjectKey, subjectObj]) => {
+    Object.entries(scopedSyllabusData).forEach(([subjectKey, subjectObj]) => {
       const subjProgress = progressData[subjectKey] || {};
       subjectObj.chapters.forEach((ch) => {
         const p = subjProgress[ch.id];
@@ -344,13 +366,13 @@ const SyllabusTrackerComponent = () => {
       totalPyqs,
       totalRevision,
     };
-  }, [progressData]);
+  }, [scopedSyllabusData, progressData]);
 
   // Filter chapters per subject
   const filteredSubjects = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
 
-    return Object.entries(SYLLABUS_DATA)
+    return Object.entries(scopedSyllabusData)
       .map(([subjectKey, subjectObj]) => {
         const subjProgress = progressData[subjectKey] || {};
         const filteredChapters = subjectObj.chapters.filter((ch) => {
@@ -373,7 +395,7 @@ const SyllabusTrackerComponent = () => {
         };
       })
       .filter((item) => item.filteredChapters.length > 0);
-  }, [searchQuery, statusFilter, progressData]);
+  }, [scopedSyllabusData, searchQuery, statusFilter, progressData]);
 
   const visibleSubjectKeys = useMemo(
     () => filteredSubjects.map((s) => s.subjectKey),
@@ -429,10 +451,13 @@ const SyllabusTrackerComponent = () => {
           overallStats={overallStats}
           statusSummary={statusSummary}
           progressData={progressData}
+          syllabusData={scopedSyllabusData}
         />
 
-        {/* Search & 4-Stage Status Filter Control Bar */}
+        {/* Exam Target Switcher + Search & 4-Stage Status Filter Control Bar */}
         <SyllabusFilterBar
+          examTarget={examTarget}
+          onExamTargetChange={setExamTarget}
           searchQuery={searchQuery}
           onSearchChange={setSearchQuery}
           onClearSearch={() => setSearchQuery('')}
@@ -507,7 +532,7 @@ const SyllabusTrackerComponent = () => {
           onClose={() => setShowShareModal(false)}
           progressData={progressData}
           overallStats={overallStats}
-          syllabusData={SYLLABUS_DATA}
+          syllabusData={scopedSyllabusData}
         />
 
         {/* Reset Confirmation Modal */}

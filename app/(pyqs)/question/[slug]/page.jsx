@@ -99,14 +99,14 @@ export default async function SingleQuestionPage({ params }) {
 
   const siteUrl = getSiteUrl();
   const subjectParam = encodeURIComponent(question.subject || "");
-  const chapterParam = encodeURIComponent(question.chapter || "");
+  const chapterIdParam = encodeURIComponent(question.chapter_id || "");
 
   // 1. Curricular Taxonomy Breadcrumb (Subject -> Chapter -> Question)
   const curriculumBreadcrumbs = [
     { name: "Home", path: "/" },
     { name: "Previous Year Questions", path: "/previous-year-questions" },
     ...(question.subject ? [{ name: question.subject, path: `/previous-year-questions?subject=${subjectParam}` }] : []),
-    ...(question.chapter ? [{ name: question.chapter, path: `/previous-year-questions?subject=${subjectParam}&chapter=${chapterParam}` }] : []),
+    ...(question.chapter && question.chapter_id ? [{ name: question.chapter, path: `/previous-year-questions?subject=${subjectParam}&chapter_id=${chapterIdParam}` }] : []),
     { name: question.title || "Question", path: `/question/${slug}` },
   ];
 

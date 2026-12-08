@@ -171,7 +171,7 @@ export default function MaterialsPage() {
 									Syllabus Tracker
 								</h3>
 								<p className="text-gray-600 dark:text-gray-400 mb-6 text-center">
-									Track your progress across all 88 chapters for Theory, PYQs, and Revision
+									Track your JEE Main &amp; Advanced progress across active chapters for Theory, PYQs, and Revision
 								</p>
 								<div className="text-center mt-auto">
 									<Link href="/syllabus-tracker" aria-label="Use Syllabus Tracker">
