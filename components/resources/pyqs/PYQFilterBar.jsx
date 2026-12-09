@@ -254,10 +254,21 @@ export default function PYQFilterBar({
       if (activeTag) merged.unshift(activeTag);
     }
 
+    const subjectLabels = { physics: "Physics", chemistry: "Chemistry", mathematics: "Mathematics" };
+    const nameCounts = {};
+    if (filters.subject === "ALL") {
+      for (const t of merged) {
+        nameCounts[t.name] = (nameCounts[t.name] || 0) + 1;
+      }
+    }
+
     return [
       { label: "All Concept Tags", value: "" },
       ...merged.map((t) => ({
-        label: t.name,
+        label:
+          filters.subject === "ALL" && nameCounts[t.name] > 1
+            ? `${t.name} (${subjectLabels[t.subject] || t.subject})`
+            : t.name,
         value: t.id,
       })),
     ];
