@@ -27,12 +27,12 @@ function BlogCard({ post, featured = false }) {
               {post.category}
             </span>
             <div className="flex items-center gap-4 text-gray-600 dark:text-gray-400">
-              {post.views !== undefined && (
+              {/* {post.views !== undefined && (
                 <span className="flex items-center gap-1.5">
                   <Eye size={14} />
                   {post.views.toLocaleString()} {post.views === 1 ? 'view' : 'views'}
                 </span>
-              )}
+              )} */}
               <span className="flex items-center gap-1.5">
                 <Clock size={14} />
                 {post.readTime}
@@ -74,12 +74,12 @@ function BlogCard({ post, featured = false }) {
             {post.category}
           </span>
           <div className="flex items-center gap-3 text-sm text-gray-500 dark:text-gray-400">
-            {post.views !== undefined && (
+            {/* {post.views !== undefined && (
               <span className="flex items-center gap-1.5">
                 <Eye size={14} />
                 {post.views.toLocaleString()}
               </span>
-            )}
+            )} */}
             <span className="flex items-center gap-1.5">
               <Clock size={14} />
               {post.readTime}

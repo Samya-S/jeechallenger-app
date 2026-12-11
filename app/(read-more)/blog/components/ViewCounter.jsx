@@ -32,12 +32,15 @@ export default function ViewCounter({ slug }) {
     handleViews();
   }, [slug]);
 
-  if (views === null) return null;
+  // Temporarily hide view count from UI while keeping background counting active
+  return null;
+
+  /* if (views === null) return null;
 
   return (
     <div className="flex items-center gap-2 text-gray-600 dark:text-gray-400">
       <Eye size={18} />
       <span>{views.toLocaleString()} {views === 1 ? 'view' : 'views'}</span>
     </div>
-  );
+  ); */
 }
