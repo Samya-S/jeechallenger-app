@@ -4,6 +4,7 @@
 import { useState, useRef, useEffect, useMemo } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname, useSearchParams } from "next/navigation";
 import {
   useFloating,
   autoUpdate,
@@ -278,6 +279,12 @@ const ChatSidebar = ({
   onLogout,
 }) => {
   const { theme, setTheme, resolvedTheme } = useTheme();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+
+  const currentSearchParams = searchParams ? searchParams.toString() : "";
+  const fullCurrentPath = currentSearchParams ? `${pathname}?${currentSearchParams}` : pathname;
+  const profileHref = `/profile${pathname === "/" ? "" : `?returnUrl=${encodeURIComponent(fullCurrentPath)}`}`;
   const [editingId, setEditingId] = useState(null);
   const [editTitle, setEditTitle] = useState("");
   const [deleteConfirmId, setDeleteConfirmId] = useState(null);
@@ -658,7 +665,7 @@ const ChatSidebar = ({
                     <span>Return to Home</span>
                   </Link>
                   <Link
-                    href="/profile"
+                    href={profileHref}
                     onClick={() => setUserDropdownOpen(false)}
                     className="w-full flex items-center gap-2.5 px-3 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/80 rounded-lg transition-colors"
                   >
@@ -773,7 +780,7 @@ const ChatSidebar = ({
               </button>
 
               <Link
-                href="/profile"
+                href={profileHref}
                 className="w-9 h-9 rounded-xl flex items-center justify-center overflow-hidden border border-slate-200 dark:border-slate-700 hover:ring-2 hover:ring-blue-500 transition-all"
               >
                 {user?.image ? (

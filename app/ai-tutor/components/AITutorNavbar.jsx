@@ -3,6 +3,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname, useSearchParams } from "next/navigation";
 import { useRef, useEffect, useState } from "react";
 import { 
   PanelLeft, 
@@ -20,6 +21,12 @@ const AITutorNavbar = ({ user, onLogout, onToggleSidebar, onNewChat }) => {
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const dropdownRef = useRef(null);
   const { theme, setTheme, resolvedTheme } = useTheme();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+
+  const currentSearchParams = searchParams ? searchParams.toString() : "";
+  const fullCurrentPath = currentSearchParams ? `${pathname}?${currentSearchParams}` : pathname;
+  const profileHref = `/profile${pathname === "/" ? "" : `?returnUrl=${encodeURIComponent(fullCurrentPath)}`}`;
 
   const isDark = (resolvedTheme ?? theme) === "dark";
 
@@ -140,7 +147,7 @@ const AITutorNavbar = ({ user, onLogout, onToggleSidebar, onNewChat }) => {
             </Link>
 
             <Link
-              href="/profile"
+              href={profileHref}
               onClick={() => setDropdownOpen(false)}
               className="w-full flex items-center gap-2 px-2.5 py-1.5 text-xs text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors"
             >
