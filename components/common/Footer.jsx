@@ -106,6 +106,14 @@ const Footer = () => {
             <ul className="space-y-2.5 text-sm">
               <li>
                 <Link
+                  href="/mock-test"
+                  className="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+                >
+                  Mock Tests
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/ai-tutor"
                   className="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
                 >
@@ -134,14 +142,6 @@ const Footer = () => {
                   className="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
                 >
                   Articles & Tips
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/news"
-                  className="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
-                >
-                  Latest News
                 </Link>
               </li>
             </ul>
