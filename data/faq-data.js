@@ -9,7 +9,7 @@ export const HOMEPAGE_FAQS = {
     },
     {
       question: "Is JEE Challenger completely free?",
-      answer: "Yes! JEE Challenger is 100% free. All study materials, CBT mock tests, previous year questions, syllabus tracker, and most AI tutor features are available at no cost. We believe quality education should be accessible to everyone."
+      answer: "Yes! JEE Challenger is 100% free. All study materials, CBT mock tests, previous year questions, syllabus tracker, and AI tutor features are available at no cost. We believe quality education should be accessible to everyone."
     },
     {
       question: "What study materials are available on JEE Challenger?",
@@ -41,7 +41,7 @@ export const HOMEPAGE_FAQS = {
     },
     {
       question: "What happens if my internet disconnects during a CBT Mock Test?",
-      answer: "JEE Challenger includes military-grade offline resilience with automatic IndexedDB caching and sync queuing. If your network connection drops, you can continue solving questions and navigating smoothly without any disruption. Your answers and timer state are preserved locally and automatically synchronized with the server as soon as connection is restored."
+      answer: "You can continue solving questions and navigating the test without interruption. Your answers, question status, and time spent per question are automatically saved locally in your browser and synced to our servers as soon as your connection returns. Keep in mind that the exam countdown continues running in real time, and if your connection is still offline when time runs out, the test will auto-submit with your last synced answers."
     }
   ]
 };
@@ -137,7 +137,7 @@ export const PYQ_FAQS = {
     },
     {
       question: "Should I solve PYQs year-wise or chapter-wise?",
-      answer: "Solve previous year questions during preparation phase to master each topic's pattern. Switch to year-wise solving during final months (3-4 months before exam) as full-length mock tests for time management and exam simulation. JEE Challenger provides both formats."
+      answer: "Solve previous year questions chapter-wise during your preparation phase to master each topic's pattern. Switch to year-wise solving during the final months (3-4 months before the exam) as full-length mock tests for time management and exam simulation. JEE Challenger provides both formats."
     },
     {
       question: "When should I start solving JEE previous year questions?",
@@ -154,7 +154,7 @@ export const AI_TUTOR_FAQS = {
     },
     {
       question: "Is the AI Tutor free to use?",
-      answer: "Yes! The AI Tutor offers a generous free tier for all students. Basic features including doubt solving, step-by-step solutions, and chat history are available free. Premium features may have usage limits which can be upgraded if needed."
+      answer: "Yes! The AI Tutor is completely free for all students. Doubt solving, step-by-step solutions, image/file uploads, and chat history are all available at no cost."
     },
     {
       question: "Can I upload images of questions to the AI Tutor?",
@@ -183,7 +183,7 @@ export const SYLLABUS_TRACKER_FAQS = {
     },
     {
       question: "Is my syllabus tracker data saved?",
-      answer: "Yes! Your progress is automatically saved in your browser's local storage. Data persists even after closing the browser. For additional security, export your data regularly as backup using the export feature."
+      answer: "Yes! Your progress is automatically saved in your browser's local storage, so your data persists even after closing the browser. If you're signed in, you can also enable Cloud Sync to keep your progress synced across devices, or use the JSON export/import feature anytime for manual backups."
     },
     {
       question: "What are Theory, PYQs, and Revision in the tracker?",
