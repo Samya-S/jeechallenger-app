@@ -335,7 +335,8 @@ jeechallenger-app/
 │   │   ├── auth/               # Native Google OAuth endpoints (signin, callback, session, logout)
 │   │   ├── cbt/                # CBT Redis session management, heartbeat sync, and submit
 │   │   ├── playlists/          # User playlists & bookmarks CRUD routes
-│   │   ├── pyqs/               # Proxy to Go PYQ microservice & cache purge webhook (revalidate)
+│   │   ├── pyqs/               # Proxy to Go PYQ microservice
+│   │   ├── revalidate/         # Unified cache purge webhook for PYQs, study notes, and blogs
 │   │   └── syllabus-tracker/   # Syllabus tracker sync API
 │   ├── lists/                  # Custom question playlists and bookmarks (/lists/[slug])
 │   ├── mock-test/              # Official timed CBT Mock Test simulator & Mistake Vault

@@ -19,6 +19,28 @@ function isValidSecret(secret, expectedSecret) {
   return crypto.timingSafeEqual(a, b);
 }
 
+function deriveTagsFromPath(normalizedPath) {
+  const derived = [];
+
+  if (normalizedPath.startsWith('/question/')) {
+    const slug = normalizedPath.replace(/^\/question\//, '').trim();
+    if (slug) derived.push(`question-${slug}`);
+  } else if (normalizedPath.startsWith('/paper/')) {
+    const slug = normalizedPath.replace(/^\/paper\//, '').trim();
+    if (slug) derived.push(`paper-${slug}`);
+  } else if (normalizedPath.startsWith('/blog/')) {
+    const slug = normalizedPath.replace(/^\/blog\//, '').trim();
+    if (slug) derived.push(`blogs:${slug}`);
+  } else {
+    const noteMatch = normalizedPath.match(/^\/(physics|chemistry|mathematics)\/notes\/([^/]+)$/);
+    if (noteMatch) {
+      derived.push(`notes:${noteMatch[1]}:${noteMatch[2]}`);
+    }
+  }
+
+  return derived;
+}
+
 async function handleRevalidate(req) {
   try {
     const url = new URL(req.url);
@@ -73,19 +95,12 @@ async function handleRevalidate(req) {
     }
 
     // Purge cache for each path
-    for (let path of paths) {
+    for (const path of paths) {
       const normalizedPath = path.startsWith('/') ? path : `/${path}`;
       // Revalidate both exact path and with explicit 'page' type for the targeted dynamic segment
       revalidatePath(normalizedPath, 'page');
       revalidatePath(normalizedPath);
-
-      if (normalizedPath.startsWith('/question/')) {
-        const slug = normalizedPath.replace(/^\/question\//, '').trim();
-        if (slug) tags.push(`question-${slug}`);
-      } else if (normalizedPath.startsWith('/paper/')) {
-        const slug = normalizedPath.replace(/^\/paper\//, '').trim();
-        if (slug) tags.push(`paper-${slug}`);
-      }
+      tags.push(...deriveTagsFromPath(normalizedPath));
     }
 
     // Invalidate Data Cache for all resolved tags
@@ -94,7 +109,7 @@ async function handleRevalidate(req) {
       try {
         revalidateTag(tag);
       } catch (err) {
-        console.warn(`[pyqs-revalidate] Warning: Failed to revalidate tag ${tag}:`, err.message);
+        console.warn(`[revalidate] Warning: Failed to revalidate tag ${tag}:`, err.message);
       }
     }
 
@@ -105,7 +120,7 @@ async function handleRevalidate(req) {
       now: Date.now(),
     });
   } catch (error) {
-    console.error('[pyqs-revalidate] Error:', error);
+    console.error('[revalidate] Error:', error);
     return Response.json({ success: false, error: 'INTERNAL_SERVER_ERROR', message: 'Failed to revalidate' }, { status: 500 });
   }
 }
