@@ -3,27 +3,85 @@
 import { useEffect, useState } from "react";
 import { FaDownload } from "react-icons/fa";
 
+function detectPlatform() {
+  if (typeof navigator === "undefined") return "desktop";
+  const ua = navigator.userAgent || "";
+  if (/android/i.test(ua)) return "android";
+  if (/iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) {
+    return "ios";
+  }
+  return "desktop";
+}
+
+function trackPwaEvent(payload) {
+  try {
+    const body = JSON.stringify(payload);
+    if (typeof navigator !== "undefined" && typeof navigator.sendBeacon === "function") {
+      const blob = new Blob([body], { type: "application/json" });
+      if (navigator.sendBeacon("/api/pwa/events", blob)) return;
+    }
+    fetch("/api/pwa/events", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body,
+      keepalive: true,
+    }).catch(() => {});
+  } catch {
+    // Telemetry must never break UI
+  }
+}
+
 /**
  * Renders an "Install App" button when the browser fires `beforeinstallprompt`
- * and the app is not already running in standalone mode.
+ * and tracks first-party PWA install funnel & standalone session metrics.
  */
 export default function InstallAppButton() {
   const [deferredPrompt, setDeferredPrompt] = useState(null);
 
   useEffect(() => {
+    const platform = detectPlatform();
     const isStandalone =
       window.matchMedia("(display-mode: standalone)").matches ||
       window.navigator.standalone === true;
+
+    try {
+      if (!sessionStorage.getItem("pwa_session_tracked")) {
+        sessionStorage.setItem("pwa_session_tracked", "1");
+        trackPwaEvent({
+          event: "session_mode",
+          platform,
+          outcome: isStandalone ? "standalone" : "browser",
+        });
+      }
+    } catch {
+      // Ignore storage restrictions
+    }
 
     if (isStandalone) return;
 
     const handleBeforeInstallPrompt = (e) => {
       e.preventDefault();
       setDeferredPrompt(e);
+      try {
+        if (!sessionStorage.getItem("pwa_prompt_tracked")) {
+          sessionStorage.setItem("pwa_prompt_tracked", "1");
+          trackPwaEvent({ event: "prompt_available", platform });
+        }
+      } catch {
+        // Ignore storage restrictions
+      }
     };
 
     const handleAppInstalled = () => {
       setDeferredPrompt(null);
+      try {
+        if (!localStorage.getItem("pwa_installed_tracked")) {
+          localStorage.setItem("pwa_installed_tracked", "1");
+          trackPwaEvent({ event: "installed", platform });
+        }
+      } catch {
+        trackPwaEvent({ event: "installed", platform });
+      }
     };
 
     window.addEventListener("beforeinstallprompt", handleBeforeInstallPrompt);
@@ -41,8 +99,14 @@ export default function InstallAppButton() {
   if (!deferredPrompt) return null;
 
   const handleInstallClick = async () => {
+    const platform = detectPlatform();
     deferredPrompt.prompt();
-    await deferredPrompt.userChoice;
+    const { outcome } = await deferredPrompt.userChoice;
+    trackPwaEvent({
+      event: "install_click",
+      platform,
+      outcome: outcome === "accepted" ? "accepted" : "dismissed",
+    });
     setDeferredPrompt(null);
   };
 

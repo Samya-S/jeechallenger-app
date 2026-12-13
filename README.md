@@ -45,6 +45,7 @@ A comprehensive one-stop platform for all your JEE preparation needs, featuring 
 - **Blog & Articles**: Expert JEE preparation tips, strategies, and study guides with search and category filtering.
 - **Real-time News**: Latest JEE-related news and updates powered by GNews API.
 - **Contact Form**: Email integration for user queries and feedback.
+- **Installable PWA**: Supports desktop & mobile app installation (`site.webmanifest` + footer `InstallAppButton`) with first-party install funnel and standalone session telemetry (`/api/pwa/events`).
 
 
 ### 🎨 User Experience
