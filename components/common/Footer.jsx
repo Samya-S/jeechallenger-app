@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { FaTelegram, FaInstagram, FaYoutube, FaGithub } from "react-icons/fa";
+import InstallAppButton from "@/components/common/InstallAppButton";
 // import GoogleAdsUnit from "@/components/ui/GoogleAdsUnit";
 
 const Footer = () => {
@@ -33,7 +34,7 @@ const Footer = () => {
             </p>
 
             {/* Social Links */}
-            <div className="flex items-center gap-2.5 pt-2">
+            <div className="flex flex-wrap items-center gap-2.5 pt-2">
               <Link
                 href="https://t.me/+oOnj4y_ZYqYyZjA1"
                 target="_blank"
@@ -61,6 +62,7 @@ const Footer = () => {
               >
                 <FaYoutube className="text-lg" />
               </Link>
+              <InstallAppButton />
             </div>
           </div>
 

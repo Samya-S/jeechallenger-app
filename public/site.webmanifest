@@ -1,7 +1,10 @@
 {
+  "id": "/",
   "name": "JEE Challenger",
   "short_name": "JEE Challenger",
   "description": "All that you need to excel in JEE",
+  "start_url": "/",
+  "scope": "/",
   "icons": [
     {
       "src": "/favicon-48x48.png",
