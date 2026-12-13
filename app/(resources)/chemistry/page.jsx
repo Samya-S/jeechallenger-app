@@ -1,18 +1,23 @@
-import ChemistryComponent from './ChemistryComponent'
-import StructuredData from '@/components/common/StructuredData'
-import { CHEMISTRY_FAQS } from '@/data/faq-data'
-import { ogImageMeta } from '@/utils/og-metadata'
+import ChemistryComponent from './ChemistryComponent';
+import StructuredData from '@/components/common/StructuredData';
+import { CHEMISTRY_FAQS } from '@/data/faq-data';
+import { ogImageMeta } from '@/utils/og-metadata';
+import { notesService } from '@/server/services/notes';
+import { pyqsService } from '@/server/services/pyqs';
+
+export const dynamic = 'force-dynamic';
 
 const pageOg = ogImageMeta({
-  title: 'Chemistry Resources',
-  subtitle: 'Interactive tools, formula sheets & PYQs for JEE Main & Advanced',
+  title: 'Chemistry Study Notes & Resources',
+  subtitle: 'Chapter study notes, formula sheets, periodic table & PYQs for JEE Main & Advanced',
   theme: 'chemistry',
-  alt: 'Chemistry Resources for JEE',
-})
+  alt: 'Chemistry Study Notes & Resources for JEE',
+});
 
 export const metadata = {
-  title: "Chemistry Resources | JEE Challenger",
-  description: "Master JEE Chemistry with our premium study materials. Access interactive study tools (like the Interactive Periodic Table and Unit Converters), comprehensive formula sheets, previous year questions (PYQs), and more for JEE Main & Advanced.",
+  title: 'Chemistry Study Notes & Resources | JEE Challenger',
+  description:
+    'Master JEE Chemistry with chapter-wise revision notes, comprehensive formula sheets, Interactive Periodic Table, unit converter, and previous year questions (PYQs).',
   alternates: {
     canonical: '/chemistry',
   },
@@ -21,49 +26,55 @@ export const metadata = {
     follow: true,
   },
   openGraph: {
-    title: "Chemistry Resources | JEE Challenger",
-    description: "Master JEE Chemistry with our premium study materials. Access interactive study tools (like the Interactive Periodic Table and Unit Converters), comprehensive formula sheets, previous year questions (PYQs), and more for JEE Main & Advanced.",
+    title: 'Chemistry Study Notes & Resources | JEE Challenger',
+    description:
+      'Master JEE Chemistry with chapter-wise revision notes, comprehensive formula sheets, Interactive Periodic Table, unit converter, and previous year questions (PYQs).',
     url: '/chemistry',
-    siteName: "JEE Challenger",
+    siteName: 'JEE Challenger',
     images: pageOg.images,
     locale: 'en_IN',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: "Chemistry Resources | JEE Challenger",
-    description: "Master JEE Chemistry with our premium study materials. Access interactive study tools (like the Interactive Periodic Table and Unit Converters), comprehensive formula sheets, previous year questions (PYQs), and more for JEE Main & Advanced.",
+    title: 'Chemistry Study Notes & Resources | JEE Challenger',
+    description:
+      'Chapter-wise JEE Chemistry study notes, formula sheets, Periodic Table Explorer, and PYQs.',
     images: pageOg.twitterImages,
   },
 };
 
-const ChemistryPage = () => {
+export default async function ChemistryPage() {
+  const [publishedNotes, syllabus] = await Promise.all([
+    notesService.getNotesBySubject('chemistry'),
+    pyqsService.getSyllabus().catch(() => null),
+  ]);
+
   return (
     <>
-      {/* Structured Data for SEO */}
       <StructuredData type="faq" data={CHEMISTRY_FAQS} />
       <StructuredData
         type="breadcrumb"
         data={{
           items: [
-            { name: "Home", path: "/" },
-            { name: "Resources", path: "/resources" },
-            { name: "Chemistry", path: "/chemistry" }
-          ]
+            { name: 'Home', path: '/' },
+            { name: 'Resources', path: '/resources' },
+            { name: 'Chemistry', path: '/chemistry' },
+          ],
         }}
       />
-      <StructuredData 
-        type="learningResource" 
+      <StructuredData
+        type="learningResource"
         data={{
-          name: "JEE Chemistry Resources",
-          description: "Comprehensive Chemistry resources for JEE Main and Advanced including interactive study tools, formula sheets, and PYQs",
-          subject: "Chemistry"
-        }} 
+          name: 'JEE Chemistry Study Notes & Resources',
+          description:
+            'Chapter-wise JEE Chemistry study notes, formula sheets, interactive study tools, and PYQs',
+          subject: 'Chemistry',
+          learningResourceType: ['Study Notes', 'Formula Sheet', 'Interactive Resource', 'Previous Year Questions'],
+        }}
       />
 
-      <ChemistryComponent />
+      <ChemistryComponent publishedNotes={publishedNotes} syllabus={syllabus} />
     </>
-  )
+  );
 }
-
-export default ChemistryPage

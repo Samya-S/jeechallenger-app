@@ -41,6 +41,7 @@ export const metadata = {
 
 export default async function SyllabusTrackerPage() {
   const taxonomy = await pyqsService.getSyllabus();
+
   return (
     <>
       {/* Structured Data for SEO */}

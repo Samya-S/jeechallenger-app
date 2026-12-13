@@ -26,7 +26,11 @@ const ChapterRow = memo(({ chapter, subject, progress, onToggle }) => {
     chapter_id: id,
   });
   const pyqHref = `/previous-year-questions?${pyqParams.toString()}`;
-  const formulasHref = `/${subjectSlug}?chapter_id=${encodeURIComponent(id)}`;
+  const chapterSlug = String(name || '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+  const notesHref = `/${subjectSlug}/notes/${encodeURIComponent(chapterSlug)}`;
 
   const isMainOnly = examScope.includes('JEE_MAIN') && !examScope.includes('JEE_ADVANCED');
   const isAdvOnly = examScope.includes('JEE_ADVANCED') && !examScope.includes('JEE_MAIN');
@@ -76,13 +80,13 @@ const ChapterRow = memo(({ chapter, subject, progress, onToggle }) => {
 
         <div className="flex items-center gap-1.5 shrink-0">
           <Link
-            href={formulasHref}
+            href={notesHref}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-950/50 border border-blue-200 dark:border-blue-800/60 hover:bg-blue-100 dark:hover:bg-blue-900/60 hover:border-blue-300 dark:hover:border-blue-700 transition-colors shrink-0"
-            title={`Open Formula Sheet for ${name}`}
+            title={`Open Study Notes for ${name}`}
           >
-            <span>Formulas</span>
+            <span>Notes</span>
           </Link>
           <Link
             href={pyqHref}

@@ -146,6 +146,54 @@ async function getQuestionRoutes() {
   }
 }
 
+/**
+ * Fetch published chapter study notes from Go backend
+ */
+async function getNoteRoutes() {
+  try {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 10000);
+
+    const res = await fetch(`${BACKEND_API_URL}/notes`, {
+      signal: controller.signal,
+      headers: {
+        Accept: 'application/json',
+        ...(getBackendServiceToken() ? { 'X-Internal-Token': getBackendServiceToken() } : {}),
+      },
+    });
+    clearTimeout(timeoutId);
+
+    if (!res.ok) {
+      console.warn(`[next-sitemap] Warning: Notes API returned HTTP ${res.status}`);
+      return [];
+    }
+
+    const json = await res.json();
+    const notesBySubject = json?.notes || {};
+    const routes = [];
+
+    for (const [subject, items] of Object.entries(notesBySubject)) {
+      if (!Array.isArray(items)) continue;
+      for (const note of items) {
+        if (!note?.slug) continue;
+        routes.push({
+          loc: `/${subject}/notes/${note.slug}`,
+          changefreq: 'weekly',
+          priority: 0.85,
+          lastmod: note.updatedAt
+            ? new Date(note.updatedAt).toISOString()
+            : new Date().toISOString(),
+        });
+      }
+    }
+
+    return routes;
+  } catch (error) {
+    console.warn('[next-sitemap] Warning: Could not fetch notes for sitemap:', error.message);
+    return [];
+  }
+}
+
 /** @type {import('next-sitemap').IConfig} */
 module.exports = {
   siteUrl: getSiteUrl(),
@@ -191,6 +239,10 @@ module.exports = {
     // 4. Dynamic PYQ Questions
     const questionRoutes = await getQuestionRoutes();
     additional.push(...questionRoutes);
+
+    // 5. Published Chapter Study Notes
+    const noteRoutes = await getNoteRoutes();
+    additional.push(...noteRoutes);
 
     return additional;
   },

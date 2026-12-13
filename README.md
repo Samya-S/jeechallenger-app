@@ -59,12 +59,10 @@ A comprehensive one-stop platform for all your JEE preparation needs, featuring 
 
 ### 📚 Study Resources
 
-- **Interactive Formula Sheets**: Dynamic, chapter-wise formulas rendered with KaTeX for quick revision.
-- **Universal Unit Converters**: High-precision, interactive tools to instantly convert complex derived units across Physics, Chemistry, and Mathematics.
-- **Periodic Table Explorer**: Interactive periodic table featuring s/p/d/f block highlights (fully aligned with NCERT/JEE syllabus standards), properties trends heatmaps (electronegativity, ionization energy, atomic mass, melting point), STP state of matter filters, responsive mobile list views, and high-yield inorganic chemistry study notes.
-- **Physics Resources**: Complete study materials and reference books.
-- **Chemistry Resources**: Comprehensive chemistry study guides.
-- **Mathematics Resources**: Extensive math preparation materials.
+- **Chapter Study Notes (`/physics`, `/chemistry`, `/mathematics`, `/<subject>/notes/[slug]`)**: Complete **93-chapter** JEE Main & Advanced revision notes (`30` Physics, `32` Chemistry, `31` Mathematics, including archived chapters with a `Show Archived` toggle) backed by protected Go-embedded MDX (`notes.js`). Features a 2-column study workspace with sticky/mobile Table of Contents (`MobileTOC`), 4-level SSOT `EffortMeter`, `KEY RULE` / `TRAP` callout blocks, custom SVG diagrams (`NoteDiagrams.jsx`), syllabus concept tag PYQ links, `?chapter_id=` formula deep-links, and Coming Soon / Invalid Chapter fallbacks.
+- **Interactive Formula Sheets (`/<subject>/formulas`)**: Dynamic, chapter-wise formulas rendered with KaTeX for quick revision with `?chapter_id=` deep-linking across Physics, Chemistry, and Mathematics.
+- **Universal Unit Converters (`/<subject>/unit-converter`)**: High-precision, interactive tools to instantly convert complex derived units across Physics, Chemistry, and Mathematics.
+- **Periodic Table Explorer (`/chemistry/periodic-table`)**: Interactive periodic table featuring s/p/d/f block highlights (fully aligned with NCERT/JEE syllabus standards), properties trends heatmaps (electronegativity, ionization energy, atomic mass, melting point), STP state of matter filters, responsive mobile list views, and high-yield inorganic chemistry study notes.
 
 
 ### 📝 Previous Year Questions
@@ -201,6 +199,7 @@ A comprehensive one-stop platform for all your JEE preparation needs, featuring 
 
 - **Unified Service Layer (`server/services/`)**: Centralized internal SDK and single source of truth for microservice communication, token signing, and caching rules:
   - `pyqs.js`: Go backend client (`backend-api.jeechallenger.com`) for SSOT syllabus (`getSyllabus` cached 24h), questions, papers, attempts, mistake vault, and test submissions.
+  - `notes.js`: Go backend client (`backend-api.jeechallenger.com`) fetching protected `go:embed` chapter study notes (`GET /notes`, `GET /notes/:subject/:slug`) via `X-Internal-Token` with ISR caching.
   - `ai.js`: Python AI Tutor microservice client (`ai-api.jeechallenger.com`) with streaming chat proxy and multipart file upload forwarding.
   - `syllabus-tracker.js`: Syllabus tracker microservice client delegating progress synchronization and milestone retrieval to the Go backend (`backend-api.jeechallenger.com`).
 - **Authentication**: Native Google OAuth 2.0 (`/api/auth/signin/google`, `/callback/google`, `/session`, `/logout`) using a daily IST `HttpOnly` `user_session` access JWT paired with a 30-day `HttpOnly` `refresh_token` silently refreshed via `proxy.js` → Go `/auth/refresh`

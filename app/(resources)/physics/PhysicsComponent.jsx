@@ -1,14 +1,12 @@
-
 import PYQandMoreSection from '@/components/resources/PYQandMoreSection';
-import FormulaSheets from '@/components/resources/FormulaSheets';
 import PhysicsFormulaData from '@/data/resources/physics-formula-data';
-
+import SubjectNotesGrid from '@/components/resources/notes/SubjectNotesGrid';
 import ScrollToTopButton from '@/components/ui/ScrollToTopButton';
 import Breadcrumbs from '@/components/common/Breadcrumbs';
 import Link from 'next/link';
-import { Calculator } from 'lucide-react';
+import { Calculator, FileSpreadsheet } from 'lucide-react';
 
-const PhysicsComponent = () => {
+const PhysicsComponent = ({ publishedNotes = [], syllabus = null }) => {
   return (
     <div>
       {/* Hero Section */}
@@ -27,56 +25,74 @@ const PhysicsComponent = () => {
               Physics
             </h1>
             <p className="text-xl md:text-2xl font-medium max-w-2xl mx-auto drop-shadow-md animate-fade-in-delay">
-              Master the fundamentals of mechanics, electricity, and modern physics with comprehensive study materials
+              Chapter-wise study notes, formula sheets, and interactive tools for JEE Main &amp; Advanced
             </p>
           </div>
         </div>
       </div>
 
-      {/* Content Section */}
-      <div className="max-w-7xl mx-auto">
-        {/* Formula Sheets */}
-        <FormulaSheets formulaData={PhysicsFormulaData} colorTheme="blue" />
+      {/* Main Content */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Chapter Study Notes Grid (with Show Archived toggle) */}
+        <SubjectNotesGrid
+          subject="physics"
+          colorTheme="blue"
+          formulaChapters={PhysicsFormulaData}
+          publishedNotes={publishedNotes}
+          syllabus={syllabus}
+        />
 
-        {/* Interactive Study Tools */}
-        <div className="py-16 px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">
-              Interactive Study Tools
+        {/* Formula Sheets & Interactive Study Tools */}
+        <section className="py-10">
+          <div className="text-center mb-10">
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-3">
+              Formula Sheets &amp; Interactive Tools
             </h2>
-            <p className="text-lg text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
-              Calculate unit conversions and solve complex problems with premium interactive widgets designed for JEE prep.
+            <p className="text-base sm:text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+              Quick equation lookup and unit conversions built for rapid problem solving.
             </p>
-            <div className="w-24 h-1 bg-gradient-to-r from-blue-500 to-purple-500 mx-auto mt-6 rounded-full"></div>
+            <div className="w-24 h-1 bg-gradient-to-r from-blue-500 to-purple-500 mx-auto mt-5 rounded-full"></div>
           </div>
 
-          <Link
-            href="/physics/unit-converter"
-            className="group block relative overflow-hidden rounded-3xl bg-gradient-to-r from-blue-600 via-blue-700 to-purple-700 dark:from-blue-900 dark:to-purple-900 p-8 sm:p-10 transition-transform duration-300 hover:scale-[1.02] shadow-xl hover:shadow-2xl"
-          >
-            <div className="absolute top-0 right-0 -mr-16 -mt-16 w-64 h-64 rounded-full bg-white opacity-10 group-hover:scale-150 transition-transform duration-700 ease-out blur-3xl"></div>
-            <div className="relative z-10 flex flex-col sm:flex-row items-center justify-between gap-6">
-              <div className="flex items-center gap-6">
-                <div className="bg-white/20 p-4 rounded-2xl backdrop-blur-sm">
-                  <Calculator className="w-10 h-10 text-white" />
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <Link
+              href="/physics/formulas"
+              className="group block relative overflow-hidden rounded-3xl bg-gradient-to-r from-indigo-600 via-blue-700 to-cyan-700 dark:from-indigo-900 dark:to-cyan-900 p-8 transition-transform duration-300 hover:scale-[1.02] shadow-xl hover:shadow-2xl"
+            >
+              <div className="absolute top-0 right-0 -mr-16 -mt-16 w-48 h-48 rounded-full bg-white opacity-10 group-hover:scale-150 transition-transform duration-700 ease-out blur-3xl"></div>
+              <div className="relative z-10 flex items-center gap-4 h-full">
+                <div className="bg-white/20 p-3.5 rounded-2xl backdrop-blur-sm shrink-0">
+                  <FileSpreadsheet className="w-8 h-8 text-white" />
                 </div>
                 <div className="text-left">
-                  <h3 className="text-2xl sm:text-3xl font-bold text-white mb-2">Interactive Unit Converter</h3>
-                  <p className="text-blue-100 text-lg">Instantly convert Force, Energy, Pressure and more for JEE calculations.</p>
+                  <h3 className="text-xl font-bold text-white mb-1">Physics Formula Sheets</h3>
+                  <p className="text-blue-100/90 text-sm leading-relaxed">Searchable chapter-wise equations, laws, and constants with KaTeX rendering.</p>
                 </div>
               </div>
-              <div className="shrink-0 bg-white text-blue-600 px-6 py-3 rounded-xl font-bold group-hover:bg-blue-50 transition-colors shadow-lg">
-                Try it now &rarr;
+            </Link>
+
+            <Link
+              href="/physics/unit-converter"
+              className="group block relative overflow-hidden rounded-3xl bg-gradient-to-r from-blue-600 via-blue-700 to-purple-700 dark:from-blue-900 dark:to-purple-900 p-8 transition-transform duration-300 hover:scale-[1.02] shadow-xl hover:shadow-2xl"
+            >
+              <div className="absolute top-0 right-0 -mr-16 -mt-16 w-48 h-48 rounded-full bg-white opacity-10 group-hover:scale-150 transition-transform duration-700 ease-out blur-3xl"></div>
+              <div className="relative z-10 flex items-center gap-4 h-full">
+                <div className="bg-white/20 p-3.5 rounded-2xl backdrop-blur-sm shrink-0">
+                  <Calculator className="w-8 h-8 text-white" />
+                </div>
+                <div className="text-left">
+                  <h3 className="text-xl font-bold text-white mb-1">Interactive Unit Converter</h3>
+                  <p className="text-blue-100/90 text-sm leading-relaxed">Instantly convert Force, Energy, Pressure and more for JEE calculations.</p>
+                </div>
               </div>
-            </div>
-          </Link>
-        </div>
+            </Link>
+          </div>
+        </section>
 
         {/* Additional Sections */}
         <div className="pb-8">
           <PYQandMoreSection />
         </div>
-
       </div>
 
       {/* Floating Action Button */}

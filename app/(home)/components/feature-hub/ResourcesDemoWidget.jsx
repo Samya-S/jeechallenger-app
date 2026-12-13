@@ -47,7 +47,7 @@ export default function ResourcesDemoWidget() {
                       <li className="flex items-center gap-2">
                         <Check className="w-3.5 h-3.5 text-blue-500 shrink-0" />
                         <Link
-                          href="/physics"
+                          href="/physics/formulas"
                           className="text-blue-600 dark:text-blue-400 font-semibold hover:underline flex items-center gap-1"
                         >
                           <span>High-Yield Formula Sheets</span>
@@ -66,7 +66,13 @@ export default function ResourcesDemoWidget() {
                       </li>
                       <li className="flex items-center gap-2">
                         <Check className="w-3.5 h-3.5 text-blue-500 shrink-0" />
-                        <span>Chapter Notes & Concept Summaries</span>
+                        <Link
+                          href="/physics"
+                          className="text-blue-600 dark:text-blue-400 font-semibold hover:underline flex items-center gap-1"
+                        >
+                          <span>Chapter Notes &amp; Concept Summaries</span>
+                          <ArrowUpRight className="w-3 h-3" />
+                        </Link>
                       </li>
                     </ul>
                   </div>
@@ -101,7 +107,7 @@ export default function ResourcesDemoWidget() {
                       <li className="flex items-center gap-2">
                         <Check className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
                         <Link
-                          href="/chemistry"
+                          href="/chemistry/formulas"
                           className="text-emerald-600 dark:text-emerald-400 font-semibold hover:underline flex items-center gap-1"
                         >
                           <span>Reaction & Formula Sheets</span>
@@ -161,7 +167,7 @@ export default function ResourcesDemoWidget() {
                       <li className="flex items-center gap-2">
                         <Check className="w-3.5 h-3.5 text-purple-500 shrink-0" />
                         <Link
-                          href="/mathematics"
+                          href="/mathematics/formulas"
                           className="text-purple-600 dark:text-purple-400 font-semibold hover:underline flex items-center gap-1"
                         >
                           <span>Calculus & Algebra Formula Sheets</span>
@@ -180,7 +186,13 @@ export default function ResourcesDemoWidget() {
                       </li>
                       <li className="flex items-center gap-2">
                         <Check className="w-3.5 h-3.5 text-purple-500 shrink-0" />
-                        <span>Chapter Theorems & Notes</span>
+                        <Link
+                          href="/mathematics"
+                          className="text-purple-600 dark:text-purple-400 font-semibold hover:underline flex items-center gap-1"
+                        >
+                          <span>Chapter Theorems &amp; Notes</span>
+                          <ArrowUpRight className="w-3 h-3" />
+                        </Link>
                       </li>
                     </ul>
                   </div>
