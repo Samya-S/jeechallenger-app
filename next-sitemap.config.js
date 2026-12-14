@@ -18,43 +18,40 @@ const { getSiteUrl } = require('./config/site-url');
 const BACKEND_API_URL = process.env.BACKEND_API_URL || 'https://backend-api.jeechallenger.com';
 
 /**
- * Fetch local MDX blog posts
+ * Fetch published blog posts from Go backend
  */
-function getBlogRoutes() {
+async function getBlogRoutes() {
   try {
-    const blogsDir = path.join(process.cwd(), 'data', 'blogs');
-    if (!fs.existsSync(blogsDir)) return [];
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 10000);
 
-    const files = fs.readdirSync(blogsDir);
-    return files
-      .filter((file) => file.endsWith('.mdx'))
-      .map((file) => {
-        const slug = file.replace(/\.mdx$/, '');
-        const fullPath = path.join(blogsDir, file);
-        let lastmod = new Date().toISOString();
+    const res = await fetch(`${BACKEND_API_URL}/blogs`, {
+      signal: controller.signal,
+      headers: {
+        Accept: 'application/json',
+        ...(getBackendServiceToken() ? { 'X-Internal-Token': getBackendServiceToken() } : {}),
+      },
+    });
+    clearTimeout(timeoutId);
 
-        try {
-          const content = fs.readFileSync(fullPath, 'utf8');
-          const { data } = matter(content);
-          if (data.date) {
-            lastmod = new Date(data.date).toISOString();
-          } else {
-            const stat = fs.statSync(fullPath);
-            lastmod = stat.mtime.toISOString();
-          }
-        } catch {
-          // fallback to now
-        }
+    if (!res.ok) {
+      console.warn(`[next-sitemap] Warning: Blogs API returned HTTP ${res.status}`);
+      return [];
+    }
 
-        return {
-          loc: `/blog/${slug}`,
-          changefreq: 'weekly',
-          priority: 0.8,
-          lastmod,
-        };
-      });
+    const json = await res.json();
+    const blogs = Array.isArray(json?.blogs) ? json.blogs : [];
+
+    return blogs
+      .filter((blog) => blog && blog.slug)
+      .map((blog) => ({
+        loc: `/blog/${blog.slug}`,
+        changefreq: 'weekly',
+        priority: 0.8,
+        lastmod: blog.date ? new Date(blog.date).toISOString() : new Date().toISOString(),
+      }));
   } catch (error) {
-    console.warn('[next-sitemap] Warning: Failed to read local blog MDX files:', error.message);
+    console.warn('[next-sitemap] Warning: Could not fetch blogs for sitemap:', error.message);
     return [];
   }
 }
@@ -228,8 +225,8 @@ module.exports = {
       lastmod: new Date().toISOString(),
     });
 
-    // 2. MDX Dynamic Blog Posts
-    const blogRoutes = getBlogRoutes();
+    // 2. Dynamic Blog Posts from Go backend
+    const blogRoutes = await getBlogRoutes();
     additional.push(...blogRoutes);
 
     // 3. Dynamic PYQ Question Papers

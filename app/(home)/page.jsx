@@ -1,10 +1,13 @@
 import HomeComponent from "./HomeComponent";
 import StructuredData from "@/components/common/StructuredData";
 import { HOMEPAGE_FAQS } from "@/data/faq-data";
-import { getAllArticles } from "@/utils/articles";
+import { blogsService } from "@/server/services/blogs";
+import { getBatchViewCounts } from "@/server/views-actions";
 
 export default async function Home() {
-  const latestArticles = (await getAllArticles(false)).slice(0, 3);
+  const blogs = (await blogsService.getAllBlogs()).slice(0, 3);
+  const viewsMap = blogs.length > 0 ? await getBatchViewCounts(blogs.map((b) => b.slug)) : {};
+  const latestArticles = blogs.map((b) => ({ ...b, views: viewsMap[b.slug] || 0 }));
 
   return (
     <>

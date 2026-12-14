@@ -1,8 +1,10 @@
 import { getBatchViewCounts } from '@/server/views-actions';
-import { getAllArticles } from '@/utils/articles';
+import { blogsService } from '@/server/services/blogs';
 import BlogListingComponent from './BlogListingComponent';
 import StructuredData from '@/components/common/StructuredData';
 import { ogImageMeta } from '@/utils/og-metadata';
+
+export const dynamic = 'force-dynamic';
 
 const pageOg = ogImageMeta({
   title: 'JEE Preparation Tips & Strategy',
@@ -40,8 +42,13 @@ export const metadata = {
 };
 
 export default async function BlogPage() {
-  // Only get metadata, not full content, for better performance
-  const articles = await getAllArticles(false);
+  const blogs = await blogsService.getAllBlogs();
+  const slugs = blogs.map((b) => b.slug).filter(Boolean);
+  const viewsMap = slugs.length > 0 ? await getBatchViewCounts(slugs) : {};
+  const articles = blogs.map((blog) => ({
+    ...blog,
+    views: viewsMap[blog.slug] || 0,
+  }));
 
   return (
     <>

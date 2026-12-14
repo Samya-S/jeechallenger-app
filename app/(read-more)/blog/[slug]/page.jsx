@@ -1,19 +1,14 @@
-import { getArticleBySlug, getAllArticles, getAllArticleSlugs } from '@/utils/articles';
+import { blogsService } from '@/server/services/blogs';
 import BlogPostComponent from '../BlogPostComponent';
 import StructuredData from '@/components/common/StructuredData';
 import { notFound } from 'next/navigation';
 import { buildAbsoluteOgImageUrl, ogImageMeta } from '@/utils/og-metadata';
 
-export async function generateStaticParams() {
-  const slugs = getAllArticleSlugs();
-  return slugs.map((slug) => ({
-    slug,
-  }));
-}
+export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const post = getArticleBySlug(slug);
+  const post = await blogsService.getBlogBySlug(slug);
 
   if (!post) {
     return {
@@ -68,7 +63,7 @@ export async function generateMetadata({ params }) {
 
 export default async function BlogPost({ params }) {
   const { slug } = await params;
-  const post = getArticleBySlug(slug);
+  const post = await blogsService.getBlogBySlug(slug);
 
   if (!post) {
     notFound();

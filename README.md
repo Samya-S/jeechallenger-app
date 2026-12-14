@@ -200,6 +200,7 @@ A comprehensive one-stop platform for all your JEE preparation needs, featuring 
 - **Unified Service Layer (`server/services/`)**: Centralized internal SDK and single source of truth for microservice communication, token signing, and caching rules:
   - `pyqs.js`: Go backend client (`backend-api.jeechallenger.com`) for SSOT syllabus (`getSyllabus` cached 24h), questions, papers, attempts, mistake vault, and test submissions.
   - `notes.js`: Go backend client (`backend-api.jeechallenger.com`) fetching protected `go:embed` chapter study notes (`GET /notes`, `GET /notes/:subject/:slug`) via `X-Internal-Token` with 24h Next.js Data Cache (`revalidate: 86400`) and targeted tag revalidation.
+  - `blogs.js`: Go backend client (`backend-api.jeechallenger.com`) fetching protected `go:embed` blog posts (`GET /blogs`, `GET /blogs/:slug`) via `X-Internal-Token` with 24h Next.js Data Cache (`revalidate: 86400`) and targeted tag revalidation.
   - `ai.js`: Python AI Tutor microservice client (`ai-api.jeechallenger.com`) with streaming chat proxy and multipart file upload forwarding.
   - `syllabus-tracker.js`: Syllabus tracker microservice client delegating progress synchronization and milestone retrieval to the Go backend (`backend-api.jeechallenger.com`).
 - **Authentication**: Native Google OAuth 2.0 (`/api/auth/signin/google`, `/callback/google`, `/session`, `/logout`) using a daily IST `HttpOnly` `user_session` access JWT paired with a 30-day `HttpOnly` `refresh_token` silently refreshed via `proxy.js` → Go `/auth/refresh`
@@ -380,7 +381,6 @@ jeechallenger-app/
 │   ├── news-actions.js         # GNews server action
 │   └── views-actions.js        # Upstash Redis article view counts
 └── utils/                      # Low-level utilities & infrastructure singletons
-    ├── articles.js             # Blog and article loading utilities
     ├── cbt-auto-submit.js      # Lazy & cron expired CBT exam finalizer
     ├── cbt-helpers.js          # CBT palette, timer, and score formatting helpers
     ├── modal-events.js         # Global custom event bus for modals

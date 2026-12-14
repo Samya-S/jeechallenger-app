@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { BookOpen, ArrowLeft, Home, Sparkles, BookX, Compass } from 'lucide-react';
-import { getAllArticles } from '@/utils/articles';
+import { blogsService } from '@/server/services/blogs';
+import { getBatchViewCounts } from '@/server/views-actions';
 import BlogCard from '@/components/ui/BlogCard';
 import Breadcrumbs from '@/components/common/Breadcrumbs';
 import { ogImageMeta } from '@/utils/og-metadata';
@@ -41,8 +42,10 @@ export default async function BlogNotFound() {
   let recentArticles = [];
 
   try {
-    const articles = await getAllArticles(false);
-    recentArticles = articles.slice(0, 3);
+    const blogs = await blogsService.getAllBlogs();
+    const top = blogs.slice(0, 3);
+    const viewsMap = top.length > 0 ? await getBatchViewCounts(top.map((b) => b.slug)) : {};
+    recentArticles = top.map((b) => ({ ...b, views: viewsMap[b.slug] || 0 }));
   } catch (error) {
     console.error('Error fetching articles for blog 404:', error);
   }
