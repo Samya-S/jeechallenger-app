@@ -206,29 +206,6 @@ const FormulaSheets = ({ formulaData = [], colorTheme = "blue" }) => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* ========================================================================= */}
-        {/* Modern Section Header                                                     */}
-        {/* ========================================================================= */}
-        <div className="text-center mb-8 md:mb-12">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider mb-4 shadow-xs bg-white dark:bg-gray-900 border border-slate-200 dark:border-gray-800">
-            <span className={`w-2 h-2 rounded-full ${theme.dotColor} animate-pulse`} />
-            <span className="text-gray-800 dark:text-gray-200">
-              {theme.subject} Formula Handbook
-            </span>
-          </div>
-
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-gray-900 dark:text-white tracking-tight mb-3">
-            Essential Formula Sheets
-          </h2>
-
-          <p className="text-base sm:text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto leading-relaxed">
-            High-yield formulas, laws, and equations organized chapter-wise for rapid revision and problem solving.
-          </p>
-
-          {/* Accent Line */}
-          <div className={`w-20 h-1.5 bg-gradient-to-r ${theme.gradient} mx-auto rounded-full mt-5 shadow-sm`} />
-        </div>
-
-        {/* ========================================================================= */}
         {/* Quick Search & Chapter Selector Bar                                      */}
         {/* ========================================================================= */}
         <div className="bg-white dark:bg-gray-900 rounded-3xl p-4 sm:p-5 shadow-lg shadow-slate-200/50 dark:shadow-[0_4px_24px_rgba(0,0,0,0.4)] border border-slate-200 dark:border-gray-800 ring-1 ring-black/[0.03] dark:ring-white/[0.06] mb-6">
