@@ -33,31 +33,6 @@ const ChemistryFormulaData = [
     ]
   },
   {
-    chapter_id: "chem-periodicity",
-    chapter: "Classification of Elements and Periodicity",
-    formulas: [
-      { name: "Effective Nuclear Charge", latex: "Z^* = Z - \\sigma", description: "Z = atomic number; σ = shielding constant (Slater's rules)" },
-      { name: "Atomic Radius Trend", latex: "\\text{Across period: }r\\downarrow,\\quad\\text{Down group: }r\\uparrow", description: "Due to increasing Z* across and addition of shells down" },
-      { name: "Ionisation Energy Trend", latex: "\\text{IE}_1 < \\text{IE}_2 < \\text{IE}_3 < ...", description: "Successive IEs increase; large jump indicates noble gas config." },
-      { name: "Electronegativity (Pauling Scale)", latex: "\\chi_A - \\chi_B = 0.102\\sqrt{\\Delta}", description: "Δ = extra ionic resonance energy in kJ/mol" },
-      { name: "Group Number from Electron Configuration", latex: "\\text{Group} = \\text{no. of valence electrons}", description: "For s and p blocks" },
-      { name: "Period Number", latex: "\\text{Period} = \\text{highest principal quantum number (n)}", description: "Number of occupied electron shells" },
-    ]
-  },
-  {
-    chapter_id: "chem-chemical-bonding",
-    chapter: "Chemical Bonding and Molecular Structure",
-    formulas: [
-      { name: "Formal Charge", latex: "FC = V - N - \\frac{B}{2}", description: "V = valence e⁻; N = non-bonding e⁻; B = bonding e⁻" },
-      { name: "Bond Order (MOT)", latex: "BO = \\frac{N_b - N_{ab}}{2}", description: "N_b = bonding e⁻; N_ab = antibonding e⁻" },
-      { name: "Dipole Moment", latex: "\\mu = q\\times d", description: "q = charge; d = bond length; unit: Debye (D) = 3.336 × 10⁻³⁰ C·m" },
-      { name: "Hybridisation Index", latex: "H = \\frac{1}{2}(V + M - C + A)", description: "V = valence e⁻; M = monovalent atoms; C = cation charge; A = anion charge" },
-      { name: "VSEPR — Total Electron Pairs", latex: "\\text{Total EP} = \\text{Bonding Pairs (BP)} + \\text{Lone Pairs (LP)}", description: "Geometry: 2-linear, 3-trig. planar, 4-tetra, 5-tbp, 6-octahedral" },
-      { name: "Resonance Structures", latex: "\\text{Bond Order} = \\frac{\\text{total bonds}}{\\text{no. of resonating bonds}}", description: "Example: O₃ bond order = 1.5; benzene = 1.5" },
-      { name: "Lattice Energy (Born-Landé)", latex: "U = -\\frac{N_A M z^+ z^- e^2}{4\\pi\\epsilon_0 r_0}\\!\\left(1-\\frac{1}{n}\\right)", description: "M = Madelung constant; n = Born exponent (5–12)" },
-    ]
-  },
-  {
     chapter_id: "chem-states-of-matter",
     chapter: "States of Matter (Gaseous & Liquid)",
     formulas: [
@@ -113,101 +88,6 @@ const ChemistryFormulaData = [
       { name: "Equivalents (Redox)", latex: "\\text{equivalents} = n \\times \\text{moles}", description: "Equivalents of oxidant = equivalents of reductant at equivalence" },
       { name: "Half-Reaction Method", latex: "\\text{(Oxidation half)} + \\text{(Reduction half)} = \\text{balanced equation}", description: "Balance atoms, then balance charge with e⁻" },
       { name: "Cell Potential", latex: "E^\\circ_{cell} = E^\\circ_{cathode} - E^\\circ_{anode}", description: "Positive E° = spontaneous under standard conditions" },
-    ]
-  },
-  {
-    chapter_id: "chem-hydrogen",
-    chapter: "Hydrogen",
-    formulas: [
-      { name: "H₂O₂ Oxidation State", latex: "\\text{OS of O in H}_2\\text{O}_2 = -1", description: "Between −2 (water) and 0 (O₂); acts as both oxidant and reductant" },
-      { name: "H₂O₂ Normality", latex: "N = M\\times2", description: "n-factor of H₂O₂ = 2 in most redox reactions" },
-      { name: "Strength of H₂O₂ (volume strength)", latex: "\\text{Volume strength} = 5.6\\times N = 11.2\\times M", description: "Volume of O₂ (mL at STP) released by 1 mL of H₂O₂" },
-      { name: "Structure of Water", latex: "\\angle H\\text{-}O\\text{-}H = 104.5°", description: "Bent/V-shaped; sp³ hybridised O with 2 lone pairs" },
-      { name: "Hard Water Hardness", latex: "\\text{Temporary hardness: HCO}_3^-\\text{ salts; Permanent: Cl}^-,\\text{SO}_4^{2-}\\text{ salts}", description: "Temporary removed by boiling; permanent by chemicals" },
-    ]
-  },
-  {
-    chapter_id: "chem-s-block",
-    chapter: "s-Block Elements",
-    formulas: [
-      { name: "Flame Test Colors", latex: "\\text{Li: crimson, Na: golden, K: lilac, Ca: brick red, Sr: crimson, Ba: apple green}", description: "Characteristic emission due to electronic transitions" },
-      { name: "Diagonal Relationship", latex: "\\text{Li}\\sim\\text{Mg};\\quad\\text{Be}\\sim\\text{Al};\\quad\\text{Na}\\sim\\text{Ca}", description: "Similar properties due to comparable charge/radius ratio" },
-      { name: "Hydration Enthalpy Order (Alkali)", latex: "\\text{Li}^+ > \\text{Na}^+ > \\text{K}^+ > \\text{Rb}^+ > \\text{Cs}^+", description: "Smaller ion → higher charge density → more hydration" },
-      { name: "Reaction with Water", latex: "2M + 2H_2O \\rightarrow 2MOH + H_2\\uparrow", description: "M = Group 1 alkali metals; reactivity increases down the group" },
-    ]
-  },
-  {
-    chapter_id: "chem-p-block",
-    chapter: "p-Block Elements",
-    formulas: [
-      { name: "Boron Family (Group 13)", latex: "\\text{Valence e}^-: ns^2np^1,\\quad\\text{usual OS: +3}", description: "B is metalloid; Al, Ga, In, Tl are metals" },
-      { name: "Carbon Family (Group 14)", latex: "\\text{Valence e}^-: ns^2np^2,\\quad\\text{usual OS: +4, +2}", description: "C is unique: catenation, allotropes, tetravalency" },
-      { name: "Nitrogen Family (Group 15)", latex: "\\text{OS range: }-3\\text{ to }+5", description: "N: −3(NH₃) to +5(HNO₃); P: −3 to +5" },
-      { name: "Bond Angle: NH₃ vs PH₃", latex: "\\angle\\text{H-N-H} = 107.8°\\; > \\;\\angle\\text{H-P-H} = 93.5°", description: "N: large lone pair repulsion on small central atom" },
-      { name: "Acid Strength of Oxoacids (N)", latex: "\\text{HNO}_3 > \\text{HNO}_2", description: "+5 oxidation state → stronger acid; more O atoms" },
-      { name: "Thermal Stability of Hydrides (Group 15)", latex: "\\text{NH}_3 > \\text{PH}_3 > \\text{AsH}_3 > \\text{SbH}_3", description: "M-H bond strength decreases down group" },
-      { name: "Oxygen Family (Group 16)", latex: "\\text{OS of O: }0\\text{ to }-2 \\text{ (usually }-2\\text{)}", description: "Highest EN after F; S shows +4 and +6 also" },
-      { name: "Halogen Family (Group 17)", latex: "\\text{Oxidising power: }F_2 > Cl_2 > Br_2 > I_2", description: "F₂ strongest oxidising agent; cannot be oxidised further" },
-      { name: "Bond Dissociation Energy (Halogens)", latex: "\\text{Cl}_2 > \\text{Br}_2 > \\text{F}_2 > \\text{I}_2", description: "F₂ anomalously weak due to lone pair–lone pair repulsion" },
-      { name: "Bleaching Power of Cl₂", latex: "\\text{Cl}_2 + \\text{H}_2\\text{O} \\rightarrow \\text{HCl} + \\text{HOCl}\\xrightarrow{} \\text{O (nascent)}", description: "Nascent O bleaches; permanent bleaching" },
-      { name: "Oxyacid Strength (Halogens)", latex: "\\text{HClO} < \\text{HClO}_2 < \\text{HClO}_3 < \\text{HClO}_4", description: "More O atoms → more electron withdrawal → stronger acid" },
-      { name: "Noble Gases & Xenon Fluorides", latex: "\\text{XeF}_2: \\text{linear},\\;\\text{XeF}_4: \\text{sq. planar},\\;\\text{XeF}_6: \\text{distorted octahedral}", description: "VSEPR determines geometry; highest IE in period" },
-    ]
-  },
-  {
-    chapter_id: "chem-purification-organic",
-    chapter: "Purification and Characterisation of Organic Compounds",
-    formulas: [
-      { name: "Kjeldahl's Method (% N)", latex: "\\%N = \\frac{1.4 \\times M \\times 2(V - V_1/2)}{W}", description: "Quantitative estimation of nitrogen via NH₃ absorption in standard acid" },
-      { name: "Dumas Method (% N)", latex: "\\%N = \\frac{28}{22400}\\times\\frac{V_{STP}}{W}\\times100", description: "Volume of N₂ collected over KOH solution" },
-      { name: "Carius Method (% Halogen)", latex: "\\%X = \\frac{\\text{Atomic Mass of }X}{108 + \\text{Atomic Mass of }X}\\times\\frac{m_{AgX}}{m_{compound}}\\times100", description: "Precipitate weighed as silver halide (AgX)" },
-      { name: "Carius Method (% Sulphur)", latex: "\\%S = \\frac{32}{233}\\times\\frac{m_{BaSO_4}}{m_{compound}}\\times100", description: "Sulphur oxidised to BaSO₄ precipitate" },
-      { name: "Chromatography Retention Factor (Rf)", latex: "R_f = \\frac{\\text{Distance moved by substance}}{\\text{Distance moved by solvent front}}", description: "Adsorption & partition chromatography separation metric" },
-    ]
-  },
-  {
-    chapter_id: "chem-nomenclature-isomerism",
-    chapter: "IUPAC Nomenclature and Isomerism",
-    formulas: [
-      { name: "Degree of Unsaturation (DBE)", latex: "DBE = \\frac{2C+2+N-H-X}{2}", description: "C = carbons, H = hydrogens, N = nitrogens, X = halogens; O and S ignored" },
-      { name: "Priority Order (Principal Functional Group)", latex: "-COOH > -SO_3H > -COOR > -COCl > -CONH_2 > -CN > -CHO > >C=O > -OH > -NH_2", description: "Highest priority group takes suffix; others become prefixes" },
-      { name: "Max Optical Isomers (Unsymmetrical)", latex: "\\text{Total active} = 2^n,\\quad n = \\text{chiral centres}", description: "Includes enantiomeric d/l pairs when no plane or centre of symmetry exists" },
-      { name: "Geometrical Isomers (n double bonds)", latex: "\\text{Unsymmetrical: }2^n,\\quad\\text{Symmetrical (even n): }2^{n-1}+2^{n/2-1}", description: "CIP sequence rules for E/Z configuration around restricted C=C" },
-    ]
-  },
-  {
-    chapter_id: "chem-goc",
-    chapter: "General Organic Chemistry (GOC)",
-    formulas: [
-      { name: "Inductive Effect Order (−I)", latex: "-F > -Cl > -Br > -I > -OR > -OH > -NH_2", description: "Electron-withdrawing through σ-bonds" },
-      { name: "Resonance Effect (+M)", latex: "-OH,\\,-NH_2,\\,-OR:\\text{ lone pair into ring (+M)}", description: "+M groups increase electron density on ring" },
-      { name: "Resonance Effect (−M)", latex: "-NO_2,\\,-CHO,\\,-COOH,\\,-CN:\\text{ withdraw by }\\pi\\text{ (-M)}", description: "Electron-withdrawing via π system" },
-      { name: "Acidity (pKa)", latex: "\\text{More stable conjugate base} = \\text{more acidic}", description: "pKa: HF(3.2) > CH₃COOH(4.7) > HCN(9.2) > H₂O(15.7)" },
-      { name: "Carbocation Stability", latex: "3° > 2° > 1° > CH_3^+\\;(\\text{stabilised by }+I,\\text{ hyperconjugation & resonance})", description: "Allylic & benzylic cations further stabilised by delocalisation" },
-      { name: "Markovnikov's Rule", latex: "H\\text{ adds to C with more H atoms (HX addition to alkenes)}", description: "Proceeds via most stable carbocation intermediate" },
-    ]
-  },
-  {
-    chapter_id: "chem-hydrocarbons",
-    chapter: "Hydrocarbons",
-    formulas: [
-      { name: "General Formula", latex: "\\text{Alkane: }C_nH_{2n+2},\\;\\text{Alkene: }C_nH_{2n},\\;\\text{Alkyne: }C_nH_{2n-2}", description: "Each degree of unsaturation removes 2H" },
-      { name: "Combustion of Alkane", latex: "C_nH_{2n+2} + \\frac{3n+1}{2}O_2 \\rightarrow nCO_2 + (n+1)H_2O", description: "Complete combustion in excess O₂" },
-      { name: "Ozonolysis (Alkene)", latex: "\\text{C=C} + O_3\\xrightarrow{\\text{Zn/H}_2\\text{O}} \\text{two carbonyl compounds}", description: "Cleavage of C=C double bond; identifies position of double bond" },
-      { name: "Wurtz Reaction", latex: "2\\text{RX} + 2\\text{Na}\\xrightarrow{\\text{dry ether}} \\text{R-R} + 2\\text{NaX}", description: "Coupling of alkyl halides; best for symmetric products" },
-      { name: "Aromaticity (Hückel)", latex: "4n+2\\text{ π electrons},\\quad n = 0,1,2,...", description: "Benzene: n=1 (6π); cyclopentadienyl anion: n=1 (6π)" },
-      { name: "Friedel-Crafts Alkylation", latex: "\\text{C}_6\\text{H}_6 + \\text{RCl}\\xrightarrow{\\text{AlCl}_3} \\text{C}_6\\text{H}_5\\text{R} + \\text{HCl}", description: "Electrophilic aromatic substitution; Lewis acid catalyst" },
-    ]
-  },
-  {
-    chapter_id: "chem-environmental-chemistry",
-    chapter: "Environmental Chemistry",
-    formulas: [
-      { name: "BOD", latex: "\\text{BOD} = \\text{Biochemical Oxygen Demand}", description: "Amount of O₂ needed by microbes to decompose organic matter in water; higher BOD = more polluted" },
-      { name: "Ozone Depletion", latex: "\\text{Cl}^\\bullet + \\text{O}_3 \\rightarrow \\text{ClO}^\\bullet + \\text{O}_2", description: "CFC-derived Cl radicals destroy ozone catalytically" },
-      { name: "Photochemical Smog", latex: "\\text{NO}_2 \\xrightarrow{h\\nu} \\text{NO} + \\text{O}^\\bullet,\\quad \\text{O}^\\bullet + \\text{O}_2 \\rightarrow \\text{O}_3", description: "Ozone formed at ground level (harmful); different from stratospheric ozone" },
-      { name: "Greenhouse Gases", latex: "\\text{CO}_2,\\,\\text{CH}_4,\\,\\text{N}_2\\text{O},\\,\\text{CFCs},\\,\\text{H}_2\\text{O vapour}", description: "Absorb and re-emit IR radiation causing warming" },
-      { name: "pH of Acid Rain", latex: "\\text{pH} < 5.6", description: "CO₂ + H₂O → H₂CO₃; SO₂, NOx make it more acidic" },
     ]
   },
   {
@@ -279,6 +159,70 @@ const ChemistryFormulaData = [
     ]
   },
   {
+    chapter_id: "chem-periodicity",
+    chapter: "Classification of Elements and Periodicity",
+    formulas: [
+      { name: "Effective Nuclear Charge", latex: "Z^* = Z - \\sigma", description: "Z = atomic number; σ = shielding constant (Slater's rules)" },
+      { name: "Atomic Radius Trend", latex: "\\text{Across period: }r\\downarrow,\\quad\\text{Down group: }r\\uparrow", description: "Due to increasing Z* across and addition of shells down" },
+      { name: "Ionisation Energy Trend", latex: "\\text{IE}_1 < \\text{IE}_2 < \\text{IE}_3 < ...", description: "Successive IEs increase; large jump indicates noble gas config." },
+      { name: "Electronegativity (Pauling Scale)", latex: "\\chi_A - \\chi_B = 0.102\\sqrt{\\Delta}", description: "Δ = extra ionic resonance energy in kJ/mol" },
+      { name: "Group Number from Electron Configuration", latex: "\\text{Group} = \\text{no. of valence electrons}", description: "For s and p blocks" },
+      { name: "Period Number", latex: "\\text{Period} = \\text{highest principal quantum number (n)}", description: "Number of occupied electron shells" },
+    ]
+  },
+  {
+    chapter_id: "chem-chemical-bonding",
+    chapter: "Chemical Bonding and Molecular Structure",
+    formulas: [
+      { name: "Formal Charge", latex: "FC = V - N - \\frac{B}{2}", description: "V = valence e⁻; N = non-bonding e⁻; B = bonding e⁻" },
+      { name: "Bond Order (MOT)", latex: "BO = \\frac{N_b - N_{ab}}{2}", description: "N_b = bonding e⁻; N_ab = antibonding e⁻" },
+      { name: "Dipole Moment", latex: "\\mu = q\\times d", description: "q = charge; d = bond length; unit: Debye (D) = 3.336 × 10⁻³⁰ C·m" },
+      { name: "Hybridisation Index", latex: "H = \\frac{1}{2}(V + M - C + A)", description: "V = valence e⁻; M = monovalent atoms; C = cation charge; A = anion charge" },
+      { name: "VSEPR — Total Electron Pairs", latex: "\\text{Total EP} = \\text{Bonding Pairs (BP)} + \\text{Lone Pairs (LP)}", description: "Geometry: 2-linear, 3-trig. planar, 4-tetra, 5-tbp, 6-octahedral" },
+      { name: "Resonance Structures", latex: "\\text{Bond Order} = \\frac{\\text{total bonds}}{\\text{no. of resonating bonds}}", description: "Example: O₃ bond order = 1.5; benzene = 1.5" },
+      { name: "Lattice Energy (Born-Landé)", latex: "U = -\\frac{N_A M z^+ z^- e^2}{4\\pi\\epsilon_0 r_0}\\!\\left(1-\\frac{1}{n}\\right)", description: "M = Madelung constant; n = Born exponent (5–12)" },
+    ]
+  },
+  {
+    chapter_id: "chem-hydrogen",
+    chapter: "Hydrogen",
+    formulas: [
+      { name: "H₂O₂ Oxidation State", latex: "\\text{OS of O in H}_2\\text{O}_2 = -1", description: "Between −2 (water) and 0 (O₂); acts as both oxidant and reductant" },
+      { name: "H₂O₂ Normality", latex: "N = M\\times2", description: "n-factor of H₂O₂ = 2 in most redox reactions" },
+      { name: "Strength of H₂O₂ (volume strength)", latex: "\\text{Volume strength} = 5.6\\times N = 11.2\\times M", description: "Volume of O₂ (mL at STP) released by 1 mL of H₂O₂" },
+      { name: "Structure of Water", latex: "\\angle H\\text{-}O\\text{-}H = 104.5°", description: "Bent/V-shaped; sp³ hybridised O with 2 lone pairs" },
+      { name: "Hard Water Hardness", latex: "\\text{Temporary hardness: HCO}_3^-\\text{ salts; Permanent: Cl}^-,\\text{SO}_4^{2-}\\text{ salts}", description: "Temporary removed by boiling; permanent by chemicals" },
+    ]
+  },
+  {
+    chapter_id: "chem-s-block",
+    chapter: "s-Block Elements",
+    formulas: [
+      { name: "Flame Test Colors", latex: "\\text{Li: crimson, Na: golden, K: lilac, Ca: brick red, Sr: crimson, Ba: apple green}", description: "Characteristic emission due to electronic transitions" },
+      { name: "Diagonal Relationship", latex: "\\text{Li}\\sim\\text{Mg};\\quad\\text{Be}\\sim\\text{Al};\\quad\\text{Na}\\sim\\text{Ca}", description: "Similar properties due to comparable charge/radius ratio" },
+      { name: "Hydration Enthalpy Order (Alkali)", latex: "\\text{Li}^+ > \\text{Na}^+ > \\text{K}^+ > \\text{Rb}^+ > \\text{Cs}^+", description: "Smaller ion → higher charge density → more hydration" },
+      { name: "Reaction with Water", latex: "2M + 2H_2O \\rightarrow 2MOH + H_2\\uparrow", description: "M = Group 1 alkali metals; reactivity increases down the group" },
+    ]
+  },
+  {
+    chapter_id: "chem-p-block",
+    chapter: "p-Block Elements",
+    formulas: [
+      { name: "Boron Family (Group 13)", latex: "\\text{Valence e}^-: ns^2np^1,\\quad\\text{usual OS: +3}", description: "B is metalloid; Al, Ga, In, Tl are metals" },
+      { name: "Carbon Family (Group 14)", latex: "\\text{Valence e}^-: ns^2np^2,\\quad\\text{usual OS: +4, +2}", description: "C is unique: catenation, allotropes, tetravalency" },
+      { name: "Nitrogen Family (Group 15)", latex: "\\text{OS range: }-3\\text{ to }+5", description: "N: −3(NH₃) to +5(HNO₃); P: −3 to +5" },
+      { name: "Bond Angle: NH₃ vs PH₃", latex: "\\angle\\text{H-N-H} = 107.8°\\; > \\;\\angle\\text{H-P-H} = 93.5°", description: "N: large lone pair repulsion on small central atom" },
+      { name: "Acid Strength of Oxoacids (N)", latex: "\\text{HNO}_3 > \\text{HNO}_2", description: "+5 oxidation state → stronger acid; more O atoms" },
+      { name: "Thermal Stability of Hydrides (Group 15)", latex: "\\text{NH}_3 > \\text{PH}_3 > \\text{AsH}_3 > \\text{SbH}_3", description: "M-H bond strength decreases down group" },
+      { name: "Oxygen Family (Group 16)", latex: "\\text{OS of O: }0\\text{ to }-2 \\text{ (usually }-2\\text{)}", description: "Highest EN after F; S shows +4 and +6 also" },
+      { name: "Halogen Family (Group 17)", latex: "\\text{Oxidising power: }F_2 > Cl_2 > Br_2 > I_2", description: "F₂ strongest oxidising agent; cannot be oxidised further" },
+      { name: "Bond Dissociation Energy (Halogens)", latex: "\\text{Cl}_2 > \\text{Br}_2 > \\text{F}_2 > \\text{I}_2", description: "F₂ anomalously weak due to lone pair–lone pair repulsion" },
+      { name: "Bleaching Power of Cl₂", latex: "\\text{Cl}_2 + \\text{H}_2\\text{O} \\rightarrow \\text{HCl} + \\text{HOCl}\\xrightarrow{} \\text{O (nascent)}", description: "Nascent O bleaches; permanent bleaching" },
+      { name: "Oxyacid Strength (Halogens)", latex: "\\text{HClO} < \\text{HClO}_2 < \\text{HClO}_3 < \\text{HClO}_4", description: "More O atoms → more electron withdrawal → stronger acid" },
+      { name: "Noble Gases & Xenon Fluorides", latex: "\\text{XeF}_2: \\text{linear},\\;\\text{XeF}_4: \\text{sq. planar},\\;\\text{XeF}_6: \\text{distorted octahedral}", description: "VSEPR determines geometry; highest IE in period" },
+    ]
+  },
+  {
     chapter_id: "chem-metallurgy",
     chapter: "General Principles and Processes of Isolation of Metals (Metallurgy)",
     formulas: [
@@ -309,6 +253,62 @@ const ChemistryFormulaData = [
       { name: "CFSE (Octahedral, Strong Field)", latex: "CFSE = -0.4n_1\\Delta_o + 0.6n_2\\Delta_o", description: "n₁ = electrons in t₂g; n₂ = electrons in e_g" },
       { name: "Magnetic Moment", latex: "\\mu_{spin-only} = \\sqrt{n(n+2)}\\text{ BM}", description: "n = unpaired electrons in complex" },
       { name: "Spectrochemical Series", latex: "I^- < Br^- < Cl^- < F^- < OH^- < en < CN^- < CO", description: "Increasing field strength → increasing Δ" },
+    ]
+  },
+  {
+    chapter_id: "chem-environmental-chemistry",
+    chapter: "Environmental Chemistry",
+    formulas: [
+      { name: "BOD", latex: "\\text{BOD} = \\text{Biochemical Oxygen Demand}", description: "Amount of O₂ needed by microbes to decompose organic matter in water; higher BOD = more polluted" },
+      { name: "Ozone Depletion", latex: "\\text{Cl}^\\bullet + \\text{O}_3 \\rightarrow \\text{ClO}^\\bullet + \\text{O}_2", description: "CFC-derived Cl radicals destroy ozone catalytically" },
+      { name: "Photochemical Smog", latex: "\\text{NO}_2 \\xrightarrow{h\\nu} \\text{NO} + \\text{O}^\\bullet,\\quad \\text{O}^\\bullet + \\text{O}_2 \\rightarrow \\text{O}_3", description: "Ozone formed at ground level (harmful); different from stratospheric ozone" },
+      { name: "Greenhouse Gases", latex: "\\text{CO}_2,\\,\\text{CH}_4,\\,\\text{N}_2\\text{O},\\,\\text{CFCs},\\,\\text{H}_2\\text{O vapour}", description: "Absorb and re-emit IR radiation causing warming" },
+      { name: "pH of Acid Rain", latex: "\\text{pH} < 5.6", description: "CO₂ + H₂O → H₂CO₃; SO₂, NOx make it more acidic" },
+    ]
+  },
+  {
+    chapter_id: "chem-purification-organic",
+    chapter: "Purification and Characterisation of Organic Compounds",
+    formulas: [
+      { name: "Kjeldahl's Method (% N)", latex: "\\%N = \\frac{1.4 \\times M \\times 2(V - V_1/2)}{W}", description: "Quantitative estimation of nitrogen via NH₃ absorption in standard acid" },
+      { name: "Dumas Method (% N)", latex: "\\%N = \\frac{28}{22400}\\times\\frac{V_{STP}}{W}\\times100", description: "Volume of N₂ collected over KOH solution" },
+      { name: "Carius Method (% Halogen)", latex: "\\%X = \\frac{\\text{Atomic Mass of }X}{108 + \\text{Atomic Mass of }X}\\times\\frac{m_{AgX}}{m_{compound}}\\times100", description: "Precipitate weighed as silver halide (AgX)" },
+      { name: "Carius Method (% Sulphur)", latex: "\\%S = \\frac{32}{233}\\times\\frac{m_{BaSO_4}}{m_{compound}}\\times100", description: "Sulphur oxidised to BaSO₄ precipitate" },
+      { name: "Chromatography Retention Factor (Rf)", latex: "R_f = \\frac{\\text{Distance moved by substance}}{\\text{Distance moved by solvent front}}", description: "Adsorption & partition chromatography separation metric" },
+    ]
+  },
+  {
+    chapter_id: "chem-nomenclature-isomerism",
+    chapter: "IUPAC Nomenclature and Isomerism",
+    formulas: [
+      { name: "Degree of Unsaturation (DBE)", latex: "DBE = \\frac{2C+2+N-H-X}{2}", description: "C = carbons, H = hydrogens, N = nitrogens, X = halogens; O and S ignored" },
+      { name: "Priority Order (Principal Functional Group)", latex: "-COOH > -SO_3H > -COOR > -COCl > -CONH_2 > -CN > -CHO > >C=O > -OH > -NH_2", description: "Highest priority group takes suffix; others become prefixes" },
+      { name: "Max Optical Isomers (Unsymmetrical)", latex: "\\text{Total active} = 2^n,\\quad n = \\text{chiral centres}", description: "Includes enantiomeric d/l pairs when no plane or centre of symmetry exists" },
+      { name: "Geometrical Isomers (n double bonds)", latex: "\\text{Unsymmetrical: }2^n,\\quad\\text{Symmetrical (even n): }2^{n-1}+2^{n/2-1}", description: "CIP sequence rules for E/Z configuration around restricted C=C" },
+    ]
+  },
+  {
+    chapter_id: "chem-goc",
+    chapter: "General Organic Chemistry (GOC)",
+    formulas: [
+      { name: "Inductive Effect Order (−I)", latex: "-F > -Cl > -Br > -I > -OR > -OH > -NH_2", description: "Electron-withdrawing through σ-bonds" },
+      { name: "Resonance Effect (+M)", latex: "-OH,\\,-NH_2,\\,-OR:\\text{ lone pair into ring (+M)}", description: "+M groups increase electron density on ring" },
+      { name: "Resonance Effect (−M)", latex: "-NO_2,\\,-CHO,\\,-COOH,\\,-CN:\\text{ withdraw by }\\pi\\text{ (-M)}", description: "Electron-withdrawing via π system" },
+      { name: "Acidity (pKa)", latex: "\\text{More stable conjugate base} = \\text{more acidic}", description: "pKa: HF(3.2) > CH₃COOH(4.7) > HCN(9.2) > H₂O(15.7)" },
+      { name: "Carbocation Stability", latex: "3° > 2° > 1° > CH_3^+\\;(\\text{stabilised by }+I,\\text{ hyperconjugation & resonance})", description: "Allylic & benzylic cations further stabilised by delocalisation" },
+      { name: "Markovnikov's Rule", latex: "H\\text{ adds to C with more H atoms (HX addition to alkenes)}", description: "Proceeds via most stable carbocation intermediate" },
+    ]
+  },
+  {
+    chapter_id: "chem-hydrocarbons",
+    chapter: "Hydrocarbons",
+    formulas: [
+      { name: "General Formula", latex: "\\text{Alkane: }C_nH_{2n+2},\\;\\text{Alkene: }C_nH_{2n},\\;\\text{Alkyne: }C_nH_{2n-2}", description: "Each degree of unsaturation removes 2H" },
+      { name: "Combustion of Alkane", latex: "C_nH_{2n+2} + \\frac{3n+1}{2}O_2 \\rightarrow nCO_2 + (n+1)H_2O", description: "Complete combustion in excess O₂" },
+      { name: "Ozonolysis (Alkene)", latex: "\\text{C=C} + O_3\\xrightarrow{\\text{Zn/H}_2\\text{O}} \\text{two carbonyl compounds}", description: "Cleavage of C=C double bond; identifies position of double bond" },
+      { name: "Wurtz Reaction", latex: "2\\text{RX} + 2\\text{Na}\\xrightarrow{\\text{dry ether}} \\text{R-R} + 2\\text{NaX}", description: "Coupling of alkyl halides; best for symmetric products" },
+      { name: "Aromaticity (Hückel)", latex: "4n+2\\text{ π electrons},\\quad n = 0,1,2,...", description: "Benzene: n=1 (6π); cyclopentadienyl anion: n=1 (6π)" },
+      { name: "Friedel-Crafts Alkylation", latex: "\\text{C}_6\\text{H}_6 + \\text{RCl}\\xrightarrow{\\text{AlCl}_3} \\text{C}_6\\text{H}_5\\text{R} + \\text{HCl}", description: "Electrophilic aromatic substitution; Lewis acid catalyst" },
     ]
   },
   {

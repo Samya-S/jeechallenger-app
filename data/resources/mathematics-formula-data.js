@@ -30,38 +30,6 @@ const MathematicsFormulaData = [
     ]
   },
   {
-    chapter_id: "math-trigonometric-functions",
-    chapter: "Trigonometric Functions and Equations",
-    formulas: [
-      { name: "Pythagorean Identities", latex: "\\sin^2\\theta + \\cos^2\\theta = 1,\\quad 1+\\tan^2\\theta = \\sec^2\\theta,\\quad 1+\\cot^2\\theta = \\csc^2\\theta", description: "Fundamental identities derived from unit circle" },
-      { name: "Angle Sum (sin)", latex: "\\sin(A \\pm B) = \\sin A\\cos B \\pm \\cos A\\sin B", description: "Addition and subtraction formula" },
-      { name: "Angle Sum (cos)", latex: "\\cos(A \\pm B) = \\cos A\\cos B \\mp \\sin A\\sin B", description: "Note: sign flips for cos" },
-      { name: "Angle Sum (tan)", latex: "\\tan(A \\pm B) = \\frac{\\tan A \\pm \\tan B}{1 \\mp \\tan A\\tan B}", description: "Denominator sign flips" },
-      { name: "Double Angle Formulas", latex: "\\sin 2\\theta = 2\\sin\\theta\\cos\\theta,\\quad \\cos 2\\theta = \\cos^2\\theta-\\sin^2\\theta = 1-2\\sin^2\\theta = 2\\cos^2\\theta-1", description: "Special case of angle sum" },
-      { name: "tan Double Angle", latex: "\\tan 2\\theta = \\frac{2\\tan\\theta}{1-\\tan^2\\theta}", description: "Valid when θ ≠ 45° + n·90°" },
-      { name: "Product-to-Sum", latex: "2\\sin A\\cos B = \\sin(A+B)+\\sin(A-B)", description: "Used to simplify products" },
-      { name: "Sum-to-Product (sin)", latex: "\\sin C + \\sin D = 2\\sin\\frac{C+D}{2}\\cos\\frac{C-D}{2}", description: "C = A+B, D = A−B substitution" },
-      { name: "Sum-to-Product (cos)", latex: "\\cos C + \\cos D = 2\\cos\\frac{C+D}{2}\\cos\\frac{C-D}{2}", description: "cos C − cos D: sine version with negative sign" },
-      { name: "General Solution (sin)", latex: "\\sin\\theta = \\sin\\alpha \\Rightarrow \\theta = n\\pi + (-1)^n\\alpha,\\;n\\in\\mathbb{Z}", description: "All solutions of sin equation" },
-      { name: "General Solution (cos)", latex: "\\cos\\theta = \\cos\\alpha \\Rightarrow \\theta = 2n\\pi \\pm \\alpha,\\;n\\in\\mathbb{Z}", description: "All solutions of cos equation" },
-      { name: "General Solution (tan)", latex: "\\tan\\theta = \\tan\\alpha \\Rightarrow \\theta = n\\pi + \\alpha,\\;n\\in\\mathbb{Z}", description: "All solutions of tan equation" },
-      { name: "Sine Rule", latex: "\\frac{a}{\\sin A} = \\frac{b}{\\sin B} = \\frac{c}{\\sin C} = 2R", description: "R = circumradius of △ABC" },
-      { name: "Cosine & Projection Rules", latex: "\\cos A = \\frac{b^2+c^2-a^2}{2bc},\\quad a = b\\cos C + c\\cos B", description: "Relates sides and angles in any triangle" },
-      { name: "Triangle Area & Inradius", latex: "\\Delta = \\frac{1}{2}bc\\sin A = \\frac{abc}{4R} = rs,\\quad r = (s-a)\\tan\\frac{A}{2}", description: "s = (a+b+c)/2; r = inradius" },
-    ]
-  },
-  {
-    chapter_id: "math-mathematical-induction",
-    chapter: "Principle of Mathematical Induction",
-    formulas: [
-      { name: "Sum of first n natural numbers", latex: "\\sum_{k=1}^n k = \\frac{n(n+1)}{2}", description: "Proved by induction; Gauss's formula" },
-      { name: "Sum of squares", latex: "\\sum_{k=1}^n k^2 = \\frac{n(n+1)(2n+1)}{6}", description: "Standard PMI result" },
-      { name: "Sum of cubes", latex: "\\sum_{k=1}^n k^3 = \\left[\\frac{n(n+1)}{2}\\right]^2", description: "Square of sum of first n naturals" },
-      { name: "Geometric Series Sum", latex: "\\sum_{k=0}^{n-1} ar^k = a\\cdot\\frac{r^n-1}{r-1},\\quad r \\neq 1", description: "Proved by induction; base case then inductive step" },
-      { name: "PMI Steps", latex: "\\text{1. Base case: }P(1)\\text{ true}\\quad\\text{2. Inductive step: }P(k)\\Rightarrow P(k+1)", description: "Both steps necessary for complete proof" },
-    ]
-  },
-  {
     chapter_id: "math-complex-numbers",
     chapter: "Complex Numbers",
     formulas: [
@@ -83,16 +51,6 @@ const MathematicsFormulaData = [
       { name: "Vieta's Formulas (Quadratic)", latex: "\\alpha+\\beta = -\\frac{b}{a},\\quad \\alpha\\beta = \\frac{c}{a}", description: "Sum and product of roots" },
       { name: "Location of Roots (both > k)", latex: "D\\geq0,\\quad a\\cdot f(k) > 0,\\quad -\\frac{b}{2a} > k", description: "Parabola value and vertex condition w.r.t. point k" },
       { name: "Common Roots Condition", latex: "(a_1b_2-a_2b_1)(b_1c_2-b_2c_1) = (c_1a_2-c_2a_1)^2", description: "Condition for two quadratics to share one root" },
-    ]
-  },
-  {
-    chapter_id: "math-linear-inequalities",
-    chapter: "Linear Inequalities",
-    formulas: [
-      { name: "Absolute Value Inequality", latex: "|x| < a \\Rightarrow -a < x < a,\\quad |x| > a \\Rightarrow x < -a \\text{ or } x > a", description: "a > 0; open intervals" },
-      { name: "Rules for Inequalities", latex: "a < b \\Rightarrow a+c < b+c;\\quad a < b,\\;c < 0 \\Rightarrow ac > bc", description: "Multiplying/dividing by negative flips inequality" },
-      { name: "Solution of Linear Inequality", latex: "ax + b > 0,\\;a>0 \\Rightarrow x > -\\frac{b}{a}", description: "Solve same as linear equation; watch for sign flip" },
-      { name: "Compound Inequality", latex: "a < x < b \\Leftrightarrow x > a \\text{ AND } x < b", description: "Intersection of two solution sets" },
     ]
   },
   {
@@ -137,6 +95,111 @@ const MathematicsFormulaData = [
       { name: "Harmonic Mean (HM)", latex: "HM = \\frac{2ab}{a+b}", description: "HM between a and b" },
       { name: "AM–GM–HM Inequality", latex: "AM \\geq GM \\geq HM", description: "Equality holds iff a = b" },
       { name: "Sum of AGP", latex: "S = \\frac{a}{1-r}+\\frac{dr}{(1-r)^2},\\quad|r|<1", description: "Arithmetic-Geometric Progression infinite sum" },
+    ]
+  },
+  {
+    chapter_id: "math-matrices",
+    chapter: "Matrices",
+    formulas: [
+      { name: "Matrix Addition/Subtraction", latex: "(A \\pm B)_{ij} = A_{ij} \\pm B_{ij}", description: "Same order matrices; element-wise operation" },
+      { name: "Matrix Multiplication", latex: "(AB)_{ij} = \\sum_k A_{ik}B_{kj}", description: "A is m×n, B is n×p → AB is m×p" },
+      { name: "Transpose", latex: "(A^T)_{ij} = A_{ji},\\quad (AB)^T = B^T A^T", description: "Rows become columns" },
+      { name: "Symmetric Matrix", latex: "A^T = A", description: "a_{ij} = a_{ji} for all i, j" },
+      { name: "Skew-Symmetric Matrix", latex: "A^T = -A,\\quad a_{ii} = 0", description: "Diagonal elements are always zero" },
+      { name: "Any Matrix Decomposition", latex: "A = \\frac{A+A^T}{2} + \\frac{A-A^T}{2}", description: "Sum of symmetric and skew-symmetric parts" },
+      { name: "Properties of Transpose", latex: "(A+B)^T = A^T+B^T,\\quad (kA)^T = kA^T", description: "Linearity of transpose" },
+    ]
+  },
+  {
+    chapter_id: "math-determinants",
+    chapter: "Determinants",
+    formulas: [
+      { name: "2×2 Determinant", latex: "\\det\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix} = ad-bc", description: "Product of main diagonal minus anti-diagonal" },
+      { name: "3×3 Determinant (expansion)", latex: "\\det(A) = a_{11}C_{11}+a_{12}C_{12}+a_{13}C_{13}", description: "Expand along any row or column; C_{ij} = cofactor" },
+      { name: "Cofactor", latex: "C_{ij} = (-1)^{i+j}M_{ij}", description: "M_{ij} = minor = det of matrix with row i, col j deleted" },
+      { name: "Adjugate (Adjoint)", latex: "\\text{adj}(A) = (C_{ij})^T", description: "Transpose of cofactor matrix" },
+      { name: "Inverse of Matrix", latex: "A^{-1} = \\frac{1}{|A|}\\text{adj}(A)", description: "Exists only if |A| ≠ 0 (non-singular)" },
+      { name: "Cramer's Rule", latex: "x_i = \\frac{D_i}{D}", description: "D = det(A); D_i = det with ith column replaced by constants" },
+      { name: "Properties of Determinant", latex: "\\det(AB) = \\det(A)\\det(B),\\quad \\det(A^T) = \\det(A)", description: "Key properties for calculations" },
+      { name: "Area of Triangle (Determinant)", latex: "\\Delta = \\frac{1}{2}\\left|\\begin{matrix}x_1&y_1&1\\\\x_2&y_2&1\\\\x_3&y_3&1\\end{matrix}\\right|", description: "Vertices (x₁,y₁), (x₂,y₂), (x₃,y₃)" },
+    ]
+  },
+  {
+    chapter_id: "math-linear-inequalities",
+    chapter: "Linear Inequalities",
+    formulas: [
+      { name: "Absolute Value Inequality", latex: "|x| < a \\Rightarrow -a < x < a,\\quad |x| > a \\Rightarrow x < -a \\text{ or } x > a", description: "a > 0; open intervals" },
+      { name: "Rules for Inequalities", latex: "a < b \\Rightarrow a+c < b+c;\\quad a < b,\\;c < 0 \\Rightarrow ac > bc", description: "Multiplying/dividing by negative flips inequality" },
+      { name: "Solution of Linear Inequality", latex: "ax + b > 0,\\;a>0 \\Rightarrow x > -\\frac{b}{a}", description: "Solve same as linear equation; watch for sign flip" },
+      { name: "Compound Inequality", latex: "a < x < b \\Leftrightarrow x > a \\text{ AND } x < b", description: "Intersection of two solution sets" },
+    ]
+  },
+  {
+    chapter_id: "math-mathematical-induction",
+    chapter: "Principle of Mathematical Induction",
+    formulas: [
+      { name: "Sum of first n natural numbers", latex: "\\sum_{k=1}^n k = \\frac{n(n+1)}{2}", description: "Proved by induction; Gauss's formula" },
+      { name: "Sum of squares", latex: "\\sum_{k=1}^n k^2 = \\frac{n(n+1)(2n+1)}{6}", description: "Standard PMI result" },
+      { name: "Sum of cubes", latex: "\\sum_{k=1}^n k^3 = \\left[\\frac{n(n+1)}{2}\\right]^2", description: "Square of sum of first n naturals" },
+      { name: "Geometric Series Sum", latex: "\\sum_{k=0}^{n-1} ar^k = a\\cdot\\frac{r^n-1}{r-1},\\quad r \\neq 1", description: "Proved by induction; base case then inductive step" },
+      { name: "PMI Steps", latex: "\\text{1. Base case: }P(1)\\text{ true}\\quad\\text{2. Inductive step: }P(k)\\Rightarrow P(k+1)", description: "Both steps necessary for complete proof" },
+    ]
+  },
+  {
+    chapter_id: "math-mathematical-reasoning",
+    chapter: "Mathematical Reasoning",
+    formulas: [
+      { name: "Negation", latex: "\\sim p\\;(\\text{not }p)", description: "True when p is false; false when p is true" },
+      { name: "Conjunction (AND)", latex: "p \\land q", description: "True only when both p and q are true" },
+      { name: "Disjunction (OR)", latex: "p \\lor q", description: "True when at least one of p, q is true" },
+      { name: "Implication (If-Then)", latex: "p \\Rightarrow q\\equiv \\sim p\\lor q", description: "False only when p is true and q is false" },
+      { name: "Biconditional (Iff)", latex: "p \\Leftrightarrow q\\equiv (p\\Rightarrow q)\\land(q\\Rightarrow p)", description: "True when p and q have same truth value" },
+      { name: "Contrapositive", latex: "p\\Rightarrow q\\equiv\\sim q\\Rightarrow\\sim p", description: "Always logically equivalent to the original implication" },
+      { name: "Converse", latex: "\\text{Converse of }(p\\Rightarrow q)\\text{ is }(q\\Rightarrow p)", description: "Not equivalent to original implication" },
+    ]
+  },
+  {
+    chapter_id: "math-linear-programming",
+    chapter: "Linear Programming",
+    formulas: [
+      { name: "Objective Function", latex: "Z = ax + by,\\text{ maximise or minimise}", description: "Linear function to optimise" },
+      { name: "Constraints", latex: "a_1x+b_1y \\leq c_1,\\;a_2x+b_2y \\leq c_2,\\;x\\geq0,\\;y\\geq0", description: "Inequality constraints; feasible region = intersection" },
+      { name: "Optimal Solution Location", latex: "\\text{Optimum occurs at a vertex (corner point) of feasible region}", description: "Corner point theorem; evaluate Z at all vertices" },
+      { name: "Unbounded Solution Condition", latex: "\\text{If feasible region is unbounded: check if optimum exists}", description: "Maximum may not exist; minimum may still exist" },
+    ]
+  },
+  {
+    chapter_id: "math-trigonometric-functions",
+    chapter: "Trigonometric Functions and Equations",
+    formulas: [
+      { name: "Pythagorean Identities", latex: "\\sin^2\\theta + \\cos^2\\theta = 1,\\quad 1+\\tan^2\\theta = \\sec^2\\theta,\\quad 1+\\cot^2\\theta = \\csc^2\\theta", description: "Fundamental identities derived from unit circle" },
+      { name: "Angle Sum (sin)", latex: "\\sin(A \\pm B) = \\sin A\\cos B \\pm \\cos A\\sin B", description: "Addition and subtraction formula" },
+      { name: "Angle Sum (cos)", latex: "\\cos(A \\pm B) = \\cos A\\cos B \\mp \\sin A\\sin B", description: "Note: sign flips for cos" },
+      { name: "Angle Sum (tan)", latex: "\\tan(A \\pm B) = \\frac{\\tan A \\pm \\tan B}{1 \\mp \\tan A\\tan B}", description: "Denominator sign flips" },
+      { name: "Double Angle Formulas", latex: "\\sin 2\\theta = 2\\sin\\theta\\cos\\theta,\\quad \\cos 2\\theta = \\cos^2\\theta-\\sin^2\\theta = 1-2\\sin^2\\theta = 2\\cos^2\\theta-1", description: "Special case of angle sum" },
+      { name: "tan Double Angle", latex: "\\tan 2\\theta = \\frac{2\\tan\\theta}{1-\\tan^2\\theta}", description: "Valid when θ ≠ 45° + n·90°" },
+      { name: "Product-to-Sum", latex: "2\\sin A\\cos B = \\sin(A+B)+\\sin(A-B)", description: "Used to simplify products" },
+      { name: "Sum-to-Product (sin)", latex: "\\sin C + \\sin D = 2\\sin\\frac{C+D}{2}\\cos\\frac{C-D}{2}", description: "C = A+B, D = A−B substitution" },
+      { name: "Sum-to-Product (cos)", latex: "\\cos C + \\cos D = 2\\cos\\frac{C+D}{2}\\cos\\frac{C-D}{2}", description: "cos C − cos D: sine version with negative sign" },
+      { name: "General Solution (sin)", latex: "\\sin\\theta = \\sin\\alpha \\Rightarrow \\theta = n\\pi + (-1)^n\\alpha,\\;n\\in\\mathbb{Z}", description: "All solutions of sin equation" },
+      { name: "General Solution (cos)", latex: "\\cos\\theta = \\cos\\alpha \\Rightarrow \\theta = 2n\\pi \\pm \\alpha,\\;n\\in\\mathbb{Z}", description: "All solutions of cos equation" },
+      { name: "General Solution (tan)", latex: "\\tan\\theta = \\tan\\alpha \\Rightarrow \\theta = n\\pi + \\alpha,\\;n\\in\\mathbb{Z}", description: "All solutions of tan equation" },
+      { name: "Sine Rule", latex: "\\frac{a}{\\sin A} = \\frac{b}{\\sin B} = \\frac{c}{\\sin C} = 2R", description: "R = circumradius of △ABC" },
+      { name: "Cosine & Projection Rules", latex: "\\cos A = \\frac{b^2+c^2-a^2}{2bc},\\quad a = b\\cos C + c\\cos B", description: "Relates sides and angles in any triangle" },
+      { name: "Triangle Area & Inradius", latex: "\\Delta = \\frac{1}{2}bc\\sin A = \\frac{abc}{4R} = rs,\\quad r = (s-a)\\tan\\frac{A}{2}", description: "s = (a+b+c)/2; r = inradius" },
+    ]
+  },
+  {
+    chapter_id: "math-inverse-trig",
+    chapter: "Inverse Trigonometric Functions",
+    formulas: [
+      { name: "Domain and Range", latex: "\\sin^{-1}x: [-1,1]\\to[-\\tfrac{\\pi}{2},\\tfrac{\\pi}{2}],\\quad\\cos^{-1}x:[-1,1]\\to[0,\\pi]", description: "Principal value branches" },
+      { name: "tan⁻¹ and cot⁻¹", latex: "\\tan^{-1}x: \\mathbb{R}\\to(-\\tfrac{\\pi}{2},\\tfrac{\\pi}{2}),\\quad\\cot^{-1}x:\\mathbb{R}\\to(0,\\pi)", description: "Open interval for tan⁻¹" },
+      { name: "Identity: sin⁻¹ + cos⁻¹", latex: "\\sin^{-1}x + \\cos^{-1}x = \\frac{\\pi}{2},\\quad x\\in[-1,1]", description: "Complementary angle identity" },
+      { name: "Identity: tan⁻¹ + cot⁻¹", latex: "\\tan^{-1}x + \\cot^{-1}x = \\frac{\\pi}{2},\\quad x\\in\\mathbb{R}", description: "Complementary angle identity" },
+      { name: "tan⁻¹ Addition", latex: "\\tan^{-1}x + \\tan^{-1}y = \\tan^{-1}\\frac{x+y}{1-xy},\\quad xy<1", description: "xy > 1: add ±π to result (based on signs of x,y)" },
+      { name: "tan⁻¹ Subtraction", latex: "\\tan^{-1}x - \\tan^{-1}y = \\tan^{-1}\\frac{x-y}{1+xy},\\quad xy>-1", description: "Useful for simplification" },
+      { name: "2·tan⁻¹ Formula", latex: "2\\tan^{-1}x = \\sin^{-1}\\frac{2x}{1+x^2} = \\cos^{-1}\\frac{1-x^2}{1+x^2} = \\tan^{-1}\\frac{2x}{1-x^2}", description: "Connects inverse trig functions" },
     ]
   },
   {
@@ -203,72 +266,6 @@ const MathematicsFormulaData = [
       { name: "Standard Limit (algebraic)", latex: "\\lim_{x\\to a}\\frac{x^n-a^n}{x-a} = na^{n-1}", description: "Works for all real n" },
       { name: "Euler Limit (1^∞ form)", latex: "\\lim_{x\\to a} f(x)^{g(x)} = e^{\\lim_{x\\to a} g(x)[f(x)-1]}", description: "When f(x)→1 and g(x)→∞" },
       { name: "L'Hôpital's Rule", latex: "\\lim_{x\\to a}\\frac{f(x)}{g(x)} = \\lim_{x\\to a}\\frac{f'(x)}{g'(x)},\\quad\\text{if }\\frac{0}{0}\\text{ or }\\frac{\\infty}{\\infty}", description: "Differentiate numerator and denominator separately" },
-    ]
-  },
-  {
-    chapter_id: "math-mathematical-reasoning",
-    chapter: "Mathematical Reasoning",
-    formulas: [
-      { name: "Negation", latex: "\\sim p\\;(\\text{not }p)", description: "True when p is false; false when p is true" },
-      { name: "Conjunction (AND)", latex: "p \\land q", description: "True only when both p and q are true" },
-      { name: "Disjunction (OR)", latex: "p \\lor q", description: "True when at least one of p, q is true" },
-      { name: "Implication (If-Then)", latex: "p \\Rightarrow q\\equiv \\sim p\\lor q", description: "False only when p is true and q is false" },
-      { name: "Biconditional (Iff)", latex: "p \\Leftrightarrow q\\equiv (p\\Rightarrow q)\\land(q\\Rightarrow p)", description: "True when p and q have same truth value" },
-      { name: "Contrapositive", latex: "p\\Rightarrow q\\equiv\\sim q\\Rightarrow\\sim p", description: "Always logically equivalent to the original implication" },
-      { name: "Converse", latex: "\\text{Converse of }(p\\Rightarrow q)\\text{ is }(q\\Rightarrow p)", description: "Not equivalent to original implication" },
-    ]
-  },
-  {
-    chapter_id: "math-statistics",
-    chapter: "Statistics",
-    formulas: [
-      { name: "Mean", latex: "\\bar{x} = \\frac{\\sum x_i}{n} = \\frac{\\sum f_i x_i}{\\sum f_i}", description: "Arithmetic average; second form for frequency distribution" },
-      { name: "Median", latex: "M = L + \\frac{\\frac{N}{2}-CF}{f}\\times h", description: "L=lower class limit; CF=cumulative freq before class; f=freq; h=class width" },
-      { name: "Mode", latex: "Z = L + \\frac{f_1-f_0}{2f_1-f_0-f_2}\\times h", description: "f₁=modal class freq; f₀=preceding freq; f₂=following freq" },
-      { name: "Variance", latex: "\\sigma^2 = \\frac{\\sum(x_i-\\bar{x})^2}{n} = \\frac{\\sum x_i^2}{n} - \\bar{x}^2", description: "Mean of squared deviations" },
-      { name: "Standard Deviation", latex: "\\sigma = \\sqrt{\\frac{\\sum(x_i-\\bar{x})^2}{n}}", description: "Square root of variance; same units as data" },
-      { name: "Coefficient of Variation", latex: "CV = \\frac{\\sigma}{\\bar{x}}\\times100\\%", description: "Relative measure of dispersion; unitless" },
-      { name: "Empirical Relation", latex: "\\text{Mode} = 3\\,\\text{Median} - 2\\,\\text{Mean}", description: "Approximate relation for moderately skewed distributions" },
-    ]
-  },
-  {
-    chapter_id: "math-inverse-trig",
-    chapter: "Inverse Trigonometric Functions",
-    formulas: [
-      { name: "Domain and Range", latex: "\\sin^{-1}x: [-1,1]\\to[-\\tfrac{\\pi}{2},\\tfrac{\\pi}{2}],\\quad\\cos^{-1}x:[-1,1]\\to[0,\\pi]", description: "Principal value branches" },
-      { name: "tan⁻¹ and cot⁻¹", latex: "\\tan^{-1}x: \\mathbb{R}\\to(-\\tfrac{\\pi}{2},\\tfrac{\\pi}{2}),\\quad\\cot^{-1}x:\\mathbb{R}\\to(0,\\pi)", description: "Open interval for tan⁻¹" },
-      { name: "Identity: sin⁻¹ + cos⁻¹", latex: "\\sin^{-1}x + \\cos^{-1}x = \\frac{\\pi}{2},\\quad x\\in[-1,1]", description: "Complementary angle identity" },
-      { name: "Identity: tan⁻¹ + cot⁻¹", latex: "\\tan^{-1}x + \\cot^{-1}x = \\frac{\\pi}{2},\\quad x\\in\\mathbb{R}", description: "Complementary angle identity" },
-      { name: "tan⁻¹ Addition", latex: "\\tan^{-1}x + \\tan^{-1}y = \\tan^{-1}\\frac{x+y}{1-xy},\\quad xy<1", description: "xy > 1: add ±π to result (based on signs of x,y)" },
-      { name: "tan⁻¹ Subtraction", latex: "\\tan^{-1}x - \\tan^{-1}y = \\tan^{-1}\\frac{x-y}{1+xy},\\quad xy>-1", description: "Useful for simplification" },
-      { name: "2·tan⁻¹ Formula", latex: "2\\tan^{-1}x = \\sin^{-1}\\frac{2x}{1+x^2} = \\cos^{-1}\\frac{1-x^2}{1+x^2} = \\tan^{-1}\\frac{2x}{1-x^2}", description: "Connects inverse trig functions" },
-    ]
-  },
-  {
-    chapter_id: "math-matrices",
-    chapter: "Matrices",
-    formulas: [
-      { name: "Matrix Addition/Subtraction", latex: "(A \\pm B)_{ij} = A_{ij} \\pm B_{ij}", description: "Same order matrices; element-wise operation" },
-      { name: "Matrix Multiplication", latex: "(AB)_{ij} = \\sum_k A_{ik}B_{kj}", description: "A is m×n, B is n×p → AB is m×p" },
-      { name: "Transpose", latex: "(A^T)_{ij} = A_{ji},\\quad (AB)^T = B^T A^T", description: "Rows become columns" },
-      { name: "Symmetric Matrix", latex: "A^T = A", description: "a_{ij} = a_{ji} for all i, j" },
-      { name: "Skew-Symmetric Matrix", latex: "A^T = -A,\\quad a_{ii} = 0", description: "Diagonal elements are always zero" },
-      { name: "Any Matrix Decomposition", latex: "A = \\frac{A+A^T}{2} + \\frac{A-A^T}{2}", description: "Sum of symmetric and skew-symmetric parts" },
-      { name: "Properties of Transpose", latex: "(A+B)^T = A^T+B^T,\\quad (kA)^T = kA^T", description: "Linearity of transpose" },
-    ]
-  },
-  {
-    chapter_id: "math-determinants",
-    chapter: "Determinants",
-    formulas: [
-      { name: "2×2 Determinant", latex: "\\det\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix} = ad-bc", description: "Product of main diagonal minus anti-diagonal" },
-      { name: "3×3 Determinant (expansion)", latex: "\\det(A) = a_{11}C_{11}+a_{12}C_{12}+a_{13}C_{13}", description: "Expand along any row or column; C_{ij} = cofactor" },
-      { name: "Cofactor", latex: "C_{ij} = (-1)^{i+j}M_{ij}", description: "M_{ij} = minor = det of matrix with row i, col j deleted" },
-      { name: "Adjugate (Adjoint)", latex: "\\text{adj}(A) = (C_{ij})^T", description: "Transpose of cofactor matrix" },
-      { name: "Inverse of Matrix", latex: "A^{-1} = \\frac{1}{|A|}\\text{adj}(A)", description: "Exists only if |A| ≠ 0 (non-singular)" },
-      { name: "Cramer's Rule", latex: "x_i = \\frac{D_i}{D}", description: "D = det(A); D_i = det with ith column replaced by constants" },
-      { name: "Properties of Determinant", latex: "\\det(AB) = \\det(A)\\det(B),\\quad \\det(A^T) = \\det(A)", description: "Key properties for calculations" },
-      { name: "Area of Triangle (Determinant)", latex: "\\Delta = \\frac{1}{2}\\left|\\begin{matrix}x_1&y_1&1\\\\x_2&y_2&1\\\\x_3&y_3&1\\end{matrix}\\right|", description: "Vertices (x₁,y₁), (x₂,y₂), (x₃,y₃)" },
     ]
   },
   {
@@ -378,13 +375,16 @@ const MathematicsFormulaData = [
     ]
   },
   {
-    chapter_id: "math-linear-programming",
-    chapter: "Linear Programming",
+    chapter_id: "math-statistics",
+    chapter: "Statistics",
     formulas: [
-      { name: "Objective Function", latex: "Z = ax + by,\\text{ maximise or minimise}", description: "Linear function to optimise" },
-      { name: "Constraints", latex: "a_1x+b_1y \\leq c_1,\\;a_2x+b_2y \\leq c_2,\\;x\\geq0,\\;y\\geq0", description: "Inequality constraints; feasible region = intersection" },
-      { name: "Optimal Solution Location", latex: "\\text{Optimum occurs at a vertex (corner point) of feasible region}", description: "Corner point theorem; evaluate Z at all vertices" },
-      { name: "Unbounded Solution Condition", latex: "\\text{If feasible region is unbounded: check if optimum exists}", description: "Maximum may not exist; minimum may still exist" },
+      { name: "Mean", latex: "\\bar{x} = \\frac{\\sum x_i}{n} = \\frac{\\sum f_i x_i}{\\sum f_i}", description: "Arithmetic average; second form for frequency distribution" },
+      { name: "Median", latex: "M = L + \\frac{\\frac{N}{2}-CF}{f}\\times h", description: "L=lower class limit; CF=cumulative freq before class; f=freq; h=class width" },
+      { name: "Mode", latex: "Z = L + \\frac{f_1-f_0}{2f_1-f_0-f_2}\\times h", description: "f₁=modal class freq; f₀=preceding freq; f₂=following freq" },
+      { name: "Variance", latex: "\\sigma^2 = \\frac{\\sum(x_i-\\bar{x})^2}{n} = \\frac{\\sum x_i^2}{n} - \\bar{x}^2", description: "Mean of squared deviations" },
+      { name: "Standard Deviation", latex: "\\sigma = \\sqrt{\\frac{\\sum(x_i-\\bar{x})^2}{n}}", description: "Square root of variance; same units as data" },
+      { name: "Coefficient of Variation", latex: "CV = \\frac{\\sigma}{\\bar{x}}\\times100\\%", description: "Relative measure of dispersion; unitless" },
+      { name: "Empirical Relation", latex: "\\text{Mode} = 3\\,\\text{Median} - 2\\,\\text{Mean}", description: "Approximate relation for moderately skewed distributions" },
     ]
   },
   {
