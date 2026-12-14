@@ -10,22 +10,27 @@ import { pyqsService } from "@/server/services/pyqs";
 export const dynamicParams = true;
 
 async function fetchQuestion(slug) {
-  try {
-    const question = await pyqsService.getQuestionBySlug(slug, {
-      cache: "force-cache",
-      next: { tags: [`question-${slug}`] },
-    });
-    return question;
-  } catch (error) {
-    console.error(`Error fetching question ${slug}:`, error);
-    return null;
-  }
+  return pyqsService.getQuestionBySlug(slug, {
+    cache: "force-cache",
+    next: { tags: [`question-${slug}`] },
+    throwOnError: true,
+  });
 }
 
 export async function generateStaticParams() {
-  // Return empty array for fast build times (~1m). Pages are generated on-demand
-  // on their first visit, stored permanently in static cache, and purged via Go backend.
-  return [];
+  try {
+    const data = await pyqsService.getQuestionSitemap(
+      { page: 1, limit: 4000 },
+      { cache: "force-cache" }
+    );
+    const questions = data?.data || [];
+    return questions
+      .filter((q) => q && q.slug)
+      .map((q) => ({ slug: q.slug }));
+  } catch (error) {
+    console.error("Error generating static params for questions:", error);
+    return [];
+  }
 }
 
 export async function generateMetadata({ params }) {

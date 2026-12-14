@@ -153,19 +153,53 @@ export const pyqsService = {
   },
 
   /**
+   * Fetches lightweight approved question slugs for sitemap and static prerendering.
+   */
+  async getQuestionSitemap({ page = 1, limit = 4000 } = {}, fetchOptions = {}) {
+    const params = new URLSearchParams({
+      page: String(page),
+      limit: String(limit),
+    });
+    const headers = attachServiceToken(new Headers(fetchOptions.headers), 'backend-service');
+    const res = await loggedFetch(`${BACKEND_API_URL}/questions/sitemap?${params.toString()}`, {
+      ...fetchOptions,
+      headers,
+    });
+    if (!res.ok) {
+      throw new Error(`Failed to fetch question sitemap: ${res.status} ${res.statusText}`);
+    }
+    return res.json();
+  },
+
+  /**
    * Fetches individual question by its slug.
+   * Pass `throwOnError: true` in fetchOptions to return null only on 404 and throw on 5xx/network errors.
    */
   async getQuestionBySlug(slug, fetchOptions = {}) {
     if (!slug) return null;
 
+    const { throwOnError = false, ...restOptions } = fetchOptions;
+
     try {
-      const headers = attachServiceToken(new Headers(fetchOptions.headers), 'backend-service');
-      const res = await loggedFetch(`${BACKEND_API_URL}/questions/${encodeURIComponent(slug)}`, { ...fetchOptions, headers });
-      if (!res.ok) return null;
+      const headers = attachServiceToken(new Headers(restOptions.headers), 'backend-service');
+      const res = await loggedFetch(`${BACKEND_API_URL}/questions/${encodeURIComponent(slug)}`, {
+        ...restOptions,
+        headers,
+      });
+      if (res.status === 404) return null;
+      if (!res.ok) {
+        if (throwOnError) {
+          throw new Error(`Failed to fetch question "${slug}": ${res.status} ${res.statusText}`);
+        }
+        return null;
+      }
       const json = await res.json();
       return json?.data || json;
     } catch (err) {
       console.error(`[pyqsService] Failed to fetch question "${slug}":`, err);
+      if (throwOnError) {
+        throw err;
+      }
       return null;
     }
   },
