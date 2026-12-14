@@ -190,7 +190,6 @@ A comprehensive one-stop platform for all your JEE preparation needs, featuring 
 - **Floating UI**: @floating-ui/react for tooltips and popovers
 - **Markdown & Math Rendering**: Custom `MarkdownMathRenderer` built with KaTeX, `remark-math`, `rehype-katex`, and `remark-gfm`
 - **Heading Anchors**: rehype-slug for blog table of contents
-- **Content Management**: gray-matter for MDX frontmatter parsing
 - **Image Export**: html-to-image for exporting the Syllabus Tracker
 - **Auto-resize Textarea**: react-textarea-autosize for the AI Tutor chat input
 
@@ -374,7 +373,6 @@ jeechallenger-app/
 ├── docs/                       # Technical blueprints and specifications
 │   ├── assets/                 # Technical documentation diagrams and assets
 │   ├── ai-tutor-master-spec.md # AI Tutor Engine, shared skeletons & SSE streaming blueprint
-│   ├── blog-structure.md       # Blog system documentation
 │   ├── cbt-master-spec.md      # CBT Exam Simulator & 3-Tier State Machine master blueprint
 │   ├── color-system.md         # Design system colors
 │   ├── playlists-master-spec.md# Question Playlists & Custom Bookmarks master blueprint
@@ -388,7 +386,9 @@ jeechallenger-app/
 ├── server/                     # Server-side business logic
 │   ├── services/               # Centralized microservice clients & SDKs
 │   │   ├── ai.js               # Python AI Tutor microservice client
+│   │   ├── blogs.js            # Go backend client for embedded blog posts
 │   │   ├── internal-token.js   # Short-lived internal service JWT signer (X-Internal-Token)
+│   │   ├── notes.js            # Go backend client for embedded study notes
 │   │   ├── pyqs.js             # Go PYQ & CBT microservice client
 │   │   └── syllabus-tracker.js # Syllabus progress Go microservice client
 │   ├── contact-actions.js      # Contact form email server action

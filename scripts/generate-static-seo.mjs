@@ -12,7 +12,6 @@ function getBackendServiceToken() {
 
 import fs from 'node:fs';
 import path from 'node:path';
-import matter from 'gray-matter';
 
 const SITE_URL = 'https://www.jeechallenger.com';
 const BACKEND_API_URL = process.env.BACKEND_API_URL || 'https://backend-api.jeechallenger.com';
@@ -67,31 +66,28 @@ const getPageMetadata = (pagePath) => {
   return null;
 };
 
-function getAllBlogArticles() {
-  const blogsDir = path.join(process.cwd(), 'data', 'blogs');
-  if (!fs.existsSync(blogsDir)) return [];
-
-  const files = fs.readdirSync(blogsDir);
-  return files
-    .filter((file) => file.endsWith('.mdx'))
-    .map((file) => {
-      const slug = file.replace(/\.mdx$/, '');
-      const fullPath = path.join(blogsDir, file);
-      try {
-        const content = fs.readFileSync(fullPath, 'utf8');
-        const { data } = matter(content);
-        return {
-          slug,
-          title: data.title || '',
-          excerpt: data.excerpt || '',
-          date: data.date || '',
-          category: data.category || 'Blog',
-        };
-      } catch {
-        return null;
-      }
-    })
-    .filter(Boolean);
+async function fetchBlogArticles() {
+  try {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 10000);
+    const sToken = getBackendServiceToken();
+    const headers = { Accept: 'application/json', ...(sToken ? { 'X-Internal-Token': sToken } : {}) };
+    const res = await fetch(`${BACKEND_API_URL}/blogs`, {
+      signal: controller.signal,
+      headers,
+    });
+    clearTimeout(timeoutId);
+    if (!res.ok) {
+      console.warn(`[static-seo] Warning: Blogs API returned HTTP ${res.status}`);
+      return [];
+    }
+    const json = await res.json();
+    const blogs = Array.isArray(json?.blogs) ? json.blogs : [];
+    return blogs.filter((blog) => blog && blog.slug);
+  } catch (e) {
+    console.warn('[static-seo] Warning: Failed to fetch blogs:', e.message);
+    return [];
+  }
 }
 
 async function fetchDynamicPapers() {
@@ -539,14 +535,17 @@ async function main() {
   console.log('[static-seo] Generating static image-sitemap.xml and rss.xml at build time...');
 
   const staticRoutes = getValidStaticRoutes('app');
-  const blogArticles = getAllBlogArticles();
 
-  console.log(`[static-seo] Found ${staticRoutes.length} static routes and ${blogArticles.length} blog articles.`);
-  console.log('[static-seo] Fetching dynamic papers and questions from PYQs API...');
+  console.log(`[static-seo] Found ${staticRoutes.length} static routes.`);
+  console.log('[static-seo] Fetching blogs, dynamic papers, and questions from backend API...');
 
-  const [papers, questions] = await Promise.all([fetchDynamicPapers(), fetchDynamicQuestions()]);
+  const [blogArticles, papers, questions] = await Promise.all([
+    fetchBlogArticles(),
+    fetchDynamicPapers(),
+    fetchDynamicQuestions(),
+  ]);
 
-  console.log(`[static-seo] Fetched ${papers.length} papers and ${questions.length} questions.`);
+  console.log(`[static-seo] Fetched ${blogArticles.length} blog articles, ${papers.length} papers, and ${questions.length} questions.`);
 
   const publicDir = path.join(process.cwd(), 'public');
   if (!fs.existsSync(publicDir)) {

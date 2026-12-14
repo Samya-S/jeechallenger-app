@@ -16,7 +16,6 @@
     "@upstash/redis": "^1.41.1",
     "autoprefixer": "^10.4.0",
     "escape-html": "^1.0.3",
-    "gray-matter": "^4.0.3",
     "html-to-image": "^1.11.13",
     "idb-keyval": "^6.3.0",
     "jsonwebtoken": "^9.0.3",

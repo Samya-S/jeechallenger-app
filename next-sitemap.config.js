@@ -12,7 +12,6 @@ function getBackendServiceToken() {
 
 const fs = require('fs');
 const path = require('path');
-const matter = require('gray-matter');
 const { getSiteUrl } = require('./config/site-url');
 
 const BACKEND_API_URL = process.env.BACKEND_API_URL || 'https://backend-api.jeechallenger.com';
