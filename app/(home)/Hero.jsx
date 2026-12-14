@@ -39,7 +39,7 @@ const PENTAGON_BADGES = [
   },
   {
     id: "notes",
-    label: "Formulas & Mindmaps",
+    label: "Notes & Formulas",
     sub: "High-Yield Notes • PCM",
     icon: Layers,
     iconGradient: "from-purple-600 to-pink-500",

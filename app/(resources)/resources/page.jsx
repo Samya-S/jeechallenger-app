@@ -6,14 +6,14 @@ import Breadcrumbs from '@/components/common/Breadcrumbs';
 
 const pageOg = ogImageMeta({
 	title: 'Free JEE Study Materials & Resources',
-	subtitle: 'Physics, Chemistry & Mathematics — NCERT PDFs, interactive tools, and PYQs',
+	subtitle: 'Physics, Chemistry & Mathematics — Chapter study notes, formula sheets, NCERT PDFs & PYQs',
 	theme: 'materials',
 	alt: 'JEE Resources for Physics, Chemistry, and Mathematics',
 });
 
 export const metadata = {
 	title: 'Study Materials & Resources | JEE Challenger',
-	description: 'Access free JEE Main & Advanced study materials including Physics, Chemistry, Mathematics interactive tools, Previous Year Questions, and comprehensive preparation resources. Download NCERT PDFs, solved problems, and chapter-wise study materials.',
+	description: 'Access free JEE Main & Advanced study materials including chapter-wise study notes with visual diagrams, formula sheets, interactive tools, Previous Year Questions, and NCERT PDFs for Physics, Chemistry, and Mathematics.',
 	alternates: {
 		canonical: '/resources',
 	},
@@ -23,7 +23,7 @@ export const metadata = {
 	},
 	openGraph: {
 		title: 'Study Materials & Resources | JEE Challenger',
-		description: 'Access free JEE Main & Advanced study materials including Physics, Chemistry, Mathematics interactive tools, Previous Year Questions, and comprehensive preparation resources. Download NCERT PDFs, solved problems, and chapter-wise study materials.',
+		description: 'Access free JEE Main & Advanced study materials including chapter-wise study notes with visual diagrams, formula sheets, interactive tools, Previous Year Questions, and NCERT PDFs for Physics, Chemistry, and Mathematics.',
 		url: '/resources',
 		siteName: 'JEE Challenger',
 		images: pageOg.images,
@@ -33,7 +33,7 @@ export const metadata = {
 	twitter: {
 		card: 'summary_large_image',
 		title: 'Study Materials & Resources | JEE Challenger',
-		description: 'Access free JEE Main & Advanced study materials including Physics, Chemistry, Mathematics interactive tools, Previous Year Questions, and comprehensive preparation resources. Download NCERT PDFs, solved problems, and chapter-wise study materials.',
+		description: 'Access free JEE Main & Advanced study materials including chapter-wise study notes with visual diagrams, formula sheets, interactive tools, Previous Year Questions, and NCERT PDFs for Physics, Chemistry, and Mathematics.',
 		images: pageOg.twitterImages,
 	},
 };
@@ -73,7 +73,7 @@ export default function MaterialsPage() {
 									Physics
 								</h3>
 								<p className="text-gray-600 dark:text-gray-400 mb-6 text-center">
-									Interactive calculators, formula sheets, and chapter-wise PYQs for JEE Physics
+									Chapter study notes, formula sheets, interactive calculators, and PYQs for JEE Physics
 								</p>
 								<div className="text-center mt-auto">
 									<Link href="/physics" aria-label="View Physics resources">
@@ -100,7 +100,7 @@ export default function MaterialsPage() {
 									Chemistry
 								</h3>
 								<p className="text-gray-600 dark:text-gray-400 mb-6 text-center">
-									Reactions, interactive tools, and practice problems for Physical, Organic & Inorganic Chemistry
+									Chapter study notes, formula sheets, reactions, and interactive tools for Physical, Organic & Inorganic Chemistry
 								</p>
 								<div className="text-center mt-auto">
 									<Link href="/chemistry" aria-label="View Chemistry resources">
@@ -127,7 +127,7 @@ export default function MaterialsPage() {
 									Mathematics
 								</h3>
 								<p className="text-gray-600 dark:text-gray-400 mb-6 text-center">
-									Dynamic formula sheets, theorems, and interactive problem-solving for JEE Mathematics
+									Chapter study notes, dynamic formula sheets, theorems, and interactive tools for JEE Mathematics
 								</p>
 								<div className="text-center mt-auto">
 									<Link href="/mathematics" aria-label="View Mathematics resources">
