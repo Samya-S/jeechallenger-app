@@ -435,7 +435,7 @@ export default function PeriodicTableExplorer() {
       </div>
 
       {/* Periodic Table Area */}
-      <div className="w-full max-w-7xl px-4 relative flex flex-col items-center mb-20">
+      <div className="w-full max-w-7xl px-4 relative flex flex-col items-center mb-4">
 
         {/* Table Grid & Lanthanides/Actinides Row */}
         <div className={`w-full overflow-x-auto select-none custom-scrollbar pb-6 ${isMobileListMode ? "hidden" : "block"}`}>

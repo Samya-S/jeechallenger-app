@@ -210,7 +210,7 @@ export default async function SubjectNoteDetailPage({ subject, slug }) {
   const noteUrl = `${subjectPath}/notes/${note.slug}`;
 
   return (
-    <div className="min-h-screen pb-20">
+    <div>
       <StructuredData
         type="breadcrumb"
         data={{
