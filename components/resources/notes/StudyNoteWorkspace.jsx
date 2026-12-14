@@ -61,6 +61,37 @@ export default function StudyNoteWorkspace({
     ? `${subjectPath}/formulas?chapter_id=${encodeURIComponent(chapterId)}`
     : `${subjectPath}/formulas`;
 
+  const studyActionsCard = (
+    <div className="bg-white dark:bg-gray-900 rounded-2xl border border-slate-200 dark:border-gray-800 shadow-sm p-4 space-y-2.5">
+      <Link
+        href={`/previous-year-questions?${pyqParams.toString()}`}
+        className={`w-full inline-flex items-center justify-between px-3.5 py-2.5 rounded-xl ${accent.primaryBtn} text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors`}
+      >
+        <span>Practice Chapter PYQs</span>
+        <ArrowUpRight className="w-4 h-4 shrink-0" />
+      </Link>
+
+      <Link
+        href={formulaHref}
+        className="w-full inline-flex items-center justify-between px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-gray-800 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-200 text-xs sm:text-sm font-medium transition-colors"
+      >
+        <span className="inline-flex items-center gap-2">
+          <Calculator className={`w-3.5 h-3.5 ${accent.icon}`} />
+          {subject} Formula Sheets
+        </span>
+        <ArrowUpRight className="w-3.5 h-3.5 opacity-60" />
+      </Link>
+
+      <Link
+        href={subjectPath}
+        className={`w-full inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-gray-600 dark:text-gray-400 ${accent.tocHover} text-xs font-semibold transition-colors`}
+      >
+        <ArrowLeft className="w-3.5 h-3.5" />
+        <span>All {subject} Notes</span>
+      </Link>
+    </div>
+  );
+
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
       {/* Mobile Inline TOC + Floating Bottom-Right "Contents" Pill + Bottom Sheet */}
@@ -114,34 +145,7 @@ export default function StudyNoteWorkspace({
           )}
 
           {/* Study Actions */}
-          <div className="bg-white dark:bg-gray-900 rounded-2xl border border-slate-200 dark:border-gray-800 shadow-sm p-4 space-y-2.5">
-            <Link
-              href={`/previous-year-questions?${pyqParams.toString()}`}
-              className={`w-full inline-flex items-center justify-between px-3.5 py-2.5 rounded-xl ${accent.primaryBtn} text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors`}
-            >
-              <span>Practice Chapter PYQs</span>
-              <ArrowUpRight className="w-4 h-4 shrink-0" />
-            </Link>
-
-            <Link
-              href={formulaHref}
-              className="w-full inline-flex items-center justify-between px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-gray-800 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-200 text-xs sm:text-sm font-medium transition-colors"
-            >
-              <span className="inline-flex items-center gap-2">
-                <Calculator className={`w-3.5 h-3.5 ${accent.icon}`} />
-                {subject} Formula Sheets
-              </span>
-              <ArrowUpRight className="w-3.5 h-3.5 opacity-60" />
-            </Link>
-
-            <Link
-              href={subjectPath}
-              className={`w-full inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-gray-600 dark:text-gray-400 ${accent.tocHover} text-xs font-semibold transition-colors`}
-            >
-              <ArrowLeft className="w-3.5 h-3.5" />
-              <span>All {subject} Notes</span>
-            </Link>
-          </div>
+          {studyActionsCard}
         </aside>
 
         {/* Main Study Sheet */}
@@ -176,6 +180,11 @@ export default function StudyNoteWorkspace({
                 </div>
               </div>
             )}
+          </div>
+
+          {/* Mobile Study Actions (at bottom since desktop sidebar is hidden below lg) */}
+          <div className="lg:hidden mt-6">
+            {studyActionsCard}
           </div>
         </main>
       </div>
