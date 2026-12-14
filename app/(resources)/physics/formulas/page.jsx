@@ -39,7 +39,7 @@ export const metadata = {
 
 export default function PhysicsFormulasPage() {
   return (
-    <div className="min-h-screen pb-20">
+    <div>
       <StructuredData
         type="breadcrumb"
         data={{
