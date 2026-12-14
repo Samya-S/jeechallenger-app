@@ -214,6 +214,20 @@ A comprehensive one-stop platform for all your JEE preparation needs, featuring 
 - **News API**: GNews API for real-time updates
 - **BFF API Routes (`app/api/`)**: Next.js Backend-For-Frontend API routes serving as secure browser-to-backend proxies and external webhook receivers
 
+#### Content Caching & On-Demand Revalidation (`/api/revalidate`)
+- **Why Notes & Blogs Live in `jeechallenger-backend`**: `jeechallenger-app` is a public repository. Storing all `93` study notes and `15` blog `.mdx` files as `go:embed` assets in the private Go backend behind `X-Internal-Token` prevents 2-click cloning of curated content while avoiding MongoDB/CMS overhead.
+- **24h Data Cache (Not Route ISR)**: `/blogs`, `/blog/[slug]`, `/physics`, `/chemistry`, `/mathematics`, and `/<subject>/notes/[slug]` use `export const dynamic = 'force-dynamic'` paired with `fetch(..., { next: { revalidate: 86400, tags: [...] } })` in `notes.js` and `blogs.js` — keeping payloads in Vercel's Data Cache for 24h without hitting Go on every view.
+- **Unified Cache Purge Endpoint (`app/api/revalidate/route.js`)**:
+  - **Auth**: Requires `x-revalidation-secret: <REVALIDATION_SECRET>` (`crypto.timingSafeEqual`).
+  - **Inputs**: `GET` or `POST` with `path`, `paths`, `tag`, `tags` (query params or JSON body).
+  - **Automatic Path-to-Tag Derivation**:
+    - `/question/<slug>` → `question-<slug>`
+    - `/paper/<slug>` → `paper-<slug>`
+    - `/blog/<slug>` → `blogs:<slug>`
+    - `/<subject>/notes/<slug>` (`physics` | `chemistry` | `mathematics`) → `notes:<subject>:<slug>`
+  - **Callers**: `jeechallenger-backend/domains/pyqs/revalidate/revalidate.go`, `jeechallenger-pyqs-data-pipeline/maintenance/migrate_matching_tables.py`, and `jeechallenger-backend/.github/workflows/revalidate-notes.yml`.
+- **Deploy Order & Sitemap**: Always deploy `jeechallenger-backend` before `jeechallenger-app` when adding new notes/blogs. Live pages purge immediately via `/api/revalidate`, while `sitemap.xml` (`next-sitemap.config.js`) updates on the next `jeechallenger-app` build.
+
 
 ### Development & Deployment
 
