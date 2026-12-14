@@ -320,6 +320,7 @@ const ChemistryFormulaData = [
       { name: "Reactivity Order (RX with SN2)", latex: "\\text{RI} > \\text{RBr} > \\text{RCl} > \\text{RF}", description: "C-I bond weakest; best leaving group" },
       { name: "Elimination vs Substitution", latex: "\\text{Bulky base/high T: elimination (E2); small Nu/low T: substitution}", description: "Hoffman elimination with bulky base; Zaitsev with non-bulky" },
       { name: "Benzene Diazonium Salt Reactions", latex: "\\text{ArN}_2^+\\text{Cl}^- \\rightarrow \\text{Ar-X, Ar-OH, Ar-CN, Ar-H...}", description: "Key synthetic intermediate in aromatic substitution" },
+      { name: "Grignard Reagent (R–MgX)", latex: "\\text{R-X} + \\text{Mg} \\xrightarrow{\\text{dry ether}} \\text{R-MgX};\\quad \\text{R-MgX} + \\text{H}^+\\text{A}^- \\rightarrow \\text{R-H}", description: "Quenched by acidic H (H₂O, ROH, NH₃); + CO₂/H₃O⁺ → RCOOH" },
     ]
   },
   {

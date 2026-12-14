@@ -279,6 +279,7 @@ const PhysicsFormulaData = [
       { name: "Parallel Resistors", latex: "\\frac{1}{R_{eq}} = \\frac{1}{R_1}+\\frac{1}{R_2}+...", description: "Same voltage across all" },
       { name: "Wheatstone Bridge (Balanced)", latex: "\\frac{P}{Q} = \\frac{R}{S}", description: "No current through galvanometer at balance" },
       { name: "Potentiometer Principle", latex: "\\frac{\\varepsilon_1}{\\varepsilon_2} = \\frac{l_1}{l_2}", description: "EMF proportional to balancing length" },
+      { name: "Post Office Box", latex: "X = R\\cdot\\frac{Q}{P}", description: "Wheatstone bridge with ratio arms P, Q (10, 100, 1000 Ω) at null point" },
     ]
   },
   {
@@ -323,6 +324,7 @@ const PhysicsFormulaData = [
       { name: "Mutual Inductance", latex: "\\varepsilon_2 = -M\\frac{dI_1}{dt}", description: "M = mutual inductance between two coils" },
       { name: "Energy in Inductor", latex: "U_L = \\frac{1}{2}LI^2", description: "Stored as magnetic field energy" },
       { name: "Energy Density (B-field)", latex: "u = \\frac{B^2}{2\\mu_0}", description: "Magnetic energy per unit volume" },
+      { name: "Eddy Current Loss", latex: "P_{\\text{eddy}} \\propto B^2 f^2", description: "Circulating currents in bulk conductors; minimized by laminated cores" },
     ]
   },
   {

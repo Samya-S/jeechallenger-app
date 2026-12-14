@@ -45,6 +45,9 @@ const MathematicsFormulaData = [
       { name: "General Solution (sin)", latex: "\\sin\\theta = \\sin\\alpha \\Rightarrow \\theta = n\\pi + (-1)^n\\alpha,\\;n\\in\\mathbb{Z}", description: "All solutions of sin equation" },
       { name: "General Solution (cos)", latex: "\\cos\\theta = \\cos\\alpha \\Rightarrow \\theta = 2n\\pi \\pm \\alpha,\\;n\\in\\mathbb{Z}", description: "All solutions of cos equation" },
       { name: "General Solution (tan)", latex: "\\tan\\theta = \\tan\\alpha \\Rightarrow \\theta = n\\pi + \\alpha,\\;n\\in\\mathbb{Z}", description: "All solutions of tan equation" },
+      { name: "Sine Rule", latex: "\\frac{a}{\\sin A} = \\frac{b}{\\sin B} = \\frac{c}{\\sin C} = 2R", description: "R = circumradius of △ABC" },
+      { name: "Cosine & Projection Rules", latex: "\\cos A = \\frac{b^2+c^2-a^2}{2bc},\\quad a = b\\cos C + c\\cos B", description: "Relates sides and angles in any triangle" },
+      { name: "Triangle Area & Inradius", latex: "\\Delta = \\frac{1}{2}bc\\sin A = \\frac{abc}{4R} = rs,\\quad r = (s-a)\\tan\\frac{A}{2}", description: "s = (a+b+c)/2; r = inradius" },
     ]
   },
   {
