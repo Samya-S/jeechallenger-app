@@ -14,6 +14,7 @@ import {
   ArrowRight,
   ArrowLeft,
   GraduationCap,
+  BookOpen,
 } from "lucide-react";
 import KaTeXRenderer from "./KaTeXRenderer";
 
@@ -185,11 +186,19 @@ const FormulaSheets = ({ formulaData = [], colorTheme = "blue" }) => {
     }
   };
 
-  // PYQ link (strict v2 chapter_id)
+  // PYQ & Study Notes links (strict v2 chapter_id / slug)
   const pyqUrl = currentChapter
     ? `/previous-year-questions?subject=${encodeURIComponent(
       theme.subject
     )}&chapter_id=${encodeURIComponent(currentChapter.chapter_id || "")}`
+    : "#";
+
+  const chapterSlug = String(currentChapter?.chapter || "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+  const notesUrl = currentChapter && chapterSlug
+    ? `/${theme.subject.toLowerCase()}/notes/${encodeURIComponent(chapterSlug)}`
     : "#";
 
   return (
@@ -406,17 +415,28 @@ const FormulaSheets = ({ formulaData = [], colorTheme = "blue" }) => {
                     </h3>
                   </div>
 
-                  {/* Practice PYQs Button */}
-                  <Link
-                    href={pyqUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl text-xs sm:text-sm font-bold text-orange-700 dark:text-orange-300 bg-orange-50 hover:bg-orange-100 dark:bg-orange-950/50 dark:hover:bg-orange-900/60 border border-orange-200 dark:border-orange-800/60 transition-all shadow-xs shrink-0 self-start sm:self-auto"
-                    title={`Practice previous year questions on ${currentChapter.chapter}`}
-                  >
-                    <span>Practice PYQs</span>
-                    <ArrowUpRight className="w-4 h-4" />
-                  </Link>
+                  {/* Action Buttons: Study Notes + Practice PYQs */}
+                  <div className="flex flex-wrap items-center gap-2.5 shrink-0 self-start sm:self-auto">
+                    <Link
+                      href={notesUrl}
+                      className={`inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 rounded-2xl text-xs sm:text-sm font-bold border transition-all shadow-xs hover:opacity-90 ${theme.accentBadge}`}
+                      title={`Open study notes for ${currentChapter.chapter}`}
+                    >
+                      <BookOpen className="w-4 h-4" />
+                      <span>Study Notes</span>
+                    </Link>
+
+                    <Link
+                      href={pyqUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 rounded-2xl text-xs sm:text-sm font-bold text-orange-700 dark:text-orange-300 bg-orange-50 hover:bg-orange-100 dark:bg-orange-950/50 dark:hover:bg-orange-900/60 border border-orange-200 dark:border-orange-800/60 transition-all shadow-xs"
+                      title={`Practice previous year questions on ${currentChapter.chapter}`}
+                    >
+                      <span>Practice PYQs</span>
+                      <ArrowUpRight className="w-4 h-4" />
+                    </Link>
+                  </div>
                 </div>
               </div>
 
