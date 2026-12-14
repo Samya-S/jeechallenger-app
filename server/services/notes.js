@@ -15,7 +15,7 @@ export const notesService = {
       const headers = attachServiceToken(new Headers(fetchOptions.headers), 'backend-service');
       const res = await fetch(`${BACKEND_API_URL}/notes`, {
         headers,
-        next: { revalidate: 3600, tags: ['notes'] },
+        next: { revalidate: 86400, tags: ['notes'] },
         ...fetchOptions,
       });
 
@@ -45,7 +45,7 @@ export const notesService = {
       const headers = attachServiceToken(new Headers(fetchOptions.headers), 'backend-service');
       const res = await fetch(`${BACKEND_API_URL}/notes?subject=${encodeURIComponent(cleanSubject)}`, {
         headers,
-        next: { revalidate: 3600, tags: ['notes', `notes:${cleanSubject}`] },
+        next: { revalidate: 86400, tags: ['notes', `notes:${cleanSubject}`] },
         ...fetchOptions,
       });
 
@@ -79,7 +79,7 @@ export const notesService = {
         `${BACKEND_API_URL}/notes/${encodeURIComponent(cleanSubject)}/${encodeURIComponent(cleanSlug)}`,
         {
           headers,
-          next: { revalidate: 3600, tags: ['notes', `notes:${cleanSubject}:${cleanSlug}`] },
+          next: { revalidate: 86400, tags: ['notes', `notes:${cleanSubject}:${cleanSlug}`] },
           ...fetchOptions,
         }
       );
