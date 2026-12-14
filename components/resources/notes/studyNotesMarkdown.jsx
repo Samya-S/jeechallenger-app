@@ -49,7 +49,7 @@ const NOTE_ACCENTS = {
  * Compact, high-density markdown component map tailored for JEE Study Notes
  * (distinct from blog article prose styling).
  */
-export function getStudyNotesMarkdownComponents(subject = "physics") {
+export function getStudyNotesMarkdownComponents(subject = "physics", diagrams = {}) {
   const accent = NOTE_ACCENTS[String(subject).toLowerCase()] || NOTE_ACCENTS.physics;
 
   return {
@@ -169,7 +169,7 @@ export function getStudyNotesMarkdownComponents(subject = "physics") {
     code: ({ className, children }) => {
       if (className === "language-diagram") {
         const diagramId = extractText(children).trim();
-        return <NoteDiagram id={diagramId} />;
+        return <NoteDiagram spec={diagrams?.[diagramId]} />;
       }
 
       const isBlock = Boolean(className);

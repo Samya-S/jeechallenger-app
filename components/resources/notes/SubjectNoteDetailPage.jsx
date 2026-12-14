@@ -286,7 +286,7 @@ export default async function SubjectNoteDetailPage({ subject, slug }) {
         <ReactMarkdown
           remarkPlugins={remarkPlugins}
           rehypePlugins={rehypePlugins}
-          components={getStudyNotesMarkdownComponents(subject)}
+          components={getStudyNotesMarkdownComponents(subject, note.diagrams || {})}
         >
           {note.content}
         </ReactMarkdown>
