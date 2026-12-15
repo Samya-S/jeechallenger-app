@@ -272,7 +272,7 @@ export default function PeriodicTableExplorer() {
   return (
     <div className="w-full text-gray-900 dark:text-white flex flex-col items-center">
       {/* Control Panel / Toolbar */}
-      <div className="w-full max-w-7xl px-4 mb-8 bg-white dark:bg-gray-900 rounded-3xl p-6 shadow-lg shadow-slate-200/50 dark:shadow-[0_4px_20px_rgba(0,0,0,0.4)] border border-slate-200 dark:border-gray-800 ring-1 ring-black/[0.03] dark:ring-white/[0.06] flex flex-col md:flex-row gap-6 items-center justify-between">
+      <div className="w-full max-w-7xl mb-8 bg-white dark:bg-gray-900 rounded-3xl p-6 shadow-lg shadow-slate-200/50 dark:shadow-[0_4px_20px_rgba(0,0,0,0.4)] border border-slate-200 dark:border-gray-800 ring-1 ring-black/[0.03] dark:ring-white/[0.06] flex flex-col md:flex-row gap-6 items-center justify-between">
 
         {/* Search */}
         <div className="relative w-full md:max-w-md">
@@ -347,7 +347,7 @@ export default function PeriodicTableExplorer() {
       </div>
 
       {/* Dynamic Legend based on Heatmap Mode */}
-      <div className="w-full max-w-7xl px-4 mb-6">
+      <div className="w-full max-w-7xl mb-6">
         <div className="flex flex-wrap justify-center items-center gap-4 p-4 bg-gray-50 dark:bg-gray-900/40 rounded-2xl border border-gray-100 dark:border-gray-800 min-h-[64px]">
           {heatmapMode === "category" && (
             <div className="flex flex-wrap justify-center gap-2">
@@ -435,7 +435,7 @@ export default function PeriodicTableExplorer() {
       </div>
 
       {/* Periodic Table Area */}
-      <div className="w-full max-w-7xl px-4 relative flex flex-col items-center mb-4">
+      <div className="w-full max-w-7xl relative flex flex-col items-center mb-4">
 
         {/* Table Grid & Lanthanides/Actinides Row */}
         <div className={`w-full overflow-x-auto select-none custom-scrollbar pb-6 ${isMobileListMode ? "hidden" : "block"}`}>
