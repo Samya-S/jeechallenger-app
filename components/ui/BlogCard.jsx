@@ -13,6 +13,24 @@ const formatDate = (dateString) => {
   });
 };
 
+const PostTypeBadge = ({ postType }) => {
+  if (postType === 'sponsored') {
+    return (
+      <span className="inline-flex items-center px-2.5 py-0.5 bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-xs font-semibold uppercase tracking-wide rounded-md">
+        Sponsored
+      </span>
+    );
+  }
+  if (postType === 'guest') {
+    return (
+      <span className="inline-flex items-center px-2.5 py-0.5 bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 text-xs font-semibold uppercase tracking-wide rounded-md">
+        Guest Post
+      </span>
+    );
+  }
+  return null;
+};
+
 function BlogCard({ post, featured = false }) {
   if (featured) {
     return (
@@ -26,6 +44,7 @@ function BlogCard({ post, featured = false }) {
               <Tag size={14} />
               {post.category}
             </span>
+            <PostTypeBadge postType={post.postType} />
             <div className="flex items-center gap-4 text-gray-600 dark:text-gray-400">
               {/* {post.views !== undefined && (
                 <span className="flex items-center gap-1.5">
@@ -69,10 +88,13 @@ function BlogCard({ post, featured = false }) {
     >
       <div className="p-6 h-full flex flex-col text-left">
         <div className="flex items-center justify-between mb-4 flex-wrap gap-2">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 text-sm font-medium rounded-lg">
-            <Tag size={14} />
-            {post.category}
-          </span>
+          <div className="flex items-center gap-2 flex-wrap">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 text-sm font-medium rounded-lg">
+              <Tag size={14} />
+              {post.category}
+            </span>
+            <PostTypeBadge postType={post.postType} />
+          </div>
           <div className="flex items-center gap-3 text-sm text-gray-500 dark:text-gray-400">
             {/* {post.views !== undefined && (
               <span className="flex items-center gap-1.5">

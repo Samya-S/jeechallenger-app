@@ -1,6 +1,14 @@
 import Image from 'next/image';
 
-export const getMarkdownComponents = () => ({
+export const getMarkdownComponents = ({ postType } = {}) => {
+  const externalRel =
+    postType === 'sponsored'
+      ? 'noopener noreferrer sponsored'
+      : postType === 'guest'
+        ? 'noopener noreferrer nofollow'
+        : 'noopener noreferrer';
+
+  return {
   h1: ({ children }) => {
     const text = children?.toString() || '';
     const id = text.toLowerCase().replace(/[^a-z0-9]+/g, '-');
@@ -156,7 +164,7 @@ export const getMarkdownComponents = () => ({
       <a
         href={href}
         target="_blank"
-        rel="noopener noreferrer"
+        rel={externalRel}
         className="text-blue-600 dark:text-blue-400 hover:underline font-medium transition-all"
       >
         {children}
@@ -240,4 +248,5 @@ export const getMarkdownComponents = () => ({
       </span>
     );
   },
-});
+  };
+};
