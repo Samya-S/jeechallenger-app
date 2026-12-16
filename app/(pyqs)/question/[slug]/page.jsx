@@ -6,6 +6,7 @@ import { ogImageMeta } from "@/utils/og-metadata";
 import { createQuestionMetaDescription } from "@/utils/pyq-helpers";
 import { getSiteUrl } from "@/config/site-url";
 import { pyqsService } from "@/server/services/pyqs";
+import { notesService } from "@/server/services/notes";
 
 export const dynamicParams = true;
 
@@ -106,6 +107,18 @@ export default async function SingleQuestionPage({ params }) {
   const subjectParam = encodeURIComponent(question.subject || "");
   const chapterIdParam = encodeURIComponent(question.chapter_id || "");
 
+  const subjectSlug = question.subject?.toLowerCase();
+  const notes = subjectSlug && question.chapter_id
+    ? await notesService.getNotesBySubject(subjectSlug)
+    : [];
+  const matchedNote = question.chapter_id
+    ? notes.find((n) => n.chapter_id === question.chapter_id)
+    : null;
+  const notesHref = matchedNote ? `/${subjectSlug}/notes/${matchedNote.slug}` : null;
+  const formulasHref = subjectSlug && question.chapter_id
+    ? `/${subjectSlug}/formulas?chapter_id=${encodeURIComponent(question.chapter_id)}`
+    : null;
+
   // 1. Curricular Taxonomy Breadcrumb (Subject -> Chapter -> Question)
   const curriculumBreadcrumbs = [
     { name: "Home", path: "/" },
@@ -157,7 +170,11 @@ export default async function SingleQuestionPage({ params }) {
         data={{ question }}
       />
       <Suspense fallback={<div className="min-h-screen bg-gray-50/50 dark:bg-[#0a0e17]" />}>
-        <QuestionDetailComponent question={question} />
+        <QuestionDetailComponent
+          question={question}
+          notesHref={notesHref}
+          formulasHref={formulasHref}
+        />
       </Suspense>
     </>
   );

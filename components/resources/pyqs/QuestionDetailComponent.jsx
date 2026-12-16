@@ -22,6 +22,7 @@ import {
   ChevronRight,
   Eye,
   RotateCcw,
+  Calculator,
 } from "lucide-react";
 
 import Breadcrumbs from "@/components/common/Breadcrumbs";
@@ -31,7 +32,7 @@ import ReportQuestionModal from "@/components/modals/ReportQuestionModal";
 import QuestionBookmarkButton from "@/components/playlists/QuestionBookmarkButton";
 import { formatExamOrigin, getPaperSlug, SUBJECT_COLORS, DIFFICULTY_COLORS, getExamBadgeColor, MARKS_TO_ALL_COLOR, SUBJECT_SHORT_NAMES, DIFFICULTY_SHORT_NAMES } from "@/utils/pyq-helpers";
 
-export default function QuestionDetailComponent({ question }) {
+export default function QuestionDetailComponent({ question, notesHref = null, formulasHref = null }) {
   const [copied, setCopied] = useState(false);
   const [copiedBadge, setCopiedBadge] = useState(false); // for NTA ID copy feedback
   const [zoomedImage, setZoomedImage] = useState(null);
@@ -764,6 +765,44 @@ export default function QuestionDetailComponent({ question }) {
             </div>
           )}
         </div>
+
+        {/* Revise This Chapter (Study Notes & Formula Sheet) */}
+        {(notesHref || formulasHref) && (
+          <div className="bg-white dark:bg-gray-900 rounded-3xl shadow-lg shadow-slate-200/50 dark:shadow-[0_4px_20px_rgba(0,0,0,0.4)] border border-slate-200 dark:border-gray-800 ring-1 ring-black/[0.03] dark:ring-white/[0.06] p-4 sm:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div className="space-y-0.5">
+              <p className="text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+                Revise This Chapter
+              </p>
+              <p className="text-sm font-semibold text-gray-900 dark:text-gray-100">
+                {question.chapter}
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2.5">
+              {notesHref && (
+                <Link
+                  href={notesHref}
+                  title={`${question.chapter} Study Notes`}
+                  aria-label={`${question.chapter} Study Notes`}
+                  className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border hover:opacity-85 transition-opacity ${SUBJECT_COLORS[question.subject] || "bg-gray-50 dark:bg-gray-800 text-gray-700 dark:text-gray-200 border-gray-200 dark:border-gray-700"}`}
+                >
+                  <BookOpen className="w-4 h-4 shrink-0" />
+                  <span>Study Notes</span>
+                </Link>
+              )}
+              {formulasHref && (
+                <Link
+                  href={formulasHref}
+                  title={`${question.chapter} Formula Sheet`}
+                  aria-label={`${question.chapter} Formula Sheet`}
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-gray-50 dark:bg-gray-800 text-gray-700 dark:text-gray-200 border border-gray-200 dark:border-gray-700 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+                >
+                  <Calculator className="w-4 h-4 shrink-0" />
+                  <span>Formula Sheet</span>
+                </Link>
+              )}
+            </div>
+          </div>
+        )}
 
         {/* Previous / Next Question Stepper */}
         {question.navigation && (
