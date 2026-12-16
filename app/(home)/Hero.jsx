@@ -19,6 +19,7 @@ const PENTAGON_BADGES = [
     id: "cbt",
     label: "CBT Mock Tests",
     sub: "1:1 NTA & IIT Simulator",
+    href: "/mock-test",
     icon: Monitor,
     iconGradient: "from-indigo-600 via-blue-600 to-cyan-500",
     shadowColor: "shadow-indigo-500/15",
@@ -30,6 +31,7 @@ const PENTAGON_BADGES = [
     id: "pyq",
     label: "Chapter-Wise PYQs",
     sub: "Official Shift Papers",
+    href: "/previous-year-questions",
     icon: BookOpen,
     iconGradient: "from-amber-500 to-orange-500",
     shadowColor: "shadow-amber-500/15",
@@ -41,6 +43,7 @@ const PENTAGON_BADGES = [
     id: "notes",
     label: "Notes & Formulas",
     sub: "High-Yield Notes • PCM",
+    href: "/resources",
     icon: Layers,
     iconGradient: "from-purple-600 to-pink-500",
     shadowColor: "shadow-purple-500/15",
@@ -52,6 +55,7 @@ const PENTAGON_BADGES = [
     id: "syllabus",
     label: "Syllabus Tracker",
     sub: "All 88 Chapters • PCM",
+    href: "/syllabus-tracker",
     icon: CheckCircle2,
     iconGradient: "from-emerald-500 to-teal-600",
     shadowColor: "shadow-emerald-500/15",
@@ -63,6 +67,7 @@ const PENTAGON_BADGES = [
     id: "ai",
     label: "AI Doubt Solver",
     sub: "Step-by-step 24/7 help",
+    href: "/ai-tutor",
     icon: FaChalkboardTeacher,
     iconGradient: "from-blue-600 to-indigo-600",
     shadowColor: "shadow-blue-500/15",
@@ -156,8 +161,10 @@ const Hero = () => {
                     className="absolute -translate-x-1/2 -translate-y-1/2 z-20 pointer-events-auto scale-[0.78] sm:scale-90 md:scale-100"
                     style={{ left: b.x, top: b.y }}
                   >
-                    <div
-                      className={`backdrop-blur-xl bg-white/90 dark:bg-gray-900/90 border border-gray-200/80 dark:border-gray-800 rounded-2xl p-2 sm:p-2.5 md:p-3 shadow-sm dark:shadow-none transition-all duration-300 hover:scale-105 whitespace-nowrap ${b.floatClass}`}
+                    <Link
+                      href={b.href}
+                      aria-label={`${b.label} — ${b.sub}`}
+                      className={`block cursor-pointer backdrop-blur-xl bg-white/90 dark:bg-gray-900/90 border border-gray-200/80 dark:border-gray-800 rounded-2xl p-2 sm:p-2.5 md:p-3 shadow-sm hover:shadow-md dark:shadow-none transition-all duration-300 hover:scale-105 focus:outline-none focus-visible:outline-none active:outline-none [-webkit-tap-highlight-color:transparent] focus-visible:ring-2 focus-visible:ring-blue-500 whitespace-nowrap ${b.floatClass}`}
                     >
                       <div className="flex items-center gap-2 sm:gap-2.5">
                         <div
@@ -174,7 +181,7 @@ const Hero = () => {
                           </p>
                         </div>
                       </div>
-                    </div>
+                    </Link>
                   </div>
                 );
               })}
