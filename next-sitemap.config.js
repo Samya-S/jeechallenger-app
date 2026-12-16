@@ -93,53 +93,22 @@ async function getPaperRoutes() {
   }
 }
 
-/**
- * Fetch dynamic questions across all pages from PYQs API
- */
-async function getQuestionRoutes() {
-  try {
-    const allQuestions = [];
-    let page = 1;
-    let totalPages = 1;
-
-    // Fetch chunked pages sequentially (limit 10,000 per request)
-    while (page <= totalPages) {
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 15000);
-
-      const res = await fetch(`${BACKEND_API_URL}/questions/sitemap?limit=10000&page=${page}`, {
-        signal: controller.signal,
-        headers: { Accept: 'application/json', ...(getBackendServiceToken() ? { 'X-Internal-Token': getBackendServiceToken() } : {}) },
-      });
-      clearTimeout(timeoutId);
-
-      if (!res.ok) {
-        console.warn(`[next-sitemap] Warning: Questions sitemap API returned HTTP ${res.status} on page ${page}`);
-        break;
-      }
-
-      const json = await res.json();
-      const data = json.data || [];
-      allQuestions.push(...data);
-
-      totalPages = json.meta?.total_pages || 1;
-      page++;
-    }
-
-    return allQuestions
-      .filter((q) => q && q.slug)
-      .map((q) => ({
-        loc: `/question/${q.slug}`,
-        changefreq: 'monthly',
-        priority: 0.7,
-        lastmod: q.approved_at
-          ? new Date(q.approved_at).toISOString()
-          : new Date().toISOString(),
-      }));
-  } catch (error) {
-    console.warn('[next-sitemap] Warning: Could not fetch questions for sitemap:', error.message);
-    return [];
+function getGeneratedStaticSitemaps() {
+  const publicDir = path.join(process.cwd(), 'public');
+  if (!fs.existsSync(publicDir)) {
+    return [`${getSiteUrl()}/image-sitemap-0.xml`];
   }
+
+  const files = fs
+    .readdirSync(publicDir)
+    .filter((f) => /^(image-sitemap|questions-sitemap)-\d+\.xml$/.test(f))
+    .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+
+  if (files.length === 0) {
+    return [`${getSiteUrl()}/image-sitemap-0.xml`];
+  }
+
+  return files.map((file) => `${getSiteUrl()}/${file}`);
 }
 
 /**
@@ -198,8 +167,10 @@ module.exports = {
   priority: 0.7,
   exclude: [
     '/rss.xml',
-    '/image-sitemap.xml',
+    '/image-sitemap-*.xml',
+    '/questions-sitemap-*.xml',
     '/api/*',
+    '/question/*',
     '/ai-tutor/chat/*',
     '/ai-tutor/[...not_found]',
     '/login',
@@ -232,11 +203,7 @@ module.exports = {
     const paperRoutes = await getPaperRoutes();
     additional.push(...paperRoutes);
 
-    // 4. Dynamic PYQ Questions
-    const questionRoutes = await getQuestionRoutes();
-    additional.push(...questionRoutes);
-
-    // 5. Published Chapter Study Notes
+    // 4. Published Chapter Study Notes
     const noteRoutes = await getNoteRoutes();
     additional.push(...noteRoutes);
 
@@ -254,8 +221,6 @@ module.exports = {
         ],
       },
     ],
-    additionalSitemaps: [
-      `${getSiteUrl()}/image-sitemap.xml`,
-    ],
+    additionalSitemaps: getGeneratedStaticSitemaps(),
   },
 };

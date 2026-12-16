@@ -15,6 +15,25 @@ import path from 'node:path';
 
 const SITE_URL = 'https://www.jeechallenger.com';
 const BACKEND_API_URL = process.env.BACKEND_API_URL || 'https://backend-api.jeechallenger.com';
+const SITEMAP_CHUNK_SIZE = 10000;
+
+function chunkArray(items, size = SITEMAP_CHUNK_SIZE) {
+  if (!Array.isArray(items) || items.length === 0) return [];
+  const chunks = [];
+  for (let i = 0; i < items.length; i += size) {
+    chunks.push(items.slice(i, i + size));
+  }
+  return chunks;
+}
+
+function clearGeneratedSitemaps(publicDir, pattern) {
+  if (!fs.existsSync(publicDir)) return;
+  for (const file of fs.readdirSync(publicDir)) {
+    if (pattern.test(file)) {
+      fs.unlinkSync(path.join(publicDir, file));
+    }
+  }
+}
 
 function escapeXml(str) {
   if (!str) return '';
@@ -149,6 +168,44 @@ async function fetchDynamicQuestions() {
   }
 }
 
+async function fetchQuestionSitemapItems() {
+  try {
+    const allQuestions = [];
+    let page = 1;
+    let totalPages = 1;
+
+    while (page <= totalPages) {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 15000);
+
+      const sToken = getBackendServiceToken();
+      const headers = { Accept: 'application/json', ...(sToken ? { 'X-Internal-Token': sToken } : {}) };
+      const res = await fetch(`${BACKEND_API_URL}/questions/sitemap?limit=10000&page=${page}`, {
+        signal: controller.signal,
+        headers,
+      });
+      clearTimeout(timeoutId);
+
+      if (!res.ok) {
+        console.warn(`[static-seo] Warning: Questions sitemap API returned HTTP ${res.status} on page ${page}`);
+        break;
+      }
+
+      const json = await res.json();
+      const data = json.data || [];
+      allQuestions.push(...data);
+
+      totalPages = json.meta?.total_pages || 1;
+      page++;
+    }
+
+    return allQuestions.filter((q) => q && q.slug);
+  } catch (e) {
+    console.warn('[static-seo] Warning: Failed to fetch questions for questions sitemap:', e.message);
+    return [];
+  }
+}
+
 function getValidStaticRoutes(dir, currentPath = []) {
   const fullPath = path.join(process.cwd(), dir);
   if (!fs.existsSync(fullPath)) return [];
@@ -181,6 +238,7 @@ function getValidStaticRoutes(dir, currentPath = []) {
         (name.startsWith('(') && name.includes('.')) ||
         name === 'api' ||
         name === 'image-sitemap.xml' ||
+        name === 'questions-sitemap.xml' ||
         name === 'rss.xml' ||
         name === 'og' ||
         name === 'login' ||
@@ -424,11 +482,14 @@ async function generateImageSitemap(staticRoutes, blogArticles, papers, question
     });
 
   const allPages = [homePage, ...staticRoutePages, ...blogPages, ...paperPages, ...questionPages];
+  return allPages;
+}
 
-  const xml = `<?xml version="1.0" encoding="UTF-8"?>
+function buildImageSitemapXml(pages) {
+  return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-${allPages
+${pages
   .map(
     (page) => `  <url>
     <loc>${escapeXml(page.loc)}</loc>
@@ -445,8 +506,28 @@ ${page.images
   )
   .join('\n')}
 </urlset>`;
+}
 
-  return xml;
+function buildQuestionsSitemapXml(questionItems) {
+  const urls = questionItems
+    .filter((q) => q && q.slug)
+    .map((q) => {
+      const lastmod = q.approved_at
+        ? new Date(q.approved_at).toISOString()
+        : new Date().toISOString();
+      return `  <url>
+    <loc>${escapeXml(`${SITE_URL}/question/${q.slug}`)}</loc>
+    <lastmod>${lastmod}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>`;
+    })
+    .join('\n');
+
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls}
+</urlset>`;
 }
 
 function generateRssXml(staticRoutes, blogArticles, papers) {
@@ -532,33 +613,53 @@ ${dynamicPaperItems}
 }
 
 async function main() {
-  console.log('[static-seo] Generating static image-sitemap.xml and rss.xml at build time...');
+  console.log('[static-seo] Generating static image-sitemap, questions-sitemap, and rss.xml at build time...');
 
   const staticRoutes = getValidStaticRoutes('app');
 
   console.log(`[static-seo] Found ${staticRoutes.length} static routes.`);
   console.log('[static-seo] Fetching blogs, dynamic papers, and questions from backend API...');
 
-  const [blogArticles, papers, questions] = await Promise.all([
+  const [blogArticles, papers, questions, questionSitemapItems] = await Promise.all([
     fetchBlogArticles(),
     fetchDynamicPapers(),
     fetchDynamicQuestions(),
+    fetchQuestionSitemapItems(),
   ]);
 
-  console.log(`[static-seo] Fetched ${blogArticles.length} blog articles, ${papers.length} papers, and ${questions.length} questions.`);
+  console.log(
+    `[static-seo] Fetched ${blogArticles.length} blog articles, ${papers.length} papers, ${questions.length} image-sitemap questions, and ${questionSitemapItems.length} sitemap questions.`
+  );
 
   const publicDir = path.join(process.cwd(), 'public');
   if (!fs.existsSync(publicDir)) {
     fs.mkdirSync(publicDir, { recursive: true });
   }
 
-  // 1. Generate image-sitemap.xml
-  const imageSitemapXml = await generateImageSitemap(staticRoutes, blogArticles, papers, questions);
-  const imageSitemapPath = path.join(publicDir, 'image-sitemap.xml');
-  fs.writeFileSync(imageSitemapPath, imageSitemapXml, 'utf8');
-  console.log(`[static-seo] Wrote ${imageSitemapPath} (${(Buffer.byteLength(imageSitemapXml) / 1024).toFixed(1)} KB)`);
+  // 1. Generate chunked image-sitemap-*.xml
+  clearGeneratedSitemaps(publicDir, /^image-sitemap(?:-\d+)?\.xml$/);
+  const imagePages = await generateImageSitemap(staticRoutes, blogArticles, papers, questions);
+  const imageChunks = chunkArray(imagePages, SITEMAP_CHUNK_SIZE);
+  imageChunks.forEach((chunk, index) => {
+    const filename = `image-sitemap-${index}.xml`;
+    const filePath = path.join(publicDir, filename);
+    const xml = buildImageSitemapXml(chunk);
+    fs.writeFileSync(filePath, xml, 'utf8');
+    console.log(`[static-seo] Wrote ${filePath} (${chunk.length} URLs, ${(Buffer.byteLength(xml) / 1024).toFixed(1)} KB)`);
+  });
 
-  // 2. Generate rss.xml
+  // 2. Generate chunked questions-sitemap-*.xml
+  clearGeneratedSitemaps(publicDir, /^questions-sitemap-\d+\.xml$/);
+  const questionChunks = chunkArray(questionSitemapItems, SITEMAP_CHUNK_SIZE);
+  questionChunks.forEach((chunk, index) => {
+    const filename = `questions-sitemap-${index}.xml`;
+    const filePath = path.join(publicDir, filename);
+    const xml = buildQuestionsSitemapXml(chunk);
+    fs.writeFileSync(filePath, xml, 'utf8');
+    console.log(`[static-seo] Wrote ${filePath} (${chunk.length} URLs, ${(Buffer.byteLength(xml) / 1024).toFixed(1)} KB)`);
+  });
+
+  // 3. Generate rss.xml
   const rssXml = generateRssXml(staticRoutes, blogArticles, papers);
   const rssPath = path.join(publicDir, 'rss.xml');
   fs.writeFileSync(rssPath, rssXml, 'utf8');
