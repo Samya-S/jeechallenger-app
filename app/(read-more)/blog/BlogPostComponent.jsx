@@ -5,7 +5,7 @@ import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 import rehypeSlug from 'rehype-slug';
 import 'katex/dist/katex.min.css';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, ExternalLink, User } from 'lucide-react';
 
 import { getSiteUrl } from '@/config/site-url';
 import BlogPostClient from './BlogPostClient';
@@ -21,6 +21,16 @@ export default function BlogPostComponent({ post }) {
 
   // Check if article has math from frontmatter
   const hasMath = post.hasMath === true;
+  const safeAuthorUrl =
+    typeof post.authorUrl === 'string' && /^https?:\/\//i.test(post.authorUrl.trim())
+      ? post.authorUrl.trim()
+      : null;
+  const externalRel =
+    post.postType === 'sponsored'
+      ? 'noopener noreferrer sponsored'
+      : post.postType === 'guest'
+        ? 'noopener noreferrer nofollow'
+        : 'noopener noreferrer';
 
   // Configure plugins based on frontmatter setting (same as AI tutor)
   const remarkPlugins = hasMath ? [remarkGfm, remarkMath] : [remarkGfm];
@@ -53,12 +63,50 @@ export default function BlogPostComponent({ post }) {
           <ReactMarkdown
             remarkPlugins={remarkPlugins}
             rehypePlugins={rehypePlugins}
-            components={getMarkdownComponents()}
+            components={getMarkdownComponents({ postType: post.postType })}
             skipHtml={false}
           >
             {post.content}
           </ReactMarkdown>
         </div>
+
+        {(post.authorBio || safeAuthorUrl) && (
+          <section className="mt-8 rounded-2xl bg-slate-50 dark:bg-gray-900/80 border border-slate-200 dark:border-gray-800 p-6 md:p-8">
+            <div className="flex items-start gap-4">
+              <div className="shrink-0 w-10 h-10 rounded-full bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 flex items-center justify-center">
+                <User size={20} />
+              </div>
+              <div className="space-y-2 min-w-0">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-gray-400">
+                    About the Author
+                  </span>
+                  {post.author && (
+                    <span className="text-sm font-bold text-gray-900 dark:text-white">
+                      · {post.author}
+                    </span>
+                  )}
+                </div>
+                {post.authorBio && (
+                  <p className="text-sm md:text-base text-gray-700 dark:text-gray-300 leading-relaxed">
+                    {post.authorBio}
+                  </p>
+                )}
+                {safeAuthorUrl && (
+                  <a
+                    href={safeAuthorUrl}
+                    target="_blank"
+                    rel={externalRel}
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 dark:text-blue-400 hover:underline"
+                  >
+                    <span>{post.sponsorName || post.author || 'Visit Author Website'}</span>
+                    <ExternalLink size={14} />
+                  </a>
+                )}
+              </div>
+            </div>
+          </section>
+        )}
 
         <BlogCTA />
 
