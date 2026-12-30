@@ -273,6 +273,7 @@ export default function QuestionBookmarkButton({ questionId, className = "" }) {
               </div>
               <Link
                 href={loginHref}
+                prefetch={false}
                 className="w-full flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white shadow-xs transition-all active:scale-95 cursor-pointer"
               >
                 <LogIn className="w-3.5 h-3.5" />

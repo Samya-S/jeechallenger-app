@@ -302,6 +302,7 @@ export default function QuestionDetailComponent({ question, notesHref = null, fo
                 {getPaperSlug(question) ? (
                   <Link
                     href={`/paper/${getPaperSlug(question)}`}
+                    prefetch={false}
                     target="_blank"
                     rel="noopener noreferrer"
                     title={`Open full paper: ${examOriginFull}`}
@@ -655,6 +656,7 @@ export default function QuestionDetailComponent({ question, notesHref = null, fo
                         <Link
                           key={i}
                           href={badge.url}
+                          prefetch={false}
                           target="_blank"
                           rel="noopener noreferrer"
                           className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all hover:shadow-sm ${
@@ -781,6 +783,7 @@ export default function QuestionDetailComponent({ question, notesHref = null, fo
               {notesHref && (
                 <Link
                   href={notesHref}
+                  prefetch={false}
                   title={`${question.chapter} Study Notes`}
                   aria-label={`${question.chapter} Study Notes`}
                   className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border hover:opacity-85 transition-opacity ${SUBJECT_COLORS[question.subject] || "bg-gray-50 dark:bg-gray-800 text-gray-700 dark:text-gray-200 border-gray-200 dark:border-gray-700"}`}
@@ -792,6 +795,7 @@ export default function QuestionDetailComponent({ question, notesHref = null, fo
               {formulasHref && (
                 <Link
                   href={formulasHref}
+                  prefetch={false}
                   title={`${question.chapter} Formula Sheet`}
                   aria-label={`${question.chapter} Formula Sheet`}
                   className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-gray-50 dark:bg-gray-800 text-gray-700 dark:text-gray-200 border border-gray-200 dark:border-gray-700 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
@@ -810,6 +814,7 @@ export default function QuestionDetailComponent({ question, notesHref = null, fo
             {question.navigation.prev ? (
               <Link
                 href={`/question/${question.navigation.prev.slug}${isSolutionRevealed ? "?view=solution" : ""}`}
+                prefetch={false}
                 title={question.navigation.prev.title}
                 aria-label={`Previous question: ${question.navigation.prev.title}`}
                 className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-bold bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 shadow-sm transition-all cursor-pointer"
@@ -831,6 +836,7 @@ export default function QuestionDetailComponent({ question, notesHref = null, fo
             {question.navigation.next ? (
               <Link
                 href={`/question/${question.navigation.next.slug}${isSolutionRevealed ? "?view=solution" : ""}`}
+                prefetch={false}
                 title={question.navigation.next.title}
                 aria-label={`Next question: ${question.navigation.next.title}`}
                 className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-bold bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 shadow-sm transition-all cursor-pointer ml-auto"

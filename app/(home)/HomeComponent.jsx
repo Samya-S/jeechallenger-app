@@ -28,9 +28,9 @@ const HomeComponent = ({ latestArticles }) => {
 
       {/* SEO links for legal pages - visually hidden but accessible to crawlers */}
       <div className="sr-only">
-        <Link href="/terms-of-service" target="_blank" rel="noopener noreferrer">Terms of Service</Link>
-        <Link href="/privacy-policy" target="_blank" rel="noopener noreferrer">Privacy Policy</Link>
-        <Link href="/disclaimer" target="_blank" rel="noopener noreferrer">Disclaimer</Link>
+        <Link href="/terms-of-service" prefetch={false} target="_blank" rel="noopener noreferrer">Terms of Service</Link>
+        <Link href="/privacy-policy" prefetch={false} target="_blank" rel="noopener noreferrer">Privacy Policy</Link>
+        <Link href="/disclaimer" prefetch={false} target="_blank" rel="noopener noreferrer">Disclaimer</Link>
       </div>
 
       {/* Floating Action Button */}

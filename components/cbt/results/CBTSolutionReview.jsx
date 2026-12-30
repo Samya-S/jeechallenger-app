@@ -742,6 +742,7 @@ export default function CBTSolutionReview({ submission, questionsData = [] }) {
                               <div className="flex justify-end">
                                 <Link
                                   href={`/question/${qDoc.slug}?view=solution`}
+                                  prefetch={false}
                                   target="_blank"
                                   rel="noopener noreferrer"
                                   className="text-xs font-semibold text-orange-600 dark:text-orange-400 hover:underline flex items-center gap-1"

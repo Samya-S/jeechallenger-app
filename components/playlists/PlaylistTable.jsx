@@ -269,6 +269,7 @@ export default function PlaylistTable({
                         <td className="py-3.5 px-4 font-semibold text-gray-900 dark:text-gray-100">
                           <Link
                             href={`/question/${q.slug}`}
+                            prefetch={false}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors line-clamp-2 md:line-clamp-1"
@@ -308,6 +309,7 @@ export default function PlaylistTable({
                           <div className="flex items-center justify-end gap-1.5">
                             <Link
                               href={`/question/${q.slug}`}
+                              prefetch={false}
                               target="_blank"
                               rel="noopener noreferrer"
                               className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/50 transition-colors cursor-pointer"

@@ -172,6 +172,7 @@ export default function NavBar() {
         <div className="flex items-center gap-3">
           <Link
             href="/"
+            prefetch={false}
             className="group flex items-center gap-2 text-lg sm:text-2xl font-bold tracking-tight"
             aria-label="JEE Challenger Homepage"
             onClick={() => {
@@ -203,6 +204,7 @@ export default function NavBar() {
                 <Link
                   key={index}
                   href={item.url}
+                  prefetch={false}
                   onClick={closeDesktopDropdownImmediately}
                   className={`px-3 py-2 rounded-lg text-sm font-medium transition-all duration-150 ${
                     isActive
@@ -389,6 +391,7 @@ export default function NavBar() {
             ) : (
               <Link
                 href={loginHref}
+                prefetch={false}
                 className="inline-flex items-center justify-center bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-lg shadow-sm hover:shadow transition-all duration-200 transform hover:scale-[1.02] active:scale-[0.98]"
               >
                 Sign In
@@ -455,6 +458,7 @@ export default function NavBar() {
                       <Link
                         key={index}
                         href={item.url}
+                        prefetch={false}
                         onClick={() => setShowMobileNav(false)}
                         className={`group flex items-center gap-3 px-4 py-3 rounded-xl text-base font-medium transition-colors ${
                           isActive
@@ -530,6 +534,7 @@ export default function NavBar() {
                                 <Link
                                   key={subindex}
                                   href={subitem.url}
+                                  prefetch={false}
                                   onClick={() => setShowMobileNav(false)}
                                   className={`block py-2.5 px-3 rounded-lg text-sm font-medium text-left transition-colors ${
                                     isSubActive
@@ -582,6 +587,7 @@ export default function NavBar() {
 
                     <Link
                       href="/mock-test?tab=attempts"
+                      prefetch={false}
                       onClick={() => setShowMobileNav(false)}
                       className="group flex items-center gap-3 px-4 py-3 rounded-xl text-base font-medium text-gray-700 dark:text-gray-200 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
                     >
@@ -590,6 +596,7 @@ export default function NavBar() {
                     </Link>
                     <Link
                       href="/lists"
+                      prefetch={false}
                       onClick={() => setShowMobileNav(false)}
                       className="group flex items-center gap-3 px-4 py-3 rounded-xl text-base font-medium text-gray-700 dark:text-gray-200 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
                     >
@@ -598,6 +605,7 @@ export default function NavBar() {
                     </Link>
                     <Link
                       href={`/profile${pathname === "/" ? "" : `?returnUrl=${encodedReturnUrl}`}`}
+                      prefetch={false}
                       onClick={() => setShowMobileNav(false)}
                       className={`group flex items-center gap-3 px-4 py-3 rounded-xl text-base font-medium transition-colors ${
                         pathname === "/profile"
@@ -627,6 +635,7 @@ export default function NavBar() {
                 ) : (
                   <Link
                     href={loginHref}
+                    prefetch={false}
                     onClick={() => setShowMobileNav(false)}
                     className="w-full flex items-center justify-center bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-medium py-3 rounded-xl shadow-md transition-all text-center"
                   >

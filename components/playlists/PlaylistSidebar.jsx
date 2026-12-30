@@ -138,6 +138,7 @@ export default function PlaylistSidebar({
               </p>
               <Link
                 href={`/login?callbackUrl=/lists${currentSlug ? `/${currentSlug}` : ""}`}
+                prefetch={false}
                 className="block text-center w-full py-1.5 px-3 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white transition-colors cursor-pointer shadow-xs"
               >
                 Sign In to Create Lists

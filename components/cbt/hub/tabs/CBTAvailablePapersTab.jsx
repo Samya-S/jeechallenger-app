@@ -166,6 +166,7 @@ export default function CBTAvailablePapersTab({
                   ) : (
                     <Link
                       href={`/login?callbackUrl=/mock-test/${paper.slug}`}
+                      prefetch={false}
                       className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-sm font-bold bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 active:from-blue-800 active:to-indigo-800 text-white shadow-sm hover:shadow transition-all cursor-pointer"
                     >
                       <LogIn className="w-4 h-4" />
@@ -175,6 +176,7 @@ export default function CBTAvailablePapersTab({
 
                   <Link
                     href={`/paper/${paper.slug}`}
+                    prefetch={false}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-full flex items-center justify-center gap-1.5 py-2 px-4 rounded-xl text-xs font-semibold text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"

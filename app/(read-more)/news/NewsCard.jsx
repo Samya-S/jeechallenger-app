@@ -42,6 +42,7 @@ function NewsCard({ article }) {
               src={article.image}
               alt={article.title || 'JEE News'}
               fill
+              unoptimized
               sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
               className="object-cover group-hover:scale-105 transition-transform duration-300"
               onError={() => setImageError(true)}
@@ -91,6 +92,7 @@ function NewsCard({ article }) {
               <span className="mx-2 flex-shrink-0 text-gray-400 dark:text-gray-600 select-none">•</span>
               <Link
                 href={article.source.url || '#'}
+                prefetch={false}
                 target="_blank"
                 rel="noopener noreferrer"
                 title={article.source.name}
@@ -112,6 +114,7 @@ function NewsCard({ article }) {
         </p>
         <Link
           href={article.url || '#'}
+          prefetch={false}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex self-start items-center text-amber-600 dark:text-amber-400 hover:text-amber-700 dark:hover:text-amber-300 font-medium transition-all duration-200 group/link mt-auto flex-shrink-0"

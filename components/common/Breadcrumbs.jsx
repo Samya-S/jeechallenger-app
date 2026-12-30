@@ -17,7 +17,7 @@ const StandardBreadcrumbs = ({ crumbs, className }) => (
       
       {/* Always include a Home link */}
       <li>
-        <Link href="/" className="flex items-center hover:text-blue-600 transition-colors">
+        <Link href="/" prefetch={false} className="flex items-center hover:text-blue-600 transition-colors">
           <Home className="w-4 h-4" />
           <span className="sr-only">Home</span>
         </Link>
@@ -38,7 +38,7 @@ const StandardBreadcrumbs = ({ crumbs, className }) => (
               ) : !crumb.href ? (
                 <span>{crumb.label}</span>
               ) : (
-                <Link href={crumb.href} className="hover:text-blue-600 transition-colors">
+                <Link href={crumb.href} prefetch={false} className="hover:text-blue-600 transition-colors">
                   {crumb.label}
                 </Link>
               )}
@@ -57,7 +57,7 @@ const BannerBreadcrumbs = ({ crumbs, className }) => (
       
       {/* Always include a Home link */}
       <li>
-        <Link href="/" className="flex items-center hover:text-white transition-colors">
+        <Link href="/" prefetch={false} className="flex items-center hover:text-white transition-colors">
           <Home className="w-4 h-4" />
           <span className="sr-only">Home</span>
         </Link>
@@ -73,7 +73,7 @@ const BannerBreadcrumbs = ({ crumbs, className }) => (
             ) : !crumb.href ? (
               <span>{crumb.label}</span>
             ) : (
-              <Link href={crumb.href} className="hover:text-white transition-colors">{crumb.label}</Link>
+              <Link href={crumb.href} prefetch={false} className="hover:text-white transition-colors">{crumb.label}</Link>
             )}
           </li>
         </React.Fragment>

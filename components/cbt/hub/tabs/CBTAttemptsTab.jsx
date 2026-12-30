@@ -24,6 +24,7 @@ export default function CBTAttemptsTab({
           </p>
           <Link
             href="/login?callbackUrl=/mock-test?tab=attempts"
+            prefetch={false}
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold bg-blue-600 text-white shadow-sm hover:bg-blue-700 transition-all"
           >
             <LogIn className="w-4 h-4" />

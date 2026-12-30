@@ -133,6 +133,7 @@ export default async function MockTestResultsPage({ params, searchParams }) {
 
             <Link
               href={`/paper/${paperSlug}`}
+              prefetch={false}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-blue-600 hover:bg-blue-700 text-white shadow-sm transition-all cursor-pointer"

@@ -146,6 +146,7 @@ export default function PYQPapersList({
               <div className="pt-6 space-y-2">
                 <Link
                   href={`/paper/${paper.slug}`}
+                  prefetch={false}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-sm font-bold bg-gradient-to-r from-orange-600 to-red-600 text-white shadow-md hover:from-orange-700 hover:to-red-700 transition-all cursor-pointer"
@@ -166,6 +167,7 @@ export default function PYQPapersList({
                 ) : (
                   <Link
                     href={`/login?callbackUrl=/mock-test/${paper.slug}`}
+                    prefetch={false}
                     className="w-full flex items-center justify-center gap-1.5 py-2 px-4 rounded-xl text-xs font-semibold text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors cursor-pointer"
                   >
                     <LogIn className="w-3.5 h-3.5 text-blue-500" />

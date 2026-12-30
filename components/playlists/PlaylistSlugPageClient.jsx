@@ -162,6 +162,7 @@ export default function PlaylistSlugPageClient({ slug }) {
             <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-2">
               <Link
                 href={`/login?callbackUrl=/lists/${slug}`}
+                prefetch={false}
                 className="w-full sm:w-auto px-5 py-2 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white transition-colors cursor-pointer"
               >
                 Sign In to View

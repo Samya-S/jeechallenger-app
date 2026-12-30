@@ -81,6 +81,7 @@ const ChapterRow = memo(({ chapter, subject, progress, onToggle }) => {
         <div className="flex items-center gap-1.5 shrink-0">
           <Link
             href={notesHref}
+            prefetch={false}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-950/50 border border-blue-200 dark:border-blue-800/60 hover:bg-blue-100 dark:hover:bg-blue-900/60 hover:border-blue-300 dark:hover:border-blue-700 transition-colors shrink-0"
@@ -90,6 +91,7 @@ const ChapterRow = memo(({ chapter, subject, progress, onToggle }) => {
           </Link>
           <Link
             href={pyqHref}
+            prefetch={false}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium text-orange-700 dark:text-orange-300 bg-orange-50 dark:bg-orange-950/50 border border-orange-200 dark:border-orange-800/60 hover:bg-orange-100 dark:hover:bg-orange-900/60 hover:border-orange-300 dark:hover:border-orange-700 transition-colors shrink-0"
