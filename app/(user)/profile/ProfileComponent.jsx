@@ -135,6 +135,7 @@ const ProfileContent = () => {
                 <div className="space-y-3">
                   <Link
                     href="/privacy-policy"
+                    prefetch={false}
                     target="_blank"
                     className="flex items-center justify-between w-full p-3.5 bg-slate-50 dark:bg-[#0d1320] border border-slate-200 dark:border-gray-800 hover:border-blue-500/60 dark:hover:border-blue-500/60 rounded-xl transition-colors cursor-pointer"
                   >
@@ -146,6 +147,7 @@ const ProfileContent = () => {
                   </Link>
                   <Link
                     href="/terms-of-service"
+                    prefetch={false}
                     target="_blank"
                     className="flex items-center justify-between w-full p-3.5 bg-slate-50 dark:bg-[#0d1320] border border-slate-200 dark:border-gray-800 hover:border-blue-500/60 dark:hover:border-blue-500/60 rounded-xl transition-colors cursor-pointer"
                   >

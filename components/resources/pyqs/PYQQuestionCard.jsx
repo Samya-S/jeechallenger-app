@@ -174,6 +174,7 @@ export default function PYQQuestionCard({ question, practiceIndex, extraHeaderAc
             {paperSlug ? (
               <Link
                 href={`/paper/${paperSlug}`}
+                prefetch={false}
                 target="_blank"
                 rel="noopener noreferrer"
                 title="Open full question paper"
@@ -568,6 +569,7 @@ export default function PYQQuestionCard({ question, practiceIndex, extraHeaderAc
               ) : (
                 <Link
                   href={`/question/${question.slug}?view=solution`}
+                  prefetch={false}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-orange-50 dark:bg-orange-950/40 text-orange-600 dark:text-orange-400 hover:bg-orange-100 dark:hover:bg-orange-900/40 border border-orange-200 dark:border-orange-800 transition-all"
@@ -600,6 +602,7 @@ export default function PYQQuestionCard({ question, practiceIndex, extraHeaderAc
                 {question.slug && (
                   <Link
                     href={`/question/${question.slug}?view=solution`}
+                    prefetch={false}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-xs font-semibold text-orange-600 dark:text-orange-400 hover:underline flex items-center gap-1"

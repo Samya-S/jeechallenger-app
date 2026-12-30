@@ -28,6 +28,7 @@ export default function CBTMistakeVaultTab({
           </p>
           <Link
             href="/login?callbackUrl=/mock-test?tab=mistake-vault"
+            prefetch={false}
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold bg-amber-500 hover:bg-amber-600 text-white shadow-sm transition-all"
           >
             <LogIn className="w-4 h-4" />

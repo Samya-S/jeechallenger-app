@@ -13,6 +13,7 @@ const Footer = () => {
           <div className="col-span-2 lg:col-span-2 space-y-4">
             <Link
               href="/"
+              prefetch={false}
               className="inline-flex items-center gap-2 group"
               aria-label="JEE Challenger Homepage"
             >
@@ -73,27 +74,27 @@ const Footer = () => {
             </h3>
             <ul className="space-y-2.5 text-sm">
               <li>
-                <Link href="/physics" className="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+                <Link href="/physics" prefetch={false} className="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
                   Physics
                 </Link>
               </li>
               <li>
-                <Link href="/chemistry" className="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+                <Link href="/chemistry" prefetch={false} className="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
                   Chemistry
                 </Link>
               </li>
               <li>
-                <Link href="/mathematics" className="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+                <Link href="/mathematics" prefetch={false} className="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
                   Mathematics
                 </Link>
               </li>
               <li>
-                <Link href="/previous-year-questions" className="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+                <Link href="/previous-year-questions" prefetch={false} className="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
                   Previous Year Questions
                 </Link>
               </li>
               <li>
-                <Link href="/more-study-materials" className="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+                <Link href="/more-study-materials" prefetch={false} className="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
                   More Materials
                 </Link>
               </li>
@@ -109,6 +110,7 @@ const Footer = () => {
               <li>
                 <Link
                   href="/mock-test"
+                  prefetch={false}
                   className="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
                 >
                   Mock Tests
@@ -117,6 +119,7 @@ const Footer = () => {
               <li>
                 <Link
                   href="/ai-tutor"
+                  prefetch={false}
                   className="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
                 >
                   AI Tutor
@@ -125,6 +128,7 @@ const Footer = () => {
               <li>
                 <Link
                   href="/syllabus-tracker"
+                  prefetch={false}
                   className="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
                 >
                   Syllabus Tracker
@@ -133,6 +137,7 @@ const Footer = () => {
               <li>
                 <Link
                   href="/chemistry/periodic-table"
+                  prefetch={false}
                   className="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
                 >
                   Periodic Table
@@ -141,6 +146,7 @@ const Footer = () => {
               <li>
                 <Link
                   href="/blogs"
+                  prefetch={false}
                   className="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
                 >
                   Articles & Tips
@@ -156,27 +162,27 @@ const Footer = () => {
             </h3>
             <ul className="flex flex-wrap sm:flex-col gap-x-5 gap-y-2.5 text-sm">
               <li>
-                <Link href="/privacy-policy" className="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+                <Link href="/privacy-policy" prefetch={false} className="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
                   Privacy Policy
                 </Link>
               </li>
               <li>
-                <Link href="/terms-of-service" className="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+                <Link href="/terms-of-service" prefetch={false} className="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
                   Terms of Service
                 </Link>
               </li>
               <li>
-                <Link href="/disclaimer" className="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+                <Link href="/disclaimer" prefetch={false} className="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
                   Disclaimer
                 </Link>
               </li>
               <li>
-                <Link href="/contact-us" className="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+                <Link href="/contact-us" prefetch={false} className="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
                   Contact Us
                 </Link>
               </li>
               <li>
-                <Link href="/donate" className="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+                <Link href="/donate" prefetch={false} className="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
                   Support Us
                 </Link>
               </li>

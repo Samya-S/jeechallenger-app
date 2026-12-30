@@ -19,6 +19,7 @@ export default function BlogCTA() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
             <Link
               href="/ai-tutor"
+              prefetch={false}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold px-8 py-4 rounded-xl transition-all hover:scale-105 shadow-lg"
@@ -30,6 +31,7 @@ export default function BlogCTA() {
             </Link>
             <Link
               href="/resources"
+              prefetch={false}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-900 dark:text-white font-semibold px-8 py-4 rounded-xl transition-all border border-gray-300 dark:border-gray-700"

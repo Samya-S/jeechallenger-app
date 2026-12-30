@@ -137,6 +137,7 @@ export default function PaperHeader({
           ) : (
             <Link
               href={`/login?callbackUrl=/mock-test/${paperData?.slug || paperData?.paper_id}`}
+              prefetch={false}
               className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 active:from-blue-800 active:to-indigo-800 text-white font-bold text-sm shadow-sm hover:shadow transition-all shrink-0 cursor-pointer active:scale-95 group"
             >
               <LogIn className="w-4 h-4" />

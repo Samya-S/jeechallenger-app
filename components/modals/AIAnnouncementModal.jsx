@@ -100,6 +100,7 @@ const AIAnnouncementModal = () => {
         <div className="mt-6 text-center">
           <Link
             href="/ai-tutor"
+            prefetch={false}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-block"
