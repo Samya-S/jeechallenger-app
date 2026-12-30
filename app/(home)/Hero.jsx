@@ -163,6 +163,7 @@ const Hero = () => {
                   >
                     <Link
                       href={b.href}
+                      prefetch={false}
                       aria-label={`${b.label} — ${b.sub}`}
                       className={`block cursor-pointer backdrop-blur-xl bg-white/90 dark:bg-gray-900/90 border border-gray-200/80 dark:border-gray-800 rounded-2xl p-2 sm:p-2.5 md:p-3 shadow-sm hover:shadow-md dark:shadow-none transition-all duration-300 hover:scale-105 focus:outline-none focus-visible:outline-none active:outline-none [-webkit-tap-highlight-color:transparent] focus-visible:ring-2 focus-visible:ring-blue-500 whitespace-nowrap ${b.floatClass}`}
                     >

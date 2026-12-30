@@ -162,6 +162,7 @@ export default function SubjectNotesGrid({
               <Link
                 key={item.chapter}
                 href={`/${subject}/notes/${note.slug}`}
+                prefetch={false}
                 className={`group bg-white dark:bg-gray-900 rounded-2xl border p-5 shadow-sm hover:shadow-xl transition-all duration-200 flex flex-col justify-between ${theme.cardBorder}`}
               >
                 <div>

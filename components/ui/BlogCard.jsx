@@ -18,6 +18,7 @@ function BlogCard({ post, featured = false }) {
     return (
       <Link
         href={`/blog/${post.slug}`}
+        prefetch={false}
         className="group relative block overflow-hidden rounded-2xl bg-gradient-to-br from-blue-600 via-blue-500 to-cyan-500 p-1 transition-all duration-300 hover:shadow-2xl hover:scale-[1.02]"
       >
         <div className="relative h-full rounded-xl bg-white dark:bg-gray-900 p-8 md:p-10 text-left space-y-4">
@@ -65,6 +66,7 @@ function BlogCard({ post, featured = false }) {
   return (
     <Link
       href={`/blog/${post.slug}`}
+      prefetch={false}
       className="group block h-full rounded-2xl bg-white dark:bg-gray-900 shadow-md shadow-slate-200/50 dark:shadow-[0_4px_20px_rgba(0,0,0,0.4)] hover:shadow-xl border border-slate-200 dark:border-gray-800 ring-1 ring-black/[0.03] dark:ring-white/[0.06] hover:border-blue-400 dark:hover:border-blue-500 transition-all duration-300 overflow-hidden"
     >
       <div className="p-6 h-full flex flex-col text-left">

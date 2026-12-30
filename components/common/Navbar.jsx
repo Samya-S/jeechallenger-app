@@ -172,6 +172,7 @@ export default function NavBar() {
         <div className="flex items-center gap-3">
           <Link
             href="/"
+            prefetch={false}
             className="group flex items-center gap-2 text-lg sm:text-2xl font-bold tracking-tight"
             aria-label="JEE Challenger Homepage"
             onClick={() => {
@@ -203,6 +204,7 @@ export default function NavBar() {
                 <Link
                   key={index}
                   href={item.url}
+                  prefetch={false}
                   onClick={closeDesktopDropdownImmediately}
                   className={`px-3 py-2 rounded-lg text-sm font-medium transition-all duration-150 ${
                     isActive
