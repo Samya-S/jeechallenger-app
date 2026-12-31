@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import dynamic from 'next/dynamic';
 import NewsCard from './NewsCard';
 import Breadcrumbs from '@/components/common/Breadcrumbs';
@@ -8,7 +9,14 @@ const ScrollToTopButton = dynamic(() => import('@/components/ui/ScrollToTopButto
   ssr: false
 });
 
+const ITEMS_PER_PAGE = 12;
+const MAX_ARTICLES = 99;
+
 export default function NewsComponent({ articles, error }) {
+  const [visibleCount, setVisibleCount] = useState(ITEMS_PER_PAGE);
+  const cappedTotal = Math.min(articles.length, MAX_ARTICLES);
+  const displayedArticles = articles.slice(0, Math.min(visibleCount, cappedTotal));
+  const hasMore = displayedArticles.length < cappedTotal;
   if (error) {
     return (
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -75,13 +83,34 @@ export default function NewsComponent({ articles, error }) {
         </div>
         
         {articles.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {articles.slice(0, 9).map((article, index) => (
-              <div key={index} className="animate-fade-in" style={{ animationDelay: `${index * 0.1}s` }}>
-                <NewsCard article={article} />
+          <>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {displayedArticles.map((article, index) => (
+                <div
+                  key={article.id || article.url || index}
+                  className="animate-fade-in"
+                  style={{ animationDelay: `${(index % ITEMS_PER_PAGE) * 0.05}s` }}
+                >
+                  <NewsCard article={article} />
+                </div>
+              ))}
+            </div>
+
+            {hasMore && (
+              <div className="mt-10 flex justify-center">
+                <button
+                  type="button"
+                  onClick={() => setVisibleCount((prev) => Math.min(prev + ITEMS_PER_PAGE, MAX_ARTICLES))}
+                  className="inline-flex items-center gap-2 bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white font-medium py-3 px-8 rounded-lg transition-all duration-200 transform hover:scale-105 shadow-md hover:shadow-lg cursor-pointer"
+                >
+                  <span>Load More News</span>
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                  </svg>
+                </button>
               </div>
-            ))}
-          </div>
+            )}
+          </>
         ) : (
           <div className="text-center py-12">
             <div className="bg-white dark:bg-gray-900 rounded-2xl shadow-lg shadow-slate-200/50 dark:shadow-[0_4px_20px_rgba(0,0,0,0.4)] border border-slate-200 dark:border-gray-800 ring-1 ring-black/[0.03] dark:ring-white/[0.06] px-8 py-12 max-w-2xl mx-auto">
