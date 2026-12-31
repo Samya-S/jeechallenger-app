@@ -43,7 +43,7 @@ A comprehensive one-stop platform for all your JEE preparation needs, featuring 
 - **Study Materials**: Comprehensive resources including interactive Formula Sheets, Universal Unit Converters, a Periodic Table Explorer, and reference books for Physics, Chemistry, and Mathematics.
 - **Official Papers**: Direct access to JEE Main and Advanced official papers and answer keys.
 - **Blog & Articles**: Expert JEE preparation tips, strategies, and study guides with search and category filtering.
-- **Real-time News**: Latest JEE-related news and updates powered by GNews API.
+- **Real-time News**: Latest JEE-related news and updates powered by our Cloudflare Workers KV news engine with Load More pagination.
 - **Contact Form**: Email integration for user queries and feedback.
 - **Installable PWA**: Supports desktop & mobile app installation (`site.webmanifest` + footer `InstallAppButton`) with first-party install funnel and standalone session telemetry (`/api/pwa/events`).
 
@@ -159,7 +159,7 @@ A comprehensive one-stop platform for all your JEE preparation needs, featuring 
 
 ### 📰 News & Updates
 
-- Real-time JEE news from GNews API
+- Real-time JEE news from our Cloudflare Workers KV news engine
 - Categorized news cards
 - Automatic content refresh
 - Mobile-responsive news layout
@@ -210,7 +210,7 @@ A comprehensive one-stop platform for all your JEE preparation needs, featuring 
 - **Caching & Live CBT State**: Upstash Redis (session locks, heartbeat sync, and kiosk device transfer)
 - **Token Handling**: Centralized `jsonwebtoken` (JWT) signing with `JWT_SECRET`
 - **Email Service**: Nodemailer for contact form
-- **News API**: GNews API for real-time updates
+- **News Engine**: Cloudflare Workers + KV RSS aggregator (polled every 20m, 10m ISR cache)
 - **BFF API Routes (`app/api/`)**: Next.js Backend-For-Frontend API routes serving as secure browser-to-backend proxies and external webhook receivers
 
 #### Content Caching & On-Demand Revalidation (`/api/revalidate`)
@@ -276,8 +276,9 @@ SMTP_PASS=your-smtp-password
 SENDER_EMAIL="Support <noreply@example.com>"
 RECEIVER_EMAILS=admin@example.com
 
-# GNews API Configuration
-GNEWS_API_KEY=your-gnews-api-key
+# News Engine Configuration (Cloudflare Worker)
+NEWS_ENGINE_URL=https://your-news-engine.workers.dev
+NEWS_ENGINE_SECRET=your-news-engine-secret
 
 # Site Configuration
 NEXT_PUBLIC_SITE_URL=http://localhost:3000
@@ -392,7 +393,7 @@ jeechallenger-app/
 │   │   ├── pyqs.js             # Go PYQ & CBT microservice client
 │   │   └── syllabus-tracker.js # Syllabus progress Go microservice client
 │   ├── contact-actions.js      # Contact form email server action
-│   ├── news-actions.js         # GNews server action
+│   ├── news-actions.js         # Cloudflare KV news engine server action
 │   └── views-actions.js        # Upstash Redis article view counts
 └── utils/                      # Low-level utilities & infrastructure singletons
     ├── cbt-auto-submit.js      # Lazy & cron expired CBT exam finalizer
