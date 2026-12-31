@@ -294,7 +294,7 @@ export default function StructuredData({ type, data }) {
       schema = {
         "@context": "https://schema.org",
         "@type": "ItemList",
-        "itemListElement": (data.articles || []).slice(0, 9).map((article, index) => ({
+        "itemListElement": (data.articles || []).slice(0, 12).map((article, index) => ({
           "@type": "ListItem",
           "position": index + 1,
           "item": {
