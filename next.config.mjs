@@ -155,6 +155,16 @@ const nextConfig = {
         destination: '/:path*',
         permanent: true,
       },
+      {
+        source: '/question',
+        destination: '/previous-year-questions',
+        permanent: true,
+      },
+      {
+        source: '/paper',
+        destination: '/previous-year-questions?tab=papers',
+        permanent: true,
+      },
     ];
   },
 };
