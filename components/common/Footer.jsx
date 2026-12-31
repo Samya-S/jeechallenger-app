@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { FaTelegram, FaInstagram, FaYoutube, FaGithub } from "react-icons/fa";
 import InstallAppButton from "@/components/common/InstallAppButton";
+import CurrentYear from "@/components/common/CurrentYear";
 // import GoogleAdsUnit from "@/components/ui/GoogleAdsUnit";
 
 const Footer = () => {
@@ -192,8 +193,8 @@ const Footer = () => {
 
         {/* Bottom Bar */}
         <div className="mt-12 pt-8 border-t border-gray-200/80 dark:border-gray-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500 dark:text-gray-400">
-          <p className="text-center sm:text-left" suppressHydrationWarning>
-            © 2020–{new Date().getFullYear()} JEE Challenger. All rights reserved.
+          <p className="text-center sm:text-left">
+            © 2020–<CurrentYear /> JEE Challenger. All rights reserved.
           </p>
 
           <Link
