@@ -230,7 +230,7 @@ export const submitQuestionBugReport = async (reportData) => {
         <tr style="border-bottom: 1px solid #f1f5f9; background-color: #fefce8;">
           <td style="padding: 10px 14px; color: #854d0e; font-weight: 600;">Official NTA ID</td>
           <td style="padding: 10px 14px;">
-            <code style="background: #fef08a; border: 1px solid #fde047; padding: 3px 8px; border-radius: 5px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12px; color: #713f12; font-weight: 700;">
+            <code style="display: inline-block; max-width: 100%; box-sizing: border-box; background: #fef08a; border: 1px solid #fde047; padding: 3px 8px; border-radius: 5px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12px; color: #713f12; font-weight: 700; word-break: break-all;">
               ${safeNtaId}
             </code>
           </td>
@@ -279,7 +279,7 @@ export const submitQuestionBugReport = async (reportData) => {
                         🐛 Question Bug Report
                       </h1>
                     </div>
-                    <p style="margin: 0; font-size: 13px; color: #64748b;">
+                    <p style="margin: 0; font-size: 13px; color: #64748b; overflow-wrap: break-word; word-break: break-word;">
                       Reported by: <strong style="color: #334155;">${safeReporterEmail}</strong> ${reporterEmailBadge} &bull; ${reportedAt} IST
                     </p>
                   </div>
@@ -291,7 +291,7 @@ export const submitQuestionBugReport = async (reportData) => {
                       <div style="font-size: 11px; font-weight: 700; color: #64748b; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 8px;">
                         Reported Issue Description
                       </div>
-                      <div style="background-color: #f8fafc; border-left: 4px solid #ef4444; border-radius: 6px; padding: 14px 16px; font-size: 14px; line-height: 1.6; color: #0f172a; border-top: 1px solid #e2e8f0; border-right: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; white-space: pre-wrap;">${safeDescription}</div>
+                      <div style="background-color: #f8fafc; border-left: 4px solid #ef4444; border-radius: 6px; padding: 14px 16px; font-size: 14px; line-height: 1.6; color: #0f172a; border-top: 1px solid #e2e8f0; border-right: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; white-space: pre-wrap; overflow-wrap: break-word; word-break: break-word;">${safeDescription}</div>
                     </div>
 
                     <!-- Action Button -->
@@ -307,7 +307,7 @@ export const submitQuestionBugReport = async (reportData) => {
                         Question Identifiers & Details
                       </div>
                       
-                      <table style="width: 100%; border-collapse: collapse; font-size: 13px; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden;">
+                      <table style="width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 13px; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden;">
                         <tbody>
                           <tr style="border-bottom: 1px solid #f1f5f9; background-color: #f8fafc;">
                             <td style="padding: 10px 14px; color: #64748b; font-weight: 600; width: 34%;">Subject</td>
@@ -333,7 +333,7 @@ export const submitQuestionBugReport = async (reportData) => {
                           <tr style="border-bottom: 1px solid #f1f5f9;">
                             <td style="padding: 10px 14px; color: #64748b; font-weight: 600;">Paper ID</td>
                             <td style="padding: 10px 14px;">
-                              <code style="background: #f1f5f9; border: 1px solid #e2e8f0; padding: 2px 7px; border-radius: 5px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12px; color: #334155;">
+                              <code style="display: inline-block; max-width: 100%; box-sizing: border-box; background: #f1f5f9; border: 1px solid #e2e8f0; padding: 2px 7px; border-radius: 5px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12px; color: #334155; word-break: break-all;">
                                 ${safePaperId}
                               </code>
                             </td>
@@ -341,7 +341,7 @@ export const submitQuestionBugReport = async (reportData) => {
                           <tr style="border-bottom: 1px solid #f1f5f9; background-color: #f8fafc;">
                             <td style="padding: 10px 14px; color: #64748b; font-weight: 600;">Question Slug</td>
                             <td style="padding: 10px 14px;">
-                              <code style="background: #f1f5f9; border: 1px solid #e2e8f0; padding: 2px 7px; border-radius: 5px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12px; color: #334155;">
+                              <code style="display: inline-block; max-width: 100%; box-sizing: border-box; background: #f1f5f9; border: 1px solid #e2e8f0; padding: 2px 7px; border-radius: 5px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12px; color: #334155; overflow-wrap: break-word; word-break: break-word;">
                                 ${safeSlug}
                               </code>
                             </td>
@@ -349,7 +349,7 @@ export const submitQuestionBugReport = async (reportData) => {
                           <tr>
                             <td style="padding: 10px 14px; color: #64748b; font-weight: 600;">MongoDB ID</td>
                             <td style="padding: 10px 14px;">
-                              <code style="background: #f1f5f9; border: 1px solid #e2e8f0; padding: 2px 7px; border-radius: 5px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12px; color: #0f172a; font-weight: 700;">
+                              <code style="display: inline-block; max-width: 100%; box-sizing: border-box; background: #f1f5f9; border: 1px solid #e2e8f0; padding: 2px 7px; border-radius: 5px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12px; color: #0f172a; font-weight: 700; word-break: break-all;">
                                 ${safeMongoId}
                               </code>
                             </td>
