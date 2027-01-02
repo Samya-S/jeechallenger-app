@@ -12,7 +12,7 @@ async function runTests() {
   process.env.SMTP_SECURE = 'true';
   process.env.SMTP_USER = 'resend';
   process.env.SMTP_PASS = 'mockpassword';
-  process.env.SENDER_EMAIL = '"JEE Challenger Support" <noreply@jeechallenger.com>';
+  process.env.SENDER_EMAIL = 'JEE Challenger <noreply@jeechallenger.com>';
   process.env.RECEIVER_EMAILS = 'contact@jeechallenger.com';
   process.env.NEXT_PUBLIC_APP_URL = 'https://www.jeechallenger.com';
 

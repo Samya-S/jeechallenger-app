@@ -21,7 +21,7 @@ The email system is designed to provide custom branded domain addresses (`@jeech
 | :--- | :--- | :--- | :--- | :--- |
 | `contact@jeechallenger.com` | `JEE Challenger Support` | Student inquiries, bug reports, feedback, and general support | Resend SMTP / Gmail | `jeechallenger@gmail.com` |
 | `legal@jeechallenger.com` | `JEE Challenger Legal` | Privacy policy inquiries, terms violations, DMCA takedowns, data deletion | Resend SMTP / Gmail | `jeechallenger@gmail.com` |
-| `noreply@jeechallenger.com` | `JEE Challenger Automated` | Automated transactional emails, test reports, future OTPs (send-only) | Resend SMTP | *Edge Dropped (550)* |
+| `noreply@jeechallenger.com` | `JEE Challenger` | Automated transactional emails, test reports, future OTPs (send-only) | Resend SMTP | *Edge Dropped (550)* |
 
 ---
 

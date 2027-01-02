@@ -273,7 +273,7 @@ SMTP_PORT=465 # 465 (SSL) or 587 (STARTTLS)
 SMTP_SECURE=true # true for 465, false for 587/2525
 SMTP_USER=your-smtp-user
 SMTP_PASS=your-smtp-password
-SENDER_EMAIL="Support <noreply@example.com>"
+SENDER_EMAIL="JEE Challenger <noreply@example.com>"
 RECEIVER_EMAILS=admin@example.com
 
 # News Engine Configuration (Cloudflare Worker)
